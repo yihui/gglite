@@ -18,7 +18,11 @@ The modified \code{g2} object.
 \description{
 Map data columns to visual channels (x, y, color, size, shape, etc.).
 Use formulas (e.g., \code{x = ~ col}) or character strings (e.g., \code{x = 'col'}).
+After a mark, mappings apply to that mark; otherwise they apply to the
+chart. Mark-level mappings override chart-level mappings.
 }
 \examples{
 g2(mtcars) |> encode(x = ~ mpg, y = ~ hp)
+g2(iris, Sepal.Length ~ Sepal.Width) |>
+  mark_point() |> encode(color = ~ Species)
 }

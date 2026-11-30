@@ -36,11 +36,9 @@ or overlays that use a different data source.
 # Mark-level data for an annotation line
 g2(mtcars, hp ~ mpg) |>
   mark_point() |>
-  mark_line_y(
-    data = data.frame(y = 150),
-    encode = list(y = 'y'),
-    style = list(stroke = 'red', lineDash = c(4, 4))
-  )
+  mark_line_y(data = data.frame(y = 150)) |>
+  encode(y = ~ y) |>
+  style_mark(stroke = 'red', lineDash = c(4, 4))
 ```
 
 Marks can have entirely independent data:
@@ -49,51 +47,41 @@ Marks can have entirely independent data:
 df1 = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1))
 df2 = data.frame(x = 1:5, y = c(1, 3, 5, 2, 4))
 g2() |>
-  mark_line(data = df1, encode = list(x = 'x', y = 'y')) |>
-  mark_point(data = df2, encode = list(x = 'x', y = 'y'))
+  mark_line(data = df1) |> encode(x = ~ x, y = ~ y) |>
+  mark_point(data = df2) |> encode(x = ~ x, y = ~ y)
 ```
 
-## Inline List Data
+## Inline Data
 
-For marks that do not work with data frames — such as reference lines,
-annotations, or hierarchical charts — pass data as a list of records or as
-a nested list structure.
+Use `inline_data()` to supply an object or an array of records, including
+records with vector-valued fields. Set `.array = TRUE` for a single record.
 
 ```{r}
 # A single reference line at y = 150
 g2(mtcars, hp ~ mpg) |>
   mark_point() |>
-  mark_line_y(
-    data = list(list(y = 150)),
-    encode = list(y = 'y'),
-    style = list(stroke = 'tomato', lineWidth = 2)
-  )
+  mark_line_y(data = inline_data(y = 150, .array = TRUE)) |>
+  encode(y = ~ y) |>
+  style_mark(stroke = 'tomato', lineWidth = 2)
 ```
 
 ```{r}
 # A shaded region between x = 15 and x = 25
 g2(mtcars, hp ~ mpg) |>
   mark_point() |>
-  mark_range_x(
-    data = list(list(x = c(15, 25))),
-    encode = list(x = 'x'),
-    style = list(fill = 'steelblue', fillOpacity = 0.15)
-  )
+  mark_range_x(data = inline_data(x = c(15, 25), .array = TRUE)) |>
+  encode(x = ~ x) |>
+  style_mark(fill = 'steelblue', fillOpacity = 0.15)
 ```
 
 ## Fetching Remote Data
 
-G2 can fetch data directly from a URL. Pass `data = list(type = 'fetch',
-value = '<url>')` to any mark to load JSON or CSV data client-side.
+G2 can fetch data directly from an HTTPS URL passed to a mark.
 
 ```{r}
-g2() |> mark_point(
-  data = list(
-    type = 'fetch',
-    value = 'https://gw.alipayobjects.com/os/antvdemo/assets/data/scatter.json'
-  ),
-  encode = list(x = 'weight', y = 'height', color = 'gender')
-)
+url = 'https://gw.alipayobjects.com/os/antvdemo/assets/data/scatter.json'
+g2() |> mark_point(data = url) |>
+  encode(x = ~ weight, y = ~ height, color = ~ gender)
 ```
 
 ## Column Trimming
@@ -142,9 +130,8 @@ callback that reads a field from the data row directly:
 # Species is used in the JS fill callback but is not listed in encode.
 # Without I(), Species would be trimmed and the callback would not work.
 g2(I(iris), Sepal.Length ~ Sepal.Width) |>
-  mark_point(style = list(
-    fill = js('(d) => d.Species === "setosa" ? "steelblue" : "tomato"')
-  ))
+  mark_point() |>
+  style_mark(fill = js('(d) => d.Species === "setosa" ? "steelblue" : "tomato"'))
 ```
 
 Wrapping the data in `I()` tells gglite to preserve all columns and skip
@@ -157,9 +144,7 @@ The same applies to mark-level data:
 ```{r}
 df = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1), label = c('a', 'b', 'c', 'd', 'e'))
 # label is referenced in a JS tooltip callback, not in encode
-g2() |> mark_point(
-  data = I(df),
-  encode = list(x = 'x', y = 'y'),
-  tooltip = list(items = list(js('(d) => ({ name: "label", value: d.label })')))
-)
+g2() |> mark_point(data = I(df)) |>
+  encode(x = ~ x, y = ~ y) |>
+  tooltip_item(js('(d) => ({ name: "label", value: d.label })'))
 ```

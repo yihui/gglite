@@ -89,8 +89,8 @@ df2 = data.frame(
   team = rep(c('A', 'B'), each = 5)
 )
 g2(df2, score ~ item, color = ~ team) |>
-  mark_area(style = list(fillOpacity = 0.5)) |>
-  mark_line(style = list(lineWidth = 2)) |>
+  mark_area() |> style_mark(fillOpacity = 0.5) |>
+  mark_line() |> style_mark(lineWidth = 2) |>
   coord_polar() |>
   scale_x(padding = 0.5, align = 0) |>
   scale_y(domainMin = 0, domainMax = 100) |>

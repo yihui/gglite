@@ -24,8 +24,7 @@ Configure tooltip interaction behavior. All options are applied to
 or pass named options such as \code{crosshairs}, \code{shared}, \code{marker}, and any
 \verb{crosshairs*}/\verb{marker*} style properties. To configure the data displayed in
 a tooltip for a specific mark (e.g., \code{channel}, \code{valueFormatter}, \code{items}),
-pass a \code{tooltip} list argument directly to the mark function instead, e.g.,
-\code{mark_line(tooltip = list(channel = 'y', valueFormatter = '.0\%'))}.
+use \code{\link[=tooltip_mark]{tooltip_mark()}}.
 }
 \examples{
 # Enable crosshairs (works best with line/area marks which use series tooltip)

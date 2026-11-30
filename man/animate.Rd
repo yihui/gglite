@@ -9,9 +9,9 @@ animate(chart = NULL, ...)
 \arguments{
 \item{chart}{A \code{g2} object.}
 
-\item{...}{Animation configuration as named lists. Use \code{enter}, \code{update},
-and \code{exit} to control each phase. Set to \code{FALSE} to disable animation
-entirely.}
+\item{...}{An animation phase (\code{'enter'}, \code{'update'}, or \code{'exit'}), followed
+by its options; or named lists for the phases. Set to \code{FALSE} to disable
+animation entirely.}
 }
 \value{
 The modified \code{g2} object.
@@ -19,16 +19,18 @@ The modified \code{g2} object.
 \description{
 Configure animation for the most recently added mark, or the
 automatically-inferred mark when none has been added explicitly. G2 supports
-\code{enter}, \code{update}, and \code{exit} animations.
+\code{enter}, \code{update}, and \code{exit} animations. Calls for different phases
+accumulate, and repeated calls for the same phase merge their options.
 }
 \examples{
 # Fade-in animation on bars
 g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x) |>
-  animate(enter = list(type = 'fadeIn', duration = 1000))
+  animate('enter', type = 'fadeIn', duration = 1000) |>
+  animate('exit', type = 'fadeOut')
 
 # Wave-in animation
 g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x) |>
-  animate(enter = list(type = 'waveIn', duration = 800))
+  animate('enter', type = 'waveIn', duration = 800)
 
 # Disable animation
 g2(mtcars, hp ~ mpg) |>

@@ -129,7 +129,7 @@ g2(df, y ~ x, color = ~ value) |> mark_cell()
 df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 g2(df, y ~ x) |>
   mark_interval() |>
-  mark_text(encode = list(text = 'y'))
+  mark_text() |> encode(text = ~ y)
 ```
 
 ## Path
@@ -161,7 +161,7 @@ df = data.frame(group = c('triangle', 'square'))
 df$x = list(c(0, 1, 0.5), c(2, 3, 3, 2))
 df$y = list(c(0, 0, 1), c(0, 0, 1, 1))
 g2(df, color = ~ group) |>
-  mark_polygon(encode = list(x = 'x', y = 'y'))
+  mark_polygon() |> encode(x = ~ x, y = ~ y)
 ```
 
 ## Link
@@ -172,7 +172,7 @@ df = data.frame(
   x1 = c('B', 'C', 'D'), y1 = c(3, 1, 4)
 )
 g2(df) |>
-  mark_link(encode = list(x = c('x', 'x1'), y = c('y', 'y1'))) |>
+  mark_link() |> encode(x = c('x', 'x1'), y = c('y', 'y1')) |>
   style_mark(stroke = 'steelblue', lineWidth = 2)
 ```
 
@@ -183,10 +183,8 @@ g2(df) |>
 ```{r}
 g2(mtcars, hp ~ mpg) |>
   mark_point() |>
-  mark_line_x(
-    data = list(list(x = mean(mtcars$mpg))),
-    encode = list(x = 'x')
-  ) |>
+  mark_line_x(data = inline_data(x = mean(mtcars$mpg), .array = TRUE)) |>
+  encode(x = ~ x) |>
   style_mark(stroke = 'red', lineDash = c(4, 4))
 ```
 
@@ -195,10 +193,8 @@ g2(mtcars, hp ~ mpg) |>
 ```{r}
 g2(mtcars, hp ~ mpg) |>
   mark_point() |>
-  mark_line_y(
-    data = list(list(y = mean(mtcars$hp))),
-    encode = list(y = 'y')
-  ) |>
+  mark_line_y(data = inline_data(y = mean(mtcars$hp), .array = TRUE)) |>
+  encode(y = ~ y) |>
   style_mark(stroke = 'red', lineDash = c(4, 4))
 ```
 
@@ -209,10 +205,8 @@ g2(mtcars, hp ~ mpg) |>
 ```{r}
 g2(mtcars, hp ~ mpg) |>
   mark_point() |>
-  mark_range(
-    data = list(list(x = c(15, 25), y = c(100, 200))),
-    encode = list(x = 'x', y = 'y')
-  ) |>
+  mark_range(data = inline_data(x = c(15, 25), y = c(100, 200), .array = TRUE)) |>
+  encode(x = ~ x, y = ~ y) |>
   style_mark(fill = 'steelblue', fillOpacity = 0.15)
 ```
 
@@ -221,10 +215,8 @@ g2(mtcars, hp ~ mpg) |>
 ```{r}
 g2(mtcars, hp ~ mpg) |>
   mark_point() |>
-  mark_range_x(
-    data = list(list(x = c(15, 25))),
-    encode = list(x = 'x')
-  ) |>
+  mark_range_x(data = inline_data(x = c(15, 25), .array = TRUE)) |>
+  encode(x = ~ x) |>
   style_mark(fill = 'steelblue', fillOpacity = 0.15)
 ```
 
@@ -233,10 +225,8 @@ g2(mtcars, hp ~ mpg) |>
 ```{r}
 g2(mtcars, hp ~ mpg) |>
   mark_point() |>
-  mark_range_y(
-    data = list(list(y = c(100, 200))),
-    encode = list(y = 'y')
-  ) |>
+  mark_range_y(data = inline_data(y = c(100, 200), .array = TRUE)) |>
+  encode(y = ~ y) |>
   style_mark(fill = 'orange', fillOpacity = 0.15)
 ```
 
@@ -246,10 +236,8 @@ g2(mtcars, hp ~ mpg) |>
 df = data.frame(x = c('A', 'B'), y = c(3, 7))
 g2(df, y ~ x) |>
   mark_interval() |>
-  mark_connector(
-    data = list(list(x = 'A', x1 = 'B')),
-    encode = list(x = 'x', x1 = 'x1')
-  ) |>
+  mark_connector(data = inline_data(x = 'A', x1 = 'B', .array = TRUE)) |>
+  encode(x = ~ x, x1 = ~ x1) |>
   labels(text = '+133%')
 ```
 
@@ -287,7 +275,7 @@ g2(iris, Sepal.Width ~ Species) |>
 
 ```{r}
 g2() |>
-  mark_liquid(data = list(value = 0.6)) |>
+  mark_liquid(data = inline_data(0.6)) |>
   style_mark(contentText = '60%', contentFill = 'white', contentFontSize = 40)
 ```
 
@@ -310,7 +298,7 @@ df = data.frame(
   )
 )
 g2(df, y ~ x) |>
-  mark_image(encode = list(src = 'url')) |>
+  mark_image() |> encode(src = ~ url) |>
   style_mark(width = 30, height = 30)
 ```
 
@@ -322,9 +310,7 @@ df = data.frame(
   value = c(30, 25, 20, 18, 15, 12, 10, 8)
 )
 g2(df) |>
-  mark_word_cloud(
-    encode = list(text = 'text', value = 'value', color = 'text')
-  )
+  mark_word_cloud() |> encode(text = ~ text, value = ~ value, color = ~ text)
 ```
 
 ## Sankey
@@ -337,10 +323,8 @@ df = data.frame(
   value = c(25, 10, 15, 20, 20, 5, 10)
 )
 g2(df) |>
-  mark_sankey(
-    encode = list(source = 'source', target = 'target', value = 'value'),
-    layout = list(nodeAlign = 'center', nodePadding = 0.03)
-  )
+  mark_sankey() |> encode(source = ~ source, target = ~ target, value = ~ value) |>
+  layout_mark(nodeAlign = 'center', nodePadding = 0.03)
 ```
 
 ## Chord
@@ -351,10 +335,8 @@ df = data.frame(
   target = c('B', 'C', 'D', 'C', 'D', 'D'),
   value = c(5, 3, 2, 4, 1, 3)
 )
-g2(df) |>
-  mark_chord(
-    encode = list(source = 'source', target = 'target', value = 'value')
-  )
+g2(df) |> mark_chord() |>
+  encode(source = ~ source, target = ~ target, value = ~ value)
 ```
 
 ## Treemap
@@ -378,22 +360,15 @@ tree_data = list(
     ))
   )
 )
-g2() |>
-  mark_treemap(
-    data = list(type = 'inline', value = tree_data),
-    encode = list(value = 'value')
-  )
+g2() |> mark_treemap(data = inline_data(tree_data)) |> encode(value = ~ value)
 ```
 
 ## Pack (Circle Packing)
 
 ```{r}
 g2() |>
-  mark_pack(
-    data = list(type = 'inline', value = tree_data),
-    encode = list(value = 'value', color = 'depth'),
-    legend = FALSE
-  ) |>
+  mark_pack(data = inline_data(tree_data), legend = FALSE) |>
+  encode(value = ~ value, color = ~ depth) |>
   style_mark(labelText = js(
     '(d) => d.r >= 10 && d.height === 0 ? d.data.name : ""'
   ))
@@ -403,71 +378,43 @@ g2() |>
 
 ```{r}
 g2() |>
-  mark_gauge(
-    data = list(
-      type = 'inline',
-      value = list(target = 120, total = 400, name = 'score')
-    )
-  )
+  mark_gauge(data = inline_data(target = 120, total = 400, name = 'score'))
 ```
 
 ## Force Graph
 
 ```{r}
-g2() |>
-  mark_force_graph(
-    data = list(type = 'inline', value = list(
-      nodes = list(
-        list(id = 'CEO'), list(id = 'CTO'), list(id = 'CFO'),
-        list(id = 'VP Eng'), list(id = 'VP Sales'),
-        list(id = 'Dev Lead'), list(id = 'Backend'),
-        list(id = 'Frontend'), list(id = 'Accounting'),
-        list(id = 'Payroll'), list(id = 'Sales Rep 1'),
-        list(id = 'Sales Rep 2')
-      ),
-      links = list(
-        list(source = 'CEO', target = 'CTO'),
-        list(source = 'CEO', target = 'CFO'),
-        list(source = 'CEO', target = 'VP Sales'),
-        list(source = 'CTO', target = 'VP Eng'),
-        list(source = 'VP Eng', target = 'Dev Lead'),
-        list(source = 'Dev Lead', target = 'Backend'),
-        list(source = 'Dev Lead', target = 'Frontend'),
-        list(source = 'CFO', target = 'Accounting'),
-        list(source = 'CFO', target = 'Payroll'),
-        list(source = 'VP Sales', target = 'Sales Rep 1'),
-        list(source = 'VP Sales', target = 'Sales Rep 2'),
-        list(source = 'Backend', target = 'Frontend')
-      )
-    )),
-    nodeLabels = list(list(text = 'id'))
-  )
+nodes = c(
+  'CEO', 'CTO', 'CFO', 'VP Eng', 'VP Sales', 'Dev Lead', 'Backend',
+  'Frontend', 'Accounting', 'Payroll', 'Sales Rep 1', 'Sales Rep 2'
+)
+links = data.frame(
+  source = c('CEO', 'CEO', 'CEO', 'CTO', 'VP Eng', 'Dev Lead', 'Dev Lead',
+    'CFO', 'CFO', 'VP Sales', 'VP Sales', 'Backend'),
+  target = c('CTO', 'CFO', 'VP Sales', 'VP Eng', 'Dev Lead', 'Backend',
+    'Frontend', 'Accounting', 'Payroll', 'Sales Rep 1', 'Sales Rep 2', 'Frontend')
+)
+g2() |> mark_force_graph(data = graph_data(nodes, links)) |>
+  labels_node(text = ~ id)
 ```
 
 ## Tree
 
 ```{r}
-g2() |>
-  mark_tree(
-    data = list(type = 'inline', value = list(
-      name = 'Company', children = list(
-        list(name = 'Engineering', children = list(
-          list(name = 'Frontend'),
-          list(name = 'Backend'),
-          list(name = 'DevOps')
-        )),
-        list(name = 'Marketing', children = list(
-          list(name = 'SEO'),
-          list(name = 'Content')
-        )),
-        list(name = 'Finance', children = list(
-          list(name = 'Accounting'),
-          list(name = 'Payroll')
-        ))
-      )
+company = list(
+  name = 'Company', children = list(
+    list(name = 'Engineering', children = list(
+      list(name = 'Frontend'), list(name = 'Backend'), list(name = 'DevOps')
     )),
-    nodeLabels = list(list(text = 'name'))
+    list(name = 'Marketing', children = list(
+      list(name = 'SEO'), list(name = 'Content')
+    )),
+    list(name = 'Finance', children = list(
+      list(name = 'Accounting'), list(name = 'Payroll')
+    ))
   )
+)
+g2() |> mark_tree(data = inline_data(company)) |> labels_node(text = ~ name)
 ```
 
 ## Density
@@ -482,28 +429,8 @@ g2(iris, ~ Sepal.Width, color = ~ Species) |> mark_density()
 ## Sunburst
 
 ```{r}
-tree_data = list(
-  name = 'root', children = list(
-    list(name = 'Frontend', children = list(
-      list(name = 'React', value = 180),
-      list(name = 'Vue', value = 120),
-      list(name = 'Angular', value = 80)
-    )),
-    list(name = 'Backend', children = list(
-      list(name = 'Node.js', value = 150),
-      list(name = 'Python', value = 130),
-      list(name = 'Go', value = 90)
-    )),
-    list(name = 'Data', children = list(
-      list(name = 'R', value = 100),
-      list(name = 'Julia', value = 40)
-    ))
-  )
-)
 g2() |>
-  mark_sunburst(
-    data = list(type = 'inline', value = list(tree_data)),
-    encode = list(value = 'value')
-  ) |>
+  mark_sunburst(data = inline_data(tree_data, .array = TRUE)) |>
+  encode(value = ~ value) |>
   style_mark(inset = 0.5)
 ```

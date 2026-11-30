@@ -60,11 +60,11 @@ air_monthly = aggregate(cbind(Temp, Wind) ~ Month, data = airquality, FUN = mean
 air_monthly$Month = month.abb[air_monthly$Month]
 
 g2(air_monthly, ~ Month) |>
-  mark_interval(encode = list(y = 'Temp')) |>
+  mark_interval() |> encode(y = ~ Temp) |>
   style_mark(fill = '#85C5A6', fillOpacity = 0.7) |>
   scale_y(independent = TRUE) |>
   axis_y(title = 'Temperature (°F)', titleFill = '#85C5A6') |>
-  mark_line(encode = list(y = 'Wind')) |>
+  mark_line() |> encode(y = ~ Wind) |>
   style_mark(stroke = 'steelblue', lineWidth = 2) |>
   scale_y(independent = TRUE) |>
   axis_y(
