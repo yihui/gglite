@@ -43,7 +43,7 @@
 \usage{
 mark_(chart = NULL, type, ...)
 
-mark_interval(chart = NULL, ...)
+mark_interval(chart = NULL, ..., color = NULL)
 
 mark_line(chart = NULL, ...)
 
@@ -126,6 +126,11 @@ mark_partition(chart = NULL, ...)
 \code{transform}, \code{style}, \code{animate}, \code{labels}, \code{tooltip}, \code{axis}, \code{legend}.
 When \code{data} is a data frame, only columns referenced by the chart or
 mark-level encodings are kept. Wrap it in \code{\link[=I]{I()}} to preserve all columns.}
+
+\item{color}{For \code{mark_interval()}, a column name or one-sided formula
+mapping the mark's color channel. For a fixed color, use
+\code{style = list(fill = 'red')} instead. Do not combine this argument with
+\code{encode = list(color = ...)}.}
 }
 \value{
 The modified \code{g2} object.
@@ -247,6 +252,10 @@ e.g., \code{data = list(type = 'inline', value = list(tree))}.
 # Bar chart
 df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 g2(df, y ~ x) |> mark_interval()
+
+# Map the color channel at the mark level
+df$group = c('a', 'a', 'b')
+g2(df, y ~ x) |> mark_interval(color = ~ group)
 
 # Stacked bar chart
 df = data.frame(

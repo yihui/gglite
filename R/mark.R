@@ -9,6 +9,10 @@
 #'   `transform`, `style`, `animate`, `labels`, `tooltip`, `axis`, `legend`.
 #'   When `data` is a data frame, only columns referenced by the chart or
 #'   mark-level encodings are kept. Wrap it in [I()] to preserve all columns.
+#' @param color For `mark_interval()`, a column name or one-sided formula
+#'   mapping the mark's color channel. For a fixed color, use
+#'   `style = list(fill = 'red')` instead. Do not combine this argument with
+#'   `encode = list(color = ...)`.
 #' @return The modified `g2` object.
 mark_ = function(chart = NULL, type, ...) {
   mod = check_chart(mark_, chart, c(if (!missing(type)) list(type), list(...)))
@@ -32,6 +36,10 @@ mark_ = function(chart = NULL, type, ...) {
 #' df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 #' g2(df, y ~ x) |> mark_interval()
 #'
+#' # Map the color channel at the mark level
+#' df$group = c('a', 'a', 'b')
+#' g2(df, y ~ x) |> mark_interval(color = ~ group)
+#'
 #' # Stacked bar chart
 #' df = data.frame(
 #'   x = rep(c('A', 'B'), each = 2), y = c(3, 2, 5, 4),
@@ -39,7 +47,21 @@ mark_ = function(chart = NULL, type, ...) {
 #' )
 #' g2(df, y ~ x, color = ~ color) |>
 #'   mark_interval() |> transform('stackY')
-mark_interval = function(chart = NULL, ...) mark_(chart, 'interval', ...)
+mark_interval = function(chart = NULL, ..., color = NULL) {
+  opts = list(...)
+  if (!is.null(color)) {
+    color = as_var(color)
+    if (!is.character(color) || length(color) != 1L ||
+        is.na(color) || !nzchar(color))
+      stop("'color' must be a column name or a one-sided formula")
+    if (!is.null(opts$encode) && !is.list(opts$encode))
+      stop("'encode' must be a list when 'color' is supplied")
+    if ('color' %in% names(opts$encode))
+      stop("Use either 'color' or 'encode$color', not both")
+    opts$encode$color = color
+  }
+  do.call(mark_, c(list(chart, 'interval'), opts))
+}
 
 #' @details `mark_line()`: Add a line mark (connects points sorted by x).
 #' @rdname mark_
