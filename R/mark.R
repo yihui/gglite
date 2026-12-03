@@ -9,6 +9,11 @@
 #'   `transform`, `style`, `animate`, `labels`, `tooltip`, `axis`, `legend`.
 #'   When `data` is a data frame, only columns referenced by the chart or
 #'   mark-level encodings are kept. Wrap it in [I()] to preserve all columns.
+#'   For reference lines, ranges, connectors, and gauges, unnamed arguments
+#'   can specify positions or gauge data directly. Named options, including
+#'   `x` and `y`, are passed to G2. Unnamed values cannot be combined with
+#'   `data`, and unnamed positions cannot be combined with conflicting
+#'   encodings.
 #' @return The modified `g2` object.
 mark_ = function(chart = NULL, type, ...) {
   mod = check_chart(mark_, chart, c(if (!missing(type)) list(type), list(...)))
@@ -81,9 +86,7 @@ mark_area = function(chart = NULL, ...) mark_(chart, 'area', ...)
 #'
 #' # 2-D histogram using bin transform
 #' g2(mtcars, hp ~ mpg) |>
-#'   mark_rect(
-#'     transform = list(list(type = 'bin', thresholdsX = 10, thresholdsY = 10))
-#'   )
+#'   mark_rect() |> transform('bin', thresholdsX = 10, thresholdsY = 10)
 mark_rect = function(chart = NULL, ...) mark_(chart, 'rect', ...)
 
 #' @details `mark_cell()`: Draw rectangular cells, commonly used for heatmaps
@@ -107,7 +110,7 @@ mark_cell = function(chart = NULL, ...) mark_(chart, 'cell', ...)
 #' df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 #' g2(df, y ~ x) |>
 #'   mark_interval() |>
-#'   mark_text(encode = list(text = 'y'))
+#'   mark_text() |> encode(text = ~ y)
 mark_text = function(chart = NULL, ...) mark_(chart, 'text', ...)
 
 #' @details `mark_path()`: Connect points in data order (unlike line, which
@@ -142,9 +145,8 @@ mark_polygon = function(chart = NULL, ...) mark_(chart, 'polygon', ...)
 #' # Image mark at two data points
 #' df = data.frame(x = 1:2, y = 1:2)
 #' g2(df, y ~ x) |>
-#'   mark_image(style = list(
-#'     src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ'
-#'   ))
+#'   mark_image() |>
+#'   style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
 mark_image = function(chart = NULL, ...) mark_(chart, 'image', ...)
 
 #' @details `mark_link()`: Draw links (lines) between pairs of points.
@@ -155,61 +157,104 @@ mark_image = function(chart = NULL, ...) mark_(chart, 'image', ...)
 #' # Link mark connecting pairs of points
 #' df = data.frame(x = c(0, 1), y = c(0, 0), x1 = c(1, 2), y1 = c(1, 1))
 #' g2(df) |>
-#'   mark_link(encode = list(x = c('x', 'x1'), y = c('y', 'y1')))
+#'   mark_link() |> encode(x = c('x', 'x1'), y = c('y', 'y1'))
 mark_link = function(chart = NULL, ...) mark_(chart, 'link', ...)
 
 # ---- Reference / annotation marks ----
 
 #' @details `mark_line_x()`: Draw a vertical reference line at a given x
-#'   position.
+#'   position. An unnamed argument specifies the position directly.
 #' @rdname mark_
 #' @export
 #' @examples
 #'
 #' # Scatter plot with reference lines and shaded regions
 #' p = g2(mtcars, hp ~ mpg) |> mark_point()
-#' p |> mark_line_x(data = list(list(x = 20)),
-#'   style = list(stroke = 'red', lineDash = c(4, 4)))
-mark_line_x = function(chart = NULL, ...) mark_(chart, 'lineX', ...)
+#' p |> mark_line_x(20) |> style_mark(stroke = 'red', lineDash = c(4, 4))
+mark_line_x = function(chart = NULL, ...)
+  mark_reference(mark_line_x, chart, 'lineX', 'x', 1L, list(...))
 
 #' @details `mark_line_y()`: Draw a horizontal reference line at a given y
-#'   position.
+#'   position. An unnamed argument specifies the position directly.
 #' @rdname mark_
 #' @export
 #' @examples
-#' p |> mark_line_y(data = list(list(y = 150)),
-#'   style = list(stroke = 'red', lineDash = c(4, 4)))
-mark_line_y = function(chart = NULL, ...) mark_(chart, 'lineY', ...)
+#' p |> mark_line_y(150) |> style_mark(stroke = 'red', lineDash = c(4, 4))
+mark_line_y = function(chart = NULL, ...)
+  mark_reference(mark_line_y, chart, 'lineY', 'y', 1L, list(...))
 
 #' @details `mark_range()`: Shade a rectangular region defined by x and y
-#'   intervals.
+#'   intervals. Pass the x and y intervals as two unnamed arguments.
 #' @rdname mark_
 #' @export
 #' @examples
-#' p |> mark_range(
-#'   data = list(list(x = c(15, 25), y = c(100, 200))),
-#'   style = list(fill = 'steelblue', fillOpacity = 0.15)
-#' )
-mark_range = function(chart = NULL, ...) mark_(chart, 'range', ...)
+#' p |> mark_range(c(15, 25), c(100, 200)) |>
+#'   style_mark(fill = 'steelblue', fillOpacity = 0.15)
+mark_range = function(chart = NULL, ...)
+  mark_reference(mark_range, chart, 'range', c('x', 'y'), 2L, list(...))
 
 #' @details `mark_range_x()`: Shade a vertical band defined by an x interval.
+#'   An unnamed argument specifies the interval directly.
 #' @rdname mark_
 #' @export
 #' @examples
-#' p |> mark_range_x(data = list(list(x = c(15, 25))),
-#'   style = list(fill = 'steelblue', fillOpacity = 0.15))
-mark_range_x = function(chart = NULL, ...) mark_(chart, 'rangeX', ...)
+#' p |> mark_range_x(c(15, 25)) |>
+#'   style_mark(fill = 'steelblue', fillOpacity = 0.15)
+mark_range_x = function(chart = NULL, ...)
+  mark_reference(mark_range_x, chart, 'rangeX', 'x', 2L, list(...))
 
 #' @details `mark_range_y()`: Shade a horizontal band defined by a y interval.
+#'   An unnamed argument specifies the interval directly.
 #' @rdname mark_
 #' @export
 #' @examples
-#' p |> mark_range_y(data = list(list(y = c(100, 200))),
-#'   style = list(fill = 'orange', fillOpacity = 0.15))
-mark_range_y = function(chart = NULL, ...) mark_(chart, 'rangeY', ...)
+#' p |> mark_range_y(c(100, 200)) |>
+#'   style_mark(fill = 'orange', fillOpacity = 0.15)
+mark_range_y = function(chart = NULL, ...)
+  mark_reference(mark_range_y, chart, 'rangeY', 'y', 2L, list(...))
+
+mark_inline = function(fn, chart, type, args, convert) {
+  mod = check_chart(fn, chart, args)
+  if (!is.null(mod)) return(mod)
+  nms = names(args)
+  if (is.null(nms)) nms = rep('', length(args))
+  values = args[!nzchar(nms)]
+  opts = args[nzchar(nms)]
+  if (length(values)) {
+    if ('data' %in% names(opts))
+      stop('Cannot combine unnamed values with mark data')
+    inline = convert(values)
+    if (!is.null(inline$encode) && 'encode' %in% names(opts) && (
+      !is.list(opts$encode) || any(names(inline$encode) %in% names(opts$encode))
+    )) stop('Cannot combine unnamed positions with conflicting encodings')
+    opts = modifyList(opts, inline)
+  }
+  do.call(mark_, c(list(chart, type), opts))
+}
+
+mark_reference = function(
+  fn, chart, type, channels, size, args, endpoints = FALSE
+) {
+  mark_inline(fn, chart, type, args, function(positions) {
+    if (length(positions) != length(channels) ||
+        any(!vapply(positions, function(x) is.atomic(x) && length(x) == size,
+                    logical(1))))
+      stop('Supply ', length(channels), ' unnamed position(s), each of length ', size)
+    if (endpoints) {
+      positions = unlist(lapply(positions, as.list), recursive = FALSE)
+      channels = as.vector(rbind(channels, paste0(channels, '1')))
+    }
+    names(positions) = channels
+    list(
+      data = list(type = 'inline', value = list(positions)),
+      encode = as.list(setNames(channels, channels))
+    )
+  })
+}
 
 #' @details `mark_connector()`: Draw a connector line with optional labels
-#'   between two data points.
+#'   between two data points. Pass the x and y coordinates as two unnamed
+#'   two-element vectors.
 #' @rdname mark_
 #' @export
 #' @examples
@@ -217,13 +262,15 @@ mark_range_y = function(chart = NULL, ...) mark_(chart, 'rangeY', ...)
 #' # Bar chart with connector annotation
 #' df = data.frame(x = c('A', 'B'), y = c(3, 7))
 #' g2(df, y ~ x) |>
-#'   mark_interval() |>
-#'   mark_connector(
-#'     data = list(list(x = 'A', x1 = 'B')),
-#'     encode = list(x = 'x', x1 = 'x1'),
-#'     labels = list(list(text = '+133%'))
-#'   )
-mark_connector = function(chart = NULL, ...) mark_(chart, 'connector', ...)
+#'   mark_interval() |> style_mark(fill = '#ddd') |>
+#'   mark_connector(c('A', 'B'), c(3, 7)) |>
+#'   style_mark(strokeOpacity = 1) |>
+#'   labels(text = '+133%')
+mark_connector = function(chart = NULL, ...)
+  mark_reference(
+    mark_connector, chart, 'connector', c('x', 'y'), 2L, list(...),
+    endpoints = TRUE
+  )
 
 # ---- Statistical / composite marks ----
 
@@ -269,39 +316,59 @@ mark_density = function(chart = NULL, ...) {
   mod = check_chart(mark_density, chart, list(...))
   if (!is.null(mod)) return(mod)
   opts = list(...)
-  # Auto-configure KDE when no explicit data/encode provided
+  chart = mark_(chart, 'density', ...)
   if (is.null(opts$data) && is.null(opts$encode) && is.data.frame(chart$data)) {
-    aes = chart$aesthetics
-    field = aes$x
-    color = aes$color
+    n = length(chart$layers)
+    attr(chart$layers[[n]], 'density_auto') =
+      list(field = NULL, color = chart$aesthetics$color)
+    field = chart$aesthetics$x
     if (!is.null(field) && is.numeric(chart$data[[field]])) {
-      # Use color variable as the x-axis band; fall back to field name
-      chart$data$.x = if (!is.null(color)) chart$data[[color]] else field
-      group_by = list('.x')
-      if (!is.null(color)) group_by = c(group_by, list(color))
-      layer = list(
-        type = 'density',
-        data = list(transform = list(list(
-          type = 'kde', field = field,
-          groupBy = group_by, size = 20L
-        ))),
-        encode = list(
-          x = '.x', y = 'y', size = 'size',
-          color = color
-        ),
-        tooltip = FALSE
+      chart = encode_density(
+        chart, list(x = field, color = chart$aesthetics$color)
       )
       chart$aesthetics$x = NULL
-      # Default axis titles: x = grouping variable, y = numeric field
-      if (is.null(chart$axes$x$title))
-        chart$axes$x$title = if (!is.null(color)) color else field
-      if (is.null(chart$axes$y$title)) chart$axes$y$title = field
-      if (length(opts)) layer = modifyList(layer, opts)
-      chart$layers = c(chart$layers, list(layer))
-      return(chart)
     }
   }
-  mark_(chart, 'density', ...)
+  chart
+}
+
+encode_density = function(chart, mappings) {
+  n = length(chart$layers)
+  layer = chart$layers[[n]]
+  auto = attr(layer, 'density_auto')
+  if (is.null(auto) || !any(c('x', 'color') %in% names(mappings))) return(chart)
+  field = if ('x' %in% names(mappings)) mappings$x else auto$field
+  color = if ('color' %in% names(mappings)) mappings$color else auto$color
+  if (!is.null(field) && (
+    !is.character(field) || length(field) != 1L ||
+    !field %in% names(chart$data) || !is.numeric(chart$data[[field]])
+  )) stop("Density 'x' must name a numeric column")
+  if (!is.null(color) && (
+    !is.character(color) || length(color) != 1L ||
+    !color %in% names(chart$data)
+  )) stop("Density 'color' must name a column")
+  if (!is.null(field)) {
+    chart$data$.x = if (is.null(color)) field else chart$data[[color]]
+    layer$data = list(transform = list(list(
+      type = 'kde', field = field,
+      groupBy = c(list('.x'), if (!is.null(color)) list(color)), size = 20L
+    )))
+    layer$encode = modifyList(
+      list(x = '.x', y = 'y', size = 'size'), layer$encode %||% list()
+    )
+    layer$encode$x = '.x'
+    layer$encode$color = color
+    if (is.null(layer$tooltip)) layer$tooltip = FALSE
+    if (is.null(chart$axes$x$title) ||
+        identical(chart$axes$x$title, auto$color %||% auto$field))
+      chart$axes$x$title = color %||% field
+    if (is.null(chart$axes$y$title) ||
+        identical(chart$axes$y$title, auto$field))
+      chart$axes$y$title = field
+  }
+  attr(layer, 'density_auto') = list(field = field, color = color)
+  chart$layers[[n]] = layer
+  chart
 }
 
 #' @details `mark_heatmap()`: A composite mark for rendering heatmaps from
@@ -348,11 +415,9 @@ mark_edge = function(chart = NULL, ...) mark_(chart, 'edge', ...)
 #'   source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
 #'   value = c(5, 3, 2)
 #' )
-#' g2(df) |>
-#'   mark_sankey(
-#'     encode = list(source = 'source', target = 'target', value = 'value'),
-#'     layout = list(nodeAlign = 'center')
-#'   )
+#' g2(df) |> mark_sankey() |>
+#'   encode(source = ~ source, target = ~ target, value = ~ value) |>
+#'   layout_mark(nodeAlign = 'center')
 mark_sankey = function(chart = NULL, ...) mark_(chart, 'sankey', ...)
 
 #' @details `mark_chord()`: Draw a chord diagram. Data should have `source`,
@@ -360,10 +425,8 @@ mark_sankey = function(chart = NULL, ...) mark_(chart, 'sankey', ...)
 #' @rdname mark_
 #' @export
 #' @examples
-#' g2(df) |>
-#'   mark_chord(
-#'     encode = list(source = 'source', target = 'target', value = 'value')
-#'   )
+#' g2(df) |> mark_chord() |>
+#'   encode(source = ~ source, target = ~ target, value = ~ value)
 mark_chord = function(chart = NULL, ...) mark_(chart, 'chord', ...)
 
 #' @details `mark_treemap()`: Draw a treemap layout. Data should be
@@ -381,11 +444,7 @@ mark_chord = function(chart = NULL, ...) mark_(chart, 'chord', ...)
 #'     list(name = 'C', value = 15)
 #'   )
 #' )
-#' g2() |>
-#'   mark_treemap(
-#'     data = list(value = tree_data),
-#'     encode = list(value = 'value')
-#'   )
+#' g2() |> mark_treemap(data = list(value = tree_data)) |> encode(value = ~ value)
 mark_treemap = function(chart = NULL, ...) mark_(chart, 'treemap', ...)
 
 #' @details `mark_pack()`: Draw a circle packing layout. Data format is the
@@ -393,11 +452,8 @@ mark_treemap = function(chart = NULL, ...) mark_(chart, 'treemap', ...)
 #' @rdname mark_
 #' @export
 #' @examples
-#' g2() |>
-#'   mark_pack(
-#'     data = list(value = tree_data),
-#'     encode = list(value = 'value', color = 'name')
-#'   )
+#' g2() |> mark_pack(data = list(value = tree_data)) |>
+#'   encode(value = ~ value, color = ~ name)
 mark_pack = function(chart = NULL, ...) mark_(chart, 'pack', ...)
 
 #' @details `mark_force_graph()`: Draw a force-directed graph layout.
@@ -421,13 +477,30 @@ mark_tree = function(chart = NULL, ...) mark_(chart, 'tree', ...)
 #'   value = c(30, 25, 20, 15, 10, 5)
 #' )
 #' g2(df) |>
-#'   mark_word_cloud(encode = list(text = 'text', value = 'value', color = 'text'))
+#'   mark_word_cloud() |> encode(text = ~ text, value = ~ value, color = ~ text)
 mark_word_cloud = function(chart = NULL, ...) mark_(chart, 'wordCloud', ...)
 
-#' @details `mark_gauge()`: Draw a gauge (speedometer) chart.
+#' @details `mark_gauge()`: Draw a gauge (speedometer) chart. An unnamed
+#'   argument can supply a proportion or a list containing `target`, `total`,
+#'   and optionally `name`, `percent`, and `thresholds`.
 #' @rdname mark_
 #' @export
-mark_gauge = function(chart = NULL, ...) mark_(chart, 'gauge', ...)
+#' @examples
+#' g2() |> mark_gauge(0.6)
+#' g2() |> mark_gauge(list(target = 120, total = 400, name = 'score'))
+mark_gauge = function(chart = NULL, ...) {
+  mark_inline(mark_gauge, chart, 'gauge', list(...), function(values) {
+    if (length(values) != 1L)
+      stop('Supply one unnamed proportion or named list of gauge data')
+    value = values[[1]]
+    scalar = is.numeric(value) && length(value) == 1L
+    object = is.list(value) && !is.data.frame(value) &&
+      !is.null(names(value)) && all(nzchar(names(value)))
+    if (!scalar && !object)
+      stop('Supply one unnamed proportion or named list of gauge data')
+    list(data = if (is.list(value)) list(value = value) else value)
+  })
+}
 
 #' @details `mark_liquid()`: Draw a liquid fill gauge.
 #' @rdname mark_
@@ -435,10 +508,7 @@ mark_gauge = function(chart = NULL, ...) mark_(chart, 'gauge', ...)
 #' @examples
 #'
 #' # Liquid fill gauge
-#' g2() |>
-#'   mark_liquid(data = list(list(value = 0.3)),
-#'     encode = list(y = 'value'),
-#'     style = list(textContent = '30%'))
+#' g2() |> mark_liquid(data = 0.3) |> style_mark(contentText = '30%')
 mark_liquid = function(chart = NULL, ...) mark_(chart, 'liquid', ...)
 
 #' @details `mark_shape()`: A custom mark whose rendering is controlled by a
@@ -450,7 +520,7 @@ mark_shape = function(chart = NULL, ...) mark_(chart, 'shape', ...)
 #' @details `mark_sunburst()`: A composite mark for sunburst (radial partition)
 #'   visualization of hierarchical data. This wraps the partition mark with
 #'   polar coordinates. The data should be a nested tree structure wrapped in a
-#'   list, e.g., `data = list(type = 'inline', value = list(tree))`.
+#'   list, e.g., `data = list(value = list(tree))`.
 #' @rdname mark_
 #' @export
 #' @examples
@@ -462,10 +532,8 @@ mark_shape = function(chart = NULL, ...) mark_(chart, 'shape', ...)
 #'   )),
 #'   list(name = 'B', value = 20)
 #' ))
-#' g2() |> mark_sunburst(
-#'   data = list(type = 'inline', value = list(tree)),
-#'   encode = list(value = 'value')
-#' )
+#' g2() |> mark_sunburst(data = list(value = list(tree))) |>
+#'   encode(value = ~ value)
 mark_sunburst = function(chart = NULL, ...) {
   mod = check_chart(mark_sunburst, chart, list(...))
   if (!is.null(mod)) return(mod)
@@ -478,13 +546,14 @@ mark_sunburst = function(chart = NULL, ...) {
   layer = list(type = 'partition')
   if (length(opts)) layer = modifyList(layer, opts)
   chart$layers = c(chart$layers, list(layer))
+  chart$last_op = 'mark'
   chart
 }
 
 #' @details `mark_partition()`: A composite mark for hierarchical icicle chart
 #'   visualization. For a radial (sunburst) layout, use [mark_sunburst()]
 #'   instead. The data should be a nested tree structure wrapped in a list,
-#'   e.g., `data = list(type = 'inline', value = list(tree))`.
+#'   e.g., `data = list(value = list(tree))`.
 #' @rdname mark_
 #' @export
 mark_partition = function(chart = NULL, ...) mark_(chart, 'partition', ...)

@@ -1,5 +1,17 @@
 library(testit)
 
+assert('theme_elem() merges options without replacing the theme', {
+  chart = g2(mtcars, hp ~ mpg) |>
+    theme_dark() |> theme_elem('view', viewFill = 'red') |>
+    theme_elem('view', plotFill = 'blue')
+  theme = build_config(chart)$theme
+  (theme$type %==% 'dark')
+  (theme$view$viewFill %==% 'red')
+  (theme$view$plotFill %==% 'blue')
+  chart = g2(mtcars, hp ~ mpg) + theme_elem('view', viewFill = 'red')
+  (build_config(chart)$theme$view$viewFill %==% 'red')
+})
+
 assert('theme_classic() sets classic theme', {
   chart = g2() |> mark_point() |> theme_classic()
   (chart$theme$type %==% 'classic')

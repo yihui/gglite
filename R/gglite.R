@@ -274,6 +274,8 @@ canvas = function(
 #'
 #' Map data columns to visual channels (x, y, color, size, shape, etc.).
 #' Use formulas (e.g., `x = ~ col`) or character strings (e.g., `x = 'col'`).
+#' After a mark, mappings apply to that mark; otherwise they apply to the
+#' chart. Mark-level mappings override chart-level mappings.
 #'
 #' @param chart A `g2` object.
 #' @param ... Named mappings as `name = ~column` formulas or character strings,
@@ -282,10 +284,22 @@ canvas = function(
 #' @export
 #' @examples
 #' g2(mtcars) |> encode(x = ~ mpg, y = ~ hp)
+#' g2(iris, Sepal.Length ~ Sepal.Width) |>
+#'   mark_point() |> encode(color = ~ Species)
 encode = function(chart = NULL, ...) {
   mod = check_chart(encode, chart, list(...))
   if (!is.null(mod)) return(mod)
-  chart$aesthetics = modifyList(chart$aesthetics, as_vars(list(...)))
+  mappings = as_vars(list(...))
+  if (mark_ctx(chart)) {
+    chart = encode_density(chart, mappings)
+    n = length(chart$layers)
+    if (!is.null(attr(chart$layers[[n]], 'density_auto'))) mappings$x = NULL
+    chart$layers[[n]]$encode = modifyList(
+      chart$layers[[n]]$encode %||% list(), mappings
+    )
+  } else {
+    chart$aesthetics = modifyList(chart$aesthetics, mappings)
+  }
   chart
 }
 

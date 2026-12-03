@@ -58,3 +58,26 @@ theme_dark = function(chart = NULL, ...) theme_(chart, 'dark', ...)
 #' @rdname theme_
 #' @export
 theme_academy = function(chart = NULL, ...) theme_(chart, 'academy', ...)
+
+#' Configure a Theme Component
+#'
+#' Add options to one theme component, such as `'view'`, `'axis'`, or
+#' `'legendCategory'`, without replacing the other theme settings.
+#'
+#' @param chart A `g2` object.
+#' @param component G2 theme component name.
+#' @param ... Options for the component.
+#' @return The modified `g2` object.
+#' @export
+#' @examples
+#' g2(mtcars, hp ~ mpg) |>
+#'   theme_light() |> theme_elem('view', viewFill = '#fff3bf')
+theme_elem = function(chart = NULL, component, ...) {
+  mod = check_chart(
+    theme_elem, chart, c(if (!missing(component)) list(component), list(...))
+  )
+  if (!is.null(mod)) return(mod)
+  current = chart$theme[[component]]
+  chart$theme[[component]] = modifyList(as.list(current), list(...))
+  chart
+}

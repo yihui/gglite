@@ -27,6 +27,34 @@ assert('encode() accepts formula aesthetics', {
   (chart$aesthetics$color %==% 'cyl')
 })
 
+assert('encode() targets the latest mark after mark creation', {
+  chart = g2(mtcars, x = 'mpg') |>
+    encode(color = ~ cyl) |>
+    mark_interval() |> encode(y = ~ hp) |>
+    mark_line() |> encode(y = 'wt')
+  cfg = build_config(chart)
+  (chart$aesthetics$color %==% 'cyl')
+  (is.null(chart$aesthetics$y))
+  (cfg$children[[1]]$encode$y %==% 'hp')
+  (cfg$children[[2]]$encode$y %==% 'wt')
+  (cfg$children[[2]]$encode$color %==% 'cyl')
+  (all(c('hp', 'wt') %in% names(cfg$data$value)))
+  (build_config(g2(mtcars) + mark_point() + encode(x = ~ mpg))$
+    children[[1]]$encode$x %==% 'mpg')
+})
+
+assert('encode() configures density grouping after the mark', {
+  chart = g2(iris, ~ Sepal.Width) |>
+    mark_density() |> encode(color = ~ Species)
+  cfg = build_config(chart)
+  (cfg$children[[1]]$encode$color %==% 'Species')
+  (cfg$children[[1]]$data$transform[[1]]$groupBy %==% list('.x', 'Species'))
+  (cfg$data$value$.x %==% iris$Species)
+  chart = g2(iris) |> mark_density() |> encode(x = ~ Sepal.Width)
+  (build_config(chart)$children[[1]]$data$transform[[1]]$field %==%
+    'Sepal.Width')
+})
+
 assert('pipe chaining works end-to-end', {
   chart = g2(mtcars, x = 'mpg', y = 'hp') |>
     mark_point() |>

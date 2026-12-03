@@ -90,6 +90,14 @@ data_transform_vars = function(data) {
   lapply(data$transform, `[`, c('field', 'fields', 'groupBy', 'by'))
 }
 
+tooltip_vars = function(tooltip) {
+  if (!is.list(tooltip)) return()
+  c(
+    tooltip$field, tooltip$title,
+    lapply(tooltip$items, function(item) if (is.list(item)) item$field)
+  )
+}
+
 #' Collect Variable Names Used in a Chart
 #'
 #' Gathers all column names referenced by the chart's aesthetic mappings,
@@ -108,8 +116,7 @@ collect_vars = function(chart) {
   vars2 = lapply(chart$layers, function(layer) {
     if (!is.data.frame(layer$data)) c(
       layer$encode, lapply(layer$labels, `[[`, 'text'),
-      if (is.list(layer$tooltip)) layer$tooltip$title,
-      data_transform_vars(layer$data)
+      tooltip_vars(layer$tooltip), data_transform_vars(layer$data)
     )
   })
   unlist(c(vars, vars2))

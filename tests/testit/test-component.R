@@ -51,3 +51,40 @@ assert('slider_x() and scroll_y() are shortcuts', {
   (isTRUE(chart$sliders$x))
   (isTRUE(chart$scrollbars$y))
 })
+
+assert('mark tooltip and layout verbs configure only the latest mark', {
+  chart = g2(mtcars, hp ~ mpg) |>
+    mark_point() |> tooltip_mark(FALSE) |>
+    mark_line() |> tooltip_mark(channel = 'y', name = 'Power') |>
+    layout_mark(nodeAlign = 'center') |>
+    tooltip(shared = TRUE)
+  cfg = build_config(chart)
+  (isFALSE(cfg$children[[1]]$tooltip))
+  (cfg$children[[2]]$tooltip %==% list(channel = 'y', name = 'Power'))
+  (cfg$children[[2]]$layout$nodeAlign %==% 'center')
+  (isTRUE(cfg$interaction$tooltip$shared))
+  deferred = g2(mtcars, hp ~ mpg) + mark_point() + tooltip_mark(FALSE)
+  (isFALSE(build_config(deferred)$children[[1]]$tooltip))
+})
+
+assert('mark tooltip fields are retained in mark-level data', {
+  df = data.frame(x = 1:3, y = 4:6, label = letters[1:3], unused = 1:3)
+  chart = g2() |> mark_point(data = df) |>
+    encode(x = ~ x, y = ~ y) |> tooltip_mark(field = 'label')
+  data = build_config(chart)$children[[1]]$data$value
+  (data$label %==% df$label)
+  (!('unused' %in% names(data)))
+})
+
+assert('tooltip title and items compose with an existing mark tooltip', {
+  chart = g2(mtcars, hp ~ mpg) |> mark_point() |>
+    tooltip_mark(channel = 'y', name = 'Power') |>
+    tooltip_title(channel = 'x') |>
+    tooltip_item(field = 'wt', name = 'Weight')
+  cfg = build_config(chart)
+  tip = cfg$children[[1]]$tooltip
+  (tip$title$channel %==% 'x')
+  (tip$items[[1]] %==% list(channel = 'y', name = 'Power'))
+  (tip$items[[2]] %==% list(field = 'wt', name = 'Weight'))
+  ('wt' %in% names(cfg$data$value))
+})

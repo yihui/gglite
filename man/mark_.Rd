@@ -125,7 +125,12 @@ mark_partition(chart = NULL, ...)
 \item{...}{Mark-level options passed to G2, such as \code{data}, \code{encode},
 \code{transform}, \code{style}, \code{animate}, \code{labels}, \code{tooltip}, \code{axis}, \code{legend}.
 When \code{data} is a data frame, only columns referenced by the chart or
-mark-level encodings are kept. Wrap it in \code{\link[=I]{I()}} to preserve all columns.}
+mark-level encodings are kept. Wrap it in \code{\link[=I]{I()}} to preserve all columns.
+For reference lines, ranges, connectors, and gauges, unnamed arguments
+can specify positions or gauge data directly. Named options, including
+\code{x} and \code{y}, are passed to G2. Unnamed values cannot be combined with
+\code{data}, and unnamed positions cannot be combined with conflicting
+encodings.}
 }
 \value{
 The modified \code{g2} object.
@@ -162,20 +167,23 @@ sorts by x).
 \code{mark_link()}: Draw links (lines) between pairs of points.
 
 \code{mark_line_x()}: Draw a vertical reference line at a given x
-position.
+position. An unnamed argument specifies the position directly.
 
 \code{mark_line_y()}: Draw a horizontal reference line at a given y
-position.
+position. An unnamed argument specifies the position directly.
 
 \code{mark_range()}: Shade a rectangular region defined by x and y
-intervals.
+intervals. Pass the x and y intervals as two unnamed arguments.
 
 \code{mark_range_x()}: Shade a vertical band defined by an x interval.
+An unnamed argument specifies the interval directly.
 
 \code{mark_range_y()}: Shade a horizontal band defined by a y interval.
+An unnamed argument specifies the interval directly.
 
 \code{mark_connector()}: Draw a connector line with optional labels
-between two data points.
+between two data points. Pass the x and y coordinates as two unnamed
+two-element vectors.
 
 \code{mark_box()}: Draw pre-computed box elements (for custom box
 plots).
@@ -225,7 +233,9 @@ same as \code{mark_treemap()}.
 
 \code{mark_word_cloud()}: Draw a word cloud.
 
-\code{mark_gauge()}: Draw a gauge (speedometer) chart.
+\code{mark_gauge()}: Draw a gauge (speedometer) chart. An unnamed
+argument can supply a proportion or a list containing \code{target}, \code{total},
+and optionally \code{name}, \code{percent}, and \code{thresholds}.
 
 \code{mark_liquid()}: Draw a liquid fill gauge.
 
@@ -235,12 +245,12 @@ JavaScript render function.
 \code{mark_sunburst()}: A composite mark for sunburst (radial partition)
 visualization of hierarchical data. This wraps the partition mark with
 polar coordinates. The data should be a nested tree structure wrapped in a
-list, e.g., \code{data = list(type = 'inline', value = list(tree))}.
+list, e.g., \code{data = list(value = list(tree))}.
 
 \code{mark_partition()}: A composite mark for hierarchical icicle chart
 visualization. For a radial (sunburst) layout, use \code{\link[=mark_sunburst]{mark_sunburst()}}
 instead. The data should be a nested tree structure wrapped in a list,
-e.g., \code{data = list(type = 'inline', value = list(tree))}.
+e.g., \code{data = list(value = list(tree))}.
 }
 \examples{
 
@@ -269,9 +279,7 @@ p |> mark_area()
 
 # 2-D histogram using bin transform
 g2(mtcars, hp ~ mpg) |>
-  mark_rect(
-    transform = list(list(type = 'bin', thresholdsX = 10, thresholdsY = 10))
-  )
+  mark_rect() |> transform('bin', thresholdsX = 10, thresholdsY = 10)
 
 # Heatmap cells
 df = expand.grid(x = LETTERS[1:4], y = LETTERS[1:4])
@@ -282,7 +290,7 @@ g2(df, y ~ x, color = ~ value) |> mark_cell()
 df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 g2(df, y ~ x) |>
   mark_interval() |>
-  mark_text(encode = list(text = 'y'))
+  mark_text() |> encode(text = ~ y)
 
 # Spiral path (points connected in data order)
 n = 100
@@ -297,39 +305,32 @@ g2(df, y ~ x) |> mark_polygon()
 # Image mark at two data points
 df = data.frame(x = 1:2, y = 1:2)
 g2(df, y ~ x) |>
-  mark_image(style = list(
-    src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ'
-  ))
+  mark_image() |>
+  style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
 
 # Link mark connecting pairs of points
 df = data.frame(x = c(0, 1), y = c(0, 0), x1 = c(1, 2), y1 = c(1, 1))
 g2(df) |>
-  mark_link(encode = list(x = c('x', 'x1'), y = c('y', 'y1')))
+  mark_link() |> encode(x = c('x', 'x1'), y = c('y', 'y1'))
 
 # Scatter plot with reference lines and shaded regions
 p = g2(mtcars, hp ~ mpg) |> mark_point()
-p |> mark_line_x(data = list(list(x = 20)),
-  style = list(stroke = 'red', lineDash = c(4, 4)))
-p |> mark_line_y(data = list(list(y = 150)),
-  style = list(stroke = 'red', lineDash = c(4, 4)))
-p |> mark_range(
-  data = list(list(x = c(15, 25), y = c(100, 200))),
-  style = list(fill = 'steelblue', fillOpacity = 0.15)
-)
-p |> mark_range_x(data = list(list(x = c(15, 25))),
-  style = list(fill = 'steelblue', fillOpacity = 0.15))
-p |> mark_range_y(data = list(list(y = c(100, 200))),
-  style = list(fill = 'orange', fillOpacity = 0.15))
+p |> mark_line_x(20) |> style_mark(stroke = 'red', lineDash = c(4, 4))
+p |> mark_line_y(150) |> style_mark(stroke = 'red', lineDash = c(4, 4))
+p |> mark_range(c(15, 25), c(100, 200)) |>
+  style_mark(fill = 'steelblue', fillOpacity = 0.15)
+p |> mark_range_x(c(15, 25)) |>
+  style_mark(fill = 'steelblue', fillOpacity = 0.15)
+p |> mark_range_y(c(100, 200)) |>
+  style_mark(fill = 'orange', fillOpacity = 0.15)
 
 # Bar chart with connector annotation
 df = data.frame(x = c('A', 'B'), y = c(3, 7))
 g2(df, y ~ x) |>
-  mark_interval() |>
-  mark_connector(
-    data = list(list(x = 'A', x1 = 'B')),
-    encode = list(x = 'x', x1 = 'x1'),
-    labels = list(list(text = '+133\%'))
-  )
+  mark_interval() |> style_mark(fill = '#ddd') |>
+  mark_connector(c('A', 'B'), c(3, 7)) |>
+  style_mark(strokeOpacity = 1) |>
+  labels(text = '+133\%')
 
 # Box plot and beeswarm
 p = g2(iris, Sepal.Width ~ Species)
@@ -348,15 +349,11 @@ df = data.frame(
   source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
   value = c(5, 3, 2)
 )
-g2(df) |>
-  mark_sankey(
-    encode = list(source = 'source', target = 'target', value = 'value'),
-    layout = list(nodeAlign = 'center')
-  )
-g2(df) |>
-  mark_chord(
-    encode = list(source = 'source', target = 'target', value = 'value')
-  )
+g2(df) |> mark_sankey() |>
+  encode(source = ~ source, target = ~ target, value = ~ value) |>
+  layout_mark(nodeAlign = 'center')
+g2(df) |> mark_chord() |>
+  encode(source = ~ source, target = ~ target, value = ~ value)
 
 # Treemap and circle packing
 tree_data = list(
@@ -366,16 +363,9 @@ tree_data = list(
     list(name = 'C', value = 15)
   )
 )
-g2() |>
-  mark_treemap(
-    data = list(value = tree_data),
-    encode = list(value = 'value')
-  )
-g2() |>
-  mark_pack(
-    data = list(value = tree_data),
-    encode = list(value = 'value', color = 'name')
-  )
+g2() |> mark_treemap(data = list(value = tree_data)) |> encode(value = ~ value)
+g2() |> mark_pack(data = list(value = tree_data)) |>
+  encode(value = ~ value, color = ~ name)
 
 # Word cloud
 df = data.frame(
@@ -383,13 +373,12 @@ df = data.frame(
   value = c(30, 25, 20, 15, 10, 5)
 )
 g2(df) |>
-  mark_word_cloud(encode = list(text = 'text', value = 'value', color = 'text'))
+  mark_word_cloud() |> encode(text = ~ text, value = ~ value, color = ~ text)
+g2() |> mark_gauge(0.6)
+g2() |> mark_gauge(list(target = 120, total = 400, name = 'score'))
 
 # Liquid fill gauge
-g2() |>
-  mark_liquid(data = list(list(value = 0.3)),
-    encode = list(y = 'value'),
-    style = list(textContent = '30\%'))
+g2() |> mark_liquid(data = 0.3) |> style_mark(contentText = '30\%')
 
 # Sunburst chart (hierarchical radial partition)
 tree = list(name = 'root', children = list(
@@ -398,8 +387,6 @@ tree = list(name = 'root', children = list(
   )),
   list(name = 'B', value = 20)
 ))
-g2() |> mark_sunburst(
-  data = list(type = 'inline', value = list(tree)),
-  encode = list(value = 'value')
-)
+g2() |> mark_sunburst(data = list(value = list(tree))) |>
+  encode(value = ~ value)
 }

@@ -21,10 +21,10 @@
 #' air = aggregate(cbind(Temp, Wind) ~ Month, data = airquality, FUN = mean)
 #' air$Month = month.abb[air$Month]
 #' g2(air, x = 'Month') |>
-#'   mark_interval(encode = list(y = 'Temp')) |>
+#'   mark_interval() |> encode(y = ~ Temp) |>
 #'   scale_y(independent = TRUE) |>
 #'   axis_y(title = 'Temperature (°F)') |>
-#'   mark_line(encode = list(y = 'Wind')) |>
+#'   mark_line() |> encode(y = ~ Wind) |>
 #'   scale_y(independent = TRUE) |>
 #'   axis_y(position = 'right', grid = FALSE, title = 'Wind Speed (mph)')
 axis_ = function(chart = NULL, channel, ...) {
@@ -187,8 +187,7 @@ labels.formula = function(object, ...) {
 #' or pass named options such as `crosshairs`, `shared`, `marker`, and any
 #' `crosshairs*`/`marker*` style properties. To configure the data displayed in
 #' a tooltip for a specific mark (e.g., `channel`, `valueFormatter`, `items`),
-#' pass a `tooltip` list argument directly to the mark function instead, e.g.,
-#' `mark_line(tooltip = list(channel = 'y', valueFormatter = '.0%'))`.
+#' use [tooltip_mark()].
 #'
 #' @param chart A `g2` object.
 #' @param ... Tooltip interaction options such as `shared`, `crosshairs`,
@@ -227,6 +226,121 @@ tooltip = function(chart = NULL, ...) {
   }
   cur = if (is.list(chart$interactions[['tooltip']])) chart$interactions[['tooltip']] else list()
   chart$interactions[['tooltip']] = modifyList(cur, args)
+  chart
+}
+
+#' Configure Mark Layout or Tooltip
+#'
+#' Configure the most recently added mark. If no mark exists, one is inferred
+#' from the chart data. [tooltip()] instead configures chart-wide interaction.
+#'
+#' @param chart A `g2` object.
+#' @param ... Layout or tooltip options passed to G2. For `tooltip_mark()`,
+#'   pass `FALSE` to disable the tooltip for the mark.
+#' @return The modified `g2` object.
+#' @examples
+#' df = data.frame(x = c('A', 'B'), y = c(3, 7))
+#' g2(df, y ~ x) |>
+#'   mark_interval() |> tooltip_mark(channel = 'y', name = 'Count')
+#' @export
+tooltip_mark = function(chart = NULL, ...) {
+  mod = check_chart(tooltip_mark, chart, list(...))
+  if (!is.null(mod)) return(mod)
+  args = list(...)
+  value = if (length(args) == 1 && is.null(names(args)) &&
+              is.logical(args[[1]])) args[[1]] else args
+  mark_option(chart, 'tooltip', value)
+}
+
+#' @rdname tooltip_mark
+#' @export
+layout_mark = function(chart = NULL, ...) {
+  mod = check_chart(layout_mark, chart, list(...))
+  if (!is.null(mod)) return(mod)
+  mark_option(chart, 'layout', list(...))
+}
+
+#' Add a Mark Tooltip Title or Item
+#'
+#' Configure a tooltip title or append an item to the most recently added
+#' mark. Each call accepts a G2 field or channel specification, or a single
+#' JavaScript callback.
+#'
+#' @param chart A `g2` object.
+#' @param ... Tooltip title or item options, such as `channel`, `field`,
+#'   `name`, and `valueFormatter`.
+#' @return The modified `g2` object.
+#' @export
+#' @examples
+#' g2(mtcars, hp ~ mpg) |>
+#'   mark_point() |>
+#'   tooltip_title(channel = 'x') |>
+#'   tooltip_item(channel = 'y', name = 'Horsepower')
+tooltip_title = function(chart = NULL, ...) {
+  mod = check_chart(tooltip_title, chart, list(...))
+  if (!is.null(mod)) return(mod)
+  tooltip_part(chart, 'title', list(...))
+}
+
+#' @rdname tooltip_title
+#' @export
+tooltip_item = function(chart = NULL, ...) {
+  mod = check_chart(tooltip_item, chart, list(...))
+  if (!is.null(mod)) return(mod)
+  tooltip_part(chart, 'items', list(...))
+}
+
+tooltip_part = function(chart, part, args) {
+  if (!length(chart$layers)) chart = ensure_mark(chart)
+  n = length(chart$layers)
+  cur = chart$layers[[n]]$tooltip
+  if (is.null(cur) || identical(cur, FALSE)) {
+    cur = list()
+  } else if (!is.list(cur)) {
+    cur = list(items = list(cur))
+  } else if (is.null(names(cur))) {
+    cur = list(items = cur)
+  } else if (length(cur) && !any(c('title', 'items') %in% names(cur))) {
+    cur = list(items = list(cur))
+  }
+  value = if (length(args) == 1 && is.null(names(args))) args[[1]] else args
+  if (part == 'items') cur$items = c(cur$items, list(value)) else cur$title = value
+  chart$layers[[n]]$tooltip = cur
+  chart$last_op = 'mark'
+  chart
+}
+
+#' Add a Label to Graph Nodes
+#'
+#' Append a node label to the most recently added mark.
+#'
+#' @param chart A `g2` object.
+#' @param ... Label options, including `text` as a column name or formula.
+#' @return The modified `g2` object.
+#' @export
+#' @examples
+#' tree = list(name = 'root', children = list(list(name = 'leaf')))
+#' g2() |> mark_tree(data = list(value = tree)) |> labels_node(text = ~ name)
+labels_node = function(chart = NULL, ...) {
+  mod = check_chart(labels_node, chart, list(...))
+  if (!is.null(mod)) return(mod)
+  if (!length(chart$layers)) chart = ensure_mark(chart)
+  n = length(chart$layers)
+  chart$layers[[n]]$nodeLabels = c(
+    chart$layers[[n]]$nodeLabels, list(as_vars(list(...)))
+  )
+  chart$last_op = 'mark'
+  chart
+}
+
+mark_option = function(chart, field, value) {
+  was_empty = !length(chart$layers)
+  if (was_empty) chart = ensure_mark(chart)
+  n = if (was_empty) 1L else length(chart$layers)
+  current = chart$layers[[n]][[field]]
+  if (is.list(current) && is.list(value)) value = modifyList(current, value)
+  chart$layers[[n]][[field]] = value
+  chart$last_op = 'mark'
   chart
 }
 

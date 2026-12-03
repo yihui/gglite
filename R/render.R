@@ -132,7 +132,10 @@ build_config = function(chart) {
     # Trim mark-level data frames (merge chart aesthetics + layer encode +
     # labels text for vars)
     if (is.data.frame(m$data)) {
-      lv = c(chart$aesthetics, layer$encode, lapply(layer$labels, `[[`, 'text'))
+      lv = c(
+        chart$aesthetics, layer$encode, lapply(layer$labels, `[[`, 'text'),
+        tooltip_vars(layer$tooltip)
+      )
       m$data = trim_data(m$data, lv)
     }
     m
