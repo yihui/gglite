@@ -9,6 +9,10 @@
 #'   `transform`, `style`, `animate`, `labels`, `tooltip`, `axis`, `legend`.
 #'   When `data` is a data frame, only columns referenced by the chart or
 #'   mark-level encodings are kept. Wrap it in [I()] to preserve all columns.
+#'   An unnamed formula such as `y ~ x` or `~ x` sets mark-level encodings,
+#'   like [g2()]. Additional encodings can be supplied in `encode`; these
+#'   override mappings from the formula. Faceting belongs on the chart, not
+#'   in a mark formula.
 #'   For reference lines, ranges, connectors, and gauges, unnamed arguments
 #'   can specify positions or gauge data directly. Named options, including
 #'   `x` and `y`, are passed to G2. Unnamed values cannot be combined with
@@ -16,10 +20,25 @@
 #'   encodings.
 #' @return The modified `g2` object.
 mark_ = function(chart = NULL, type, ...) {
+  if (!missing(type) && inherits(type, 'formula') &&
+      is.character(chart) && length(chart) == 1L)
+    return(g2_mod(mark_, c(list(chart, type), list(...))))
+  if (!missing(type) && !inherits(chart, c('g2', 'g2_mod')) && !is.null(chart))
+    return(g2_mod(mark_, c(list(type, chart), list(...))))
   mod = check_chart(mark_, chart, c(if (!missing(type)) list(type), list(...)))
   if (!is.null(mod)) return(mod)
   layer = list(type = type)
   opts = list(...)
+  nms = names(opts)
+  if (length(opts) && (is.null(nms) || !nzchar(nms[1])) &&
+      inherits(opts[[1]], 'formula')) {
+    parsed = parse_formula(opts[[1]])
+    rhs = opts[[1]][[length(opts[[1]])]]
+    if (is.call(rhs) && identical(rhs[[1]], as.name('|')))
+      stop('Faceting is not supported in mark formulas')
+    opts = opts[-1]
+    opts$encode = modifyList(parsed$aesthetics, opts$encode %||% list())
+  }
   if (length(opts)) layer = modifyList(layer, opts)
   chart$layers = c(chart$layers, list(layer))
   chart$last_op = 'mark'
@@ -64,8 +83,11 @@ mark_line = function(chart = NULL, ...) mark_(chart, 'line', ...)
 #'
 #' # Scatter plot
 #' g2(mtcars, hp ~ mpg, color = ~ cyl) |> mark_point()
+#' g2(mtcars) + mark_point(hp ~ mpg)
 mark_point = function(chart = NULL, ...) {
-  opts = modifyList(list(style = list(shape = 'point')), list(...))
+  opts = list(...)
+  style = if ('style' %in% names(opts)) opts['style'] else list()
+  opts$style = modifyList(list(style = list(shape = 'point')), style)$style
   do.call(mark_, c(list(chart, 'point'), opts))
 }
 
@@ -220,6 +242,8 @@ mark_inline = function(fn, chart, type, args, convert) {
   if (is.null(nms)) nms = rep('', length(args))
   values = args[!nzchar(nms)]
   opts = args[nzchar(nms)]
+  if (length(values) == 1L && inherits(values[[1]], 'formula'))
+    return(do.call(mark_, c(list(chart, type), values, opts)))
   if (length(values)) {
     if ('data' %in% names(opts))
       stop('Cannot combine unnamed values with mark data')
@@ -298,7 +322,7 @@ mark_boxplot = function(chart = NULL, ...) mark_(chart, 'boxplot', ...)
 #' @export
 #' @examples
 #' p |> mark_beeswarm()
-mark_beeswarm = function(chart, ...) mark_(chart, 'beeswarm', ...)
+mark_beeswarm = function(chart = NULL, ...) mark_(chart, 'beeswarm', ...)
 
 #' @details `mark_density()`: Visualize probability density using kernel
 #'   density estimation (KDE). When the chart has a numeric `x` aesthetic, the
@@ -317,7 +341,8 @@ mark_density = function(chart = NULL, ...) {
   if (!is.null(mod)) return(mod)
   opts = list(...)
   chart = mark_(chart, 'density', ...)
-  if (is.null(opts$data) && is.null(opts$encode) && is.data.frame(chart$data)) {
+  if (is.null(opts$data) && is.null(chart$layers[[length(chart$layers)]]$encode) &&
+      is.data.frame(chart$data)) {
     n = length(chart$layers)
     attr(chart$layers[[n]], 'density_auto') =
       list(field = NULL, color = chart$aesthetics$color)
@@ -543,11 +568,7 @@ mark_sunburst = function(chart = NULL, ...) {
     opts$coordinate = list(type = 'polar')
   if (is.null(opts$axis)) opts$axis = FALSE
   if (is.null(opts$legend)) opts$legend = FALSE
-  layer = list(type = 'partition')
-  if (length(opts)) layer = modifyList(layer, opts)
-  chart$layers = c(chart$layers, list(layer))
-  chart$last_op = 'mark'
-  chart
+  do.call(mark_, c(list(chart, 'partition'), opts))
 }
 
 #' @details `mark_partition()`: A composite mark for hierarchical icicle chart

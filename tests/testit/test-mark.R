@@ -19,6 +19,31 @@ assert('mark_point() defaults to solid shape and respects user override', {
   (chart3$layers[[1]]$style$opacity %==% 0.5)
 })
 
+assert('mark formulas set layer encodings with pipes and deferred modifiers', {
+  p = g2(mtcars, wt ~ cyl)
+  point = p |> mark_point(hp ~ mpg, data = mtcars,
+                           encode = list(color = 'gear'))
+  layer = point$layers[[1]]
+  (layer$encode %==% list(y = 'hp', x = 'mpg', color = 'gear'))
+  (point$aesthetics %==% p$aesthetics)
+  ((p + mark_point(hp ~ mpg))$layers[[1]] %==%
+     (p |> mark_point(hp ~ mpg))$layers[[1]])
+  ((p |> mark_line(~ mpg))$layers[[1]]$encode %==% list(x = 'mpg'))
+  ((p + mark_line(hp ~ mpg, encode = list(x = 'wt')))$layers[[1]]$encode %==%
+     list(y = 'hp', x = 'wt'))
+  ((p + mark_('point', hp ~ mpg))$layers[[1]]$encode %==%
+     list(y = 'hp', x = 'mpg'))
+  ((p |> mark_line_x(~ mpg, data = mtcars))$layers[[1]]$encode %==%
+     list(x = 'mpg'))
+  ((p + mark_sunburst(hp ~ mpg))$layers[[1]]$encode %==%
+     list(y = 'hp', x = 'mpg'))
+  ((p + mark_beeswarm(hp ~ mpg))$layers[[1]]$encode %==%
+     list(y = 'hp', x = 'mpg'))
+  ((p |> mark_density(~ mpg))$layers[[1]]$encode %==% list(x = 'mpg'))
+  (has_error(p |> mark_point(hp ~ mpg | cyl)))
+  (has_error(p |> mark_point(hp ~ mpg | 0)))
+})
+
 assert('reference positions work with pipes and deferred modifiers', {
   p = g2(mtcars, hp ~ mpg) |> mark_point()
   line = p |> mark_line_y(150, y = 10, width = 300)

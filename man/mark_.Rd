@@ -81,7 +81,7 @@ mark_box(chart = NULL, ...)
 
 mark_boxplot(chart = NULL, ...)
 
-mark_beeswarm(chart, ...)
+mark_beeswarm(chart = NULL, ...)
 
 mark_density(chart = NULL, ...)
 
@@ -126,6 +126,10 @@ mark_partition(chart = NULL, ...)
 \code{transform}, \code{style}, \code{animate}, \code{labels}, \code{tooltip}, \code{axis}, \code{legend}.
 When \code{data} is a data frame, only columns referenced by the chart or
 mark-level encodings are kept. Wrap it in \code{\link[=I]{I()}} to preserve all columns.
+An unnamed formula such as \code{y ~ x} or \code{~ x} sets mark-level encodings,
+like \code{\link[=g2]{g2()}}. Additional encodings can be supplied in \code{encode}; these
+override mappings from the formula. Faceting belongs on the chart, not
+in a mark formula.
 For reference lines, ranges, connectors, and gauges, unnamed arguments
 can specify positions or gauge data directly. Named options, including
 \code{x} and \code{y}, are passed to G2. Unnamed values cannot be combined with
@@ -273,6 +277,7 @@ p |> mark_line()
 
 # Scatter plot
 g2(mtcars, hp ~ mpg, color = ~ cyl) |> mark_point()
+g2(mtcars) + mark_point(hp ~ mpg)
 
 # Area chart
 p |> mark_area()
