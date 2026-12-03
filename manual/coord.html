@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0.28">
+<title>Set the Coordinate System</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.35</small>
+<a href="../articles.html">Articles</a>
+<a href="../examples.html">Examples</a>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../playground/">Playground</a>
+<span class="pagesjs-toggle"></span>
+<a href="https://github.com/yihui/gglite/" title="GitHub repository"><img src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-24.svg" alt="GitHub" class="no-invert" /></a></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Set the Coordinate System</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:details">Details</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:examples">Examples</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>Specify the coordinate system for the chart. G2 supports these coordinate
+types: <code>'cartesian'</code> (default), <code>'polar'</code>, <code>'theta'</code>, <code>'radial'</code>, <code>'radar'</code>,
+<code>'helix'</code>, <code>'parallel'</code>. Use the <code>transform</code> argument to apply coordinate
+transforms such as <code>'transpose'</code> (equivalent to ggplot2's <code>coord_flip()</code>) or
+<code>'fisheye'</code>.
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">coord_(chart = NULL, type, ...)
+
+coord_polar(chart = NULL, ...)
+
+coord_theta(chart = NULL, ...)
+
+coord_radial(chart = NULL, ...)
+
+coord_radar(chart = NULL, ...)
+
+coord_helix(chart = NULL, ...)
+
+coord_parallel(chart = NULL, ...)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>chart</code></td>
+<td>
+<p>A <code>g2</code> object.</p>
+</td></tr>
+<tr><td><code>type</code></td>
+<td>
+<p>Coordinate type string.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Additional options such as <code>innerRadius</code>, <code>outerRadius</code>,
+<code>startAngle</code>, <code>endAngle</code>, or <code>transform</code>.</p>
+</td></tr>
+</table>
+<h2 id="sec:details" class="unnumbered">Details</h2>
+<p>The <code>'parallel'</code> coordinate requires a <code>position</code> encoding (a character
+vector of column names) instead of separate <code>x</code>/<code>y</code> encodings. For radar
+charts, use the <code>'polar'</code> coordinate with long-format data (x/y/color).
+</p>
+<p><code>coord_polar()</code>: Shortcut for <code>coord_(chart, 'polar', ...)</code>.
+</p>
+<p><code>coord_theta()</code>: Shortcut for <code>coord_(chart, 'theta', ...)</code>. Used for
+pie and donut charts.
+</p>
+<p><code>coord_radial()</code>: Shortcut for <code>coord_(chart, 'radial', ...)</code>. Suitable
+for radial bar charts.
+</p>
+<p><code>coord_radar()</code>: Shortcut for <code>coord_(chart, 'radar', ...)</code>. Used with
+<code>position</code> encoding for radar (spider) charts.
+</p>
+<p><code>coord_helix()</code>: Shortcut for <code>coord_(chart, 'helix', ...)</code>.
+</p>
+<p><code>coord_parallel()</code>: Shortcut for <code>coord_(chart, 'parallel', ...)</code>. Used
+with <code>position</code> encoding for parallel coordinate plots.
+</p>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>The modified <code>g2</code> object.
+</p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p = g2(df, y ~ x, color = ~ x)
+# Polar coordinate (rose chart)
+g2(df, y ~ x) |&gt; coord_polar()
+</code></pre>
+<script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@v1.14.35/js/g2-patches.min.js" defer></script>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "B", "C"],
+      "y": [3, 7, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      }
+    }
+  ],
+  "coordinate": {
+    "type": "polar"
+  }
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Theta coordinate (pie / donut chart)
+p |&gt; transform('stackY') |&gt; coord_theta()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "B", "C"],
+      "y": [3, 7, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "color": "x"
+      },
+      "transform": [
+        {
+          "type": "stackY"
+        }
+      ]
+    }
+  ],
+  "coordinate": {
+    "type": "theta"
+  }
+});
+chart.render();
+</script>
+<pre><code class="language-r">p |&gt; transform('stackY') |&gt; coord_theta(innerRadius = 0.5)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "B", "C"],
+      "y": [3, 7, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "color": "x"
+      },
+      "transform": [
+        {
+          "type": "stackY"
+        }
+      ]
+    }
+  ],
+  "coordinate": {
+    "type": "theta",
+    "innerRadius": 0.5
+  }
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Radial coordinate (radial bar chart)
+p |&gt; coord_radial()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "B", "C"],
+      "y": [3, 7, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "color": "x"
+      }
+    }
+  ],
+  "coordinate": {
+    "type": "radial"
+  }
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Parallel coordinate (uses position encoding)
+g2(iris, position = names(iris)[-5], color = ~ Species,
+  padding = c(30, NA, NA, NA)) |&gt;
+  coord_parallel() |&gt;
+  legend_color(position = 'bottom')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "Sepal.Length": [5.1, 4.9, 4.7, 4.6, 5, 5.4, 4.6, 5, 4.4, 4.9, 5.4, 4.8, 4.8, 4.3, 5.8, 5.7, 5.4, 5.1, 5.7, 5.1, 5.4, 5.1, 4.6, 5.1, 4.8, 5, 5, 5.2, 5.2, 4.7, 4.8, 5.4, 5.2, 5.5, 4.9, 5, 5.5, 4.9, 4.4, 5.1, 5, 4.5, 4.4, 5, 5.1, 4.8, 5.1, 4.6, 5.3, 5, 7, 6.4, 6.9, 5.5, 6.5, 5.7, 6.3, 4.9, 6.6, 5.2, 5, 5.9, 6, 6.1, 5.6, 6.7, 5.6, 5.8, 6.2, 5.6, 5.9, 6.1, 6.3, 6.1, 6.4, 6.6, 6.8, 6.7, 6, 5.7, 5.5, 5.5, 5.8, 6, 5.4, 6, 6.7, 6.3, 5.6, 5.5, 5.5, 6.1, 5.8, 5, 5.6, 5.7, 5.7, 6.2, 5.1, 5.7, 6.3, 5.8, 7.1, 6.3, 6.5, 7.6, 4.9, 7.3, 6.7, 7.2, 6.5, 6.4, 6.8, 5.7, 5.8, 6.4, 6.5, 7.7, 7.7, 6, 6.9, 5.6, 7.7, 6.3, 6.7, 7.2, 6.2, 6.1, 6.4, 7.2, 7.4, 7.9, 6.4, 6.3, 6.1, 7.7, 6.3, 6.4, 6, 6.9, 6.7, 6.9, 5.8, 6.8, 6.7, 6.7, 6.3, 6.5, 6.2, 5.9],
+      "Sepal.Width": [3.5, 3, 3.2, 3.1, 3.6, 3.9, 3.4, 3.4, 2.9, 3.1, 3.7, 3.4, 3, 3, 4, 4.4, 3.9, 3.5, 3.8, 3.8, 3.4, 3.7, 3.6, 3.3, 3.4, 3, 3.4, 3.5, 3.4, 3.2, 3.1, 3.4, 4.1, 4.2, 3.1, 3.2, 3.5, 3.6, 3, 3.4, 3.5, 2.3, 3.2, 3.5, 3.8, 3, 3.8, 3.2, 3.7, 3.3, 3.2, 3.2, 3.1, 2.3, 2.8, 2.8, 3.3, 2.4, 2.9, 2.7, 2, 3, 2.2, 2.9, 2.9, 3.1, 3, 2.7, 2.2, 2.5, 3.2, 2.8, 2.5, 2.8, 2.9, 3, 2.8, 3, 2.9, 2.6, 2.4, 2.4, 2.7, 2.7, 3, 3.4, 3.1, 2.3, 3, 2.5, 2.6, 3, 2.6, 2.3, 2.7, 3, 2.9, 2.9, 2.5, 2.8, 3.3, 2.7, 3, 2.9, 3, 3, 2.5, 2.9, 2.5, 3.6, 3.2, 2.7, 3, 2.5, 2.8, 3.2, 3, 3.8, 2.6, 2.2, 3.2, 2.8, 2.8, 2.7, 3.3, 3.2, 2.8, 3, 2.8, 3, 2.8, 3.8, 2.8, 2.8, 2.6, 3, 3.4, 3.1, 3, 3.1, 3.1, 3.1, 2.7, 3.2, 3.3, 3, 2.5, 3, 3.4, 3],
+      "Petal.Length": [1.4, 1.4, 1.3, 1.5, 1.4, 1.7, 1.4, 1.5, 1.4, 1.5, 1.5, 1.6, 1.4, 1.1, 1.2, 1.5, 1.3, 1.4, 1.7, 1.5, 1.7, 1.5, 1, 1.7, 1.9, 1.6, 1.6, 1.5, 1.4, 1.6, 1.6, 1.5, 1.5, 1.4, 1.5, 1.2, 1.3, 1.4, 1.3, 1.5, 1.3, 1.3, 1.3, 1.6, 1.9, 1.4, 1.6, 1.4, 1.5, 1.4, 4.7, 4.5, 4.9, 4, 4.6, 4.5, 4.7, 3.3, 4.6, 3.9, 3.5, 4.2, 4, 4.7, 3.6, 4.4, 4.5, 4.1, 4.5, 3.9, 4.8, 4, 4.9, 4.7, 4.3, 4.4, 4.8, 5, 4.5, 3.5, 3.8, 3.7, 3.9, 5.1, 4.5, 4.5, 4.7, 4.4, 4.1, 4, 4.4, 4.6, 4, 3.3, 4.2, 4.2, 4.2, 4.3, 3, 4.1, 6, 5.1, 5.9, 5.6, 5.8, 6.6, 4.5, 6.3, 5.8, 6.1, 5.1, 5.3, 5.5, 5, 5.1, 5.3, 5.5, 6.7, 6.9, 5, 5.7, 4.9, 6.7, 4.9, 5.7, 6, 4.8, 4.9, 5.6, 5.8, 6.1, 6.4, 5.6, 5.1, 5.6, 6.1, 5.6, 5.5, 4.8, 5.4, 5.6, 5.1, 5.1, 5.9, 5.7, 5.2, 5, 5.2, 5.4, 5.1],
+      "Petal.Width": [0.2, 0.2, 0.2, 0.2, 0.2, 0.4, 0.3, 0.2, 0.2, 0.1, 0.2, 0.2, 0.1, 0.1, 0.2, 0.4, 0.4, 0.3, 0.3, 0.3, 0.2, 0.4, 0.2, 0.5, 0.2, 0.2, 0.4, 0.2, 0.2, 0.2, 0.2, 0.4, 0.1, 0.2, 0.2, 0.2, 0.2, 0.1, 0.2, 0.2, 0.3, 0.3, 0.2, 0.6, 0.4, 0.3, 0.2, 0.2, 0.2, 0.2, 1.4, 1.5, 1.5, 1.3, 1.5, 1.3, 1.6, 1, 1.3, 1.4, 1, 1.5, 1, 1.4, 1.3, 1.4, 1.5, 1, 1.5, 1.1, 1.8, 1.3, 1.5, 1.2, 1.3, 1.4, 1.4, 1.7, 1.5, 1, 1.1, 1, 1.2, 1.6, 1.5, 1.6, 1.5, 1.3, 1.3, 1.3, 1.2, 1.4, 1.2, 1, 1.3, 1.2, 1.3, 1.3, 1.1, 1.3, 2.5, 1.9, 2.1, 1.8, 2.2, 2.1, 1.7, 1.8, 1.8, 2.5, 2, 1.9, 2.1, 2, 2.4, 2.3, 1.8, 2.2, 2.3, 1.5, 2.3, 2, 2, 1.8, 2.1, 1.8, 1.8, 1.8, 2.1, 1.6, 1.9, 2, 2.2, 1.5, 1.4, 2.3, 2.4, 1.8, 1.8, 2.1, 2.4, 2.3, 1.9, 2.3, 2.5, 2.3, 1.9, 2, 2.3, 1.8],
+      "Species": ["setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica"]
+    }
+  },
+  "children": [
+    {
+      "type": "line",
+      "encode": {
+        "position": ["Sepal.Length", "Sepal.Width", "Petal.Length", "Petal.Width"],
+        "color": "Species",
+        "padding": [30, null, null, null]
+      }
+    }
+  ],
+  "coordinate": {
+    "type": "parallel"
+  },
+  "legend": {
+    "color": {
+      "position": "bottom"
+    }
+  }
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Radar coordinate (polar with long-format data)
+df2 = data.frame(
+  item = rep(c('Design', 'Dev', 'Marketing', 'Sales', 'Support'), 2),
+  score = c(80, 90, 65, 75, 85, 60, 70, 85, 80, 70),
+  team = rep(c('A', 'B'), each = 5)
+)
+g2(df2, score ~ item, color = ~ team) |&gt;
+  mark_area() |&gt; style_mark(fillOpacity = 0.5) |&gt;
+  mark_line() |&gt; style_mark(lineWidth = 2) |&gt;
+  coord_polar() |&gt;
+  scale_x(padding = 0.5, align = 0) |&gt;
+  scale_y(domainMin = 0, domainMax = 100) |&gt;
+  axis_x(grid = TRUE)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "item": ["Design", "Dev", "Marketing", "Sales", "Support", "Design", "Dev", "Marketing", "Sales", "Support"],
+      "score": [80, 90, 65, 75, 85, 60, 70, 85, 80, 70],
+      "team": ["A", "A", "A", "A", "A", "B", "B", "B", "B", "B"]
+    }
+  },
+  "children": [
+    {
+      "type": "area",
+      "encode": {
+        "y": "score",
+        "x": "item",
+        "color": "team"
+      },
+      "style": {
+        "fillOpacity": 0.5
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "y": "score",
+        "x": "item",
+        "color": "team"
+      },
+      "style": {
+        "lineWidth": 2
+      }
+    }
+  ],
+  "scale": {
+    "x": {
+      "padding": 0.5,
+      "align": 0
+    },
+    "y": {
+      "domainMin": 0,
+      "domainMax": 100
+    }
+  },
+  "coordinate": {
+    "type": "polar"
+  },
+  "axis": {
+    "x": true
+  }
+});
+chart.render();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/manual.min.css">
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by Yihui Xie</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/link-functions.min.js" defer></script>
+</body>
+</html>

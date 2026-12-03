@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0.28">
+<title>Add a Data Transform to the Last Mark</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.35</small>
+<a href="../articles.html">Articles</a>
+<a href="../examples.html">Examples</a>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../playground/">Playground</a>
+<span class="pagesjs-toggle"></span>
+<a href="https://github.com/yihui/gglite/" title="GitHub repository"><img src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-24.svg" alt="GitHub" class="no-invert" /></a></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Add a Data Transform to the Last Mark</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:details">Details</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:examples">Examples</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>Append a data transform to the most recently added mark. G2 transforms
+correspond roughly to ggplot2's <code>stat_*()</code> and <code>position_*()</code> functions.
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">## S3 method for class 'g2'
+transform(`_data`, type, ...)
+
+## S3 method for class 'character'
+transform(`_data`, ...)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>_data</code></td>
+<td>
+<p>A <code>g2</code> object (via <code>|&gt;</code>) or a transform type string (for
+deferred use with <code>+</code>).</p>
+</td></tr>
+<tr><td><code>type</code></td>
+<td>
+<p>Transform type string (e.g., <code>'stackY'</code>, <code>'dodgeX'</code>).</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Additional transform options (e.g., <code>thresholds</code>, <code>y</code>).</p>
+</td></tr>
+</table>
+<h2 id="sec:details" class="unnumbered">Details</h2>
+<p>Common transforms: <code>'stackY'</code> (stack, like <code>position_stack()</code>), <code>'dodgeX'</code>
+(dodge, like <code>position_dodge()</code>), <code>'normalizeY'</code> (normalize to 100%, like
+<code>position_fill()</code>), <code>'jitterX'</code> / <code>'jitterY'</code> (jitter, like
+<code>position_jitter()</code>), <code>'bin'</code> / <code>'binX'</code> (bin data, like <code>stat_bin()</code>),
+<code>'groupX'</code> / <code>'groupY'</code> / <code>'groupColor'</code> (group and aggregate, like
+<code>stat_summary()</code>), <code>'sortX'</code> / <code>'sortY'</code> / <code>'sortColor'</code> (sort data),
+<code>'symmetryY'</code> (mirror, for pyramid / funnel charts), <code>'diffY'</code> (difference,
+for waterfall charts), <code>'select'</code> / <code>'selectX'</code> / <code>'selectY'</code> (filter),
+<code>'sample'</code> (down-sample), <code>'pack'</code> (circle-packing layout), <code>'flexX'</code>
+(flexible x spacing, Marimekko charts).
+</p>
+<p><strong>Caution when using <code>+</code>:</strong> S3 dispatch requires that the first argument is
+unnamed. Use <code>p + transform('stackY')</code> (not
+<code>p + transform(type = 'stackY')</code>). See <code>?transform.g2</code> for the full API.
+</p>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>The modified <code>g2</code> object (or a <code>g2_mod</code> when <code>_data</code> is a string).
+</p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r"># Stacked bar chart
+df = data.frame(
+  x = rep(c('A', 'B'), each = 2), y = c(3, 2, 5, 4),
+  color = rep(c('a', 'b'), 2)
+)
+g2(df, y ~ x, color = ~ color) |&gt;
+  mark_interval() |&gt;
+  transform('stackY')
+</code></pre>
+<script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@v1.14.35/js/g2-patches.min.js" defer></script>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "A", "B", "B"],
+      "y": [3, 2, 5, 4],
+      "color": ["a", "b", "a", "b"]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "color": "color"
+      },
+      "transform": [
+        {
+          "type": "stackY"
+        }
+      ]
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Grouped (dodged) bar chart
+g2(df, y ~ x, color = ~ color) |&gt;
+  mark_interval() |&gt;
+  transform('dodgeX')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "A", "B", "B"],
+      "y": [3, 2, 5, 4],
+      "color": ["a", "b", "a", "b"]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "color": "color"
+      },
+      "transform": [
+        {
+          "type": "dodgeX"
+        }
+      ]
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Percent stacked bar (normalizeY + stackY)
+g2(df, y ~ x, color = ~ color) |&gt;
+  mark_interval() |&gt;
+  transform('stackY') |&gt;
+  transform('normalizeY')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "A", "B", "B"],
+      "y": [3, 2, 5, 4],
+      "color": ["a", "b", "a", "b"]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "color": "color"
+      },
+      "transform": [
+        {
+          "type": "stackY"
+        },
+        {
+          "type": "normalizeY"
+        }
+      ]
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Jitter on a scatter plot
+g2(mtcars, hp ~ cyl) |&gt;
+  transform('jitterX')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
+      "cyl": [6, 6, 4, 6, 8, 6, 8, 4, 4, 6, 6, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 8, 8, 8, 8, 4, 4, 4, 8, 6, 8, 4]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "hp",
+        "x": "cyl"
+      },
+      "style": {
+        "shape": "point"
+      },
+      "transform": [
+        {
+          "type": "jitterX"
+        }
+      ]
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Histogram using binX
+g2(mtcars, ~ mpg) |&gt;
+  mark_interval() |&gt; encode(y = ~ count) |&gt;
+  transform('binX', thresholds = 15)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "x": "mpg",
+        "y": "count"
+      },
+      "transform": [
+        {
+          "type": "binX",
+          "thresholds": 15
+        }
+      ]
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># With + operator (first argument must be unnamed)
+g2(df, y ~ x, color = ~ color) |&gt; mark_interval() + transform('stackY')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "A", "B", "B"],
+      "y": [3, 2, 5, 4],
+      "color": ["a", "b", "a", "b"]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "color": "color"
+      },
+      "transform": [
+        {
+          "type": "stackY"
+        }
+      ]
+    }
+  ]
+});
+chart.render();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/manual.min.css">
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by Yihui Xie</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/link-functions.min.js" defer></script>
+</body>
+</html>

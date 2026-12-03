@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0.28">
+<title>Add a Geometry Layer (Mark)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.35</small>
+<a href="../articles.html">Articles</a>
+<a href="../examples.html">Examples</a>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../playground/">Playground</a>
+<span class="pagesjs-toggle"></span>
+<a href="https://github.com/yihui/gglite/" title="GitHub repository"><img src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-24.svg" alt="GitHub" class="no-invert" /></a></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Add a Geometry Layer (Mark)</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:details">Details</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:examples">Examples</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>Generic function to add a mark (geometry layer) to the chart. Use the
+specific <code>mark_*()</code> wrappers for convenience.
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">mark_(chart = NULL, type, ...)
+
+mark_interval(chart = NULL, ...)
+
+mark_line(chart = NULL, ...)
+
+mark_point(chart = NULL, ...)
+
+mark_area(chart = NULL, ...)
+
+mark_rect(chart = NULL, ...)
+
+mark_cell(chart = NULL, ...)
+
+mark_text(chart = NULL, ...)
+
+mark_path(chart = NULL, ...)
+
+mark_polygon(chart = NULL, ...)
+
+mark_image(chart = NULL, ...)
+
+mark_link(chart = NULL, ...)
+
+mark_line_x(chart = NULL, ...)
+
+mark_line_y(chart = NULL, ...)
+
+mark_range(chart = NULL, ...)
+
+mark_range_x(chart = NULL, ...)
+
+mark_range_y(chart = NULL, ...)
+
+mark_connector(chart = NULL, ...)
+
+mark_box(chart = NULL, ...)
+
+mark_boxplot(chart = NULL, ...)
+
+mark_beeswarm(chart, ...)
+
+mark_density(chart = NULL, ...)
+
+mark_heatmap(chart = NULL, ...)
+
+mark_vector(chart = NULL, ...)
+
+mark_node(chart = NULL, ...)
+
+mark_edge(chart = NULL, ...)
+
+mark_sankey(chart = NULL, ...)
+
+mark_chord(chart = NULL, ...)
+
+mark_treemap(chart = NULL, ...)
+
+mark_pack(chart = NULL, ...)
+
+mark_force_graph(chart = NULL, ...)
+
+mark_tree(chart = NULL, ...)
+
+mark_word_cloud(chart = NULL, ...)
+
+mark_gauge(chart = NULL, ...)
+
+mark_liquid(chart = NULL, ...)
+
+mark_shape(chart = NULL, ...)
+
+mark_sunburst(chart = NULL, ...)
+
+mark_partition(chart = NULL, ...)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>chart</code></td>
+<td>
+<p>A <code>g2</code> object.</p>
+</td></tr>
+<tr><td><code>type</code></td>
+<td>
+<p>Character string for the G2 mark type.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Mark-level options passed to G2, such as <code>data</code>, <code>encode</code>,
+<code>transform</code>, <code>style</code>, <code>animate</code>, <code>labels</code>, <code>tooltip</code>, <code>axis</code>, <code>legend</code>.
+When <code>data</code> is a data frame, only columns referenced by the chart or
+mark-level encodings are kept. Wrap it in <code><a href="https://rdrr.io/r/base/AsIs.html">I()</a></code> to preserve all columns.
+For reference lines, ranges, connectors, and gauges, unnamed arguments
+can specify positions or gauge data directly. Named options, including
+<code>x</code> and <code>y</code>, are passed to G2. Unnamed values cannot be combined with
+<code>data</code>, and unnamed positions cannot be combined with conflicting
+encodings.</p>
+</td></tr>
+</table>
+<h2 id="sec:details" class="unnumbered">Details</h2>
+<p><code>mark_interval()</code>: Add an interval mark for bar and column charts.
+</p>
+<p><code>mark_line()</code>: Add a line mark (connects points sorted by x).
+</p>
+<p><code>mark_point()</code>: Add a point mark (scatter plot).
+</p>
+<p><code>mark_area()</code>: Add an area mark (filled region under the line).
+</p>
+<p><code>mark_rect()</code>: Draw rectangles. Commonly used with a <code>bin</code>
+transform for 2-D histograms.
+</p>
+<p><code>mark_cell()</code>: Draw rectangular cells, commonly used for heatmaps
+and calendar charts.
+</p>
+<p><code>mark_text()</code>: Place text labels at data coordinates.
+</p>
+<p><code>mark_path()</code>: Connect points in data order (unlike line, which
+sorts by x).
+</p>
+<p><code>mark_polygon()</code>: Draw filled polygon shapes.
+</p>
+<p><code>mark_image()</code>: Place images at data coordinates. Requires an
+<code>src</code> encoding for image URLs.
+</p>
+<p><code>mark_link()</code>: Draw links (lines) between pairs of points.
+</p>
+<p><code>mark_line_x()</code>: Draw a vertical reference line at a given x
+position. An unnamed argument specifies the position directly.
+</p>
+<p><code>mark_line_y()</code>: Draw a horizontal reference line at a given y
+position. An unnamed argument specifies the position directly.
+</p>
+<p><code>mark_range()</code>: Shade a rectangular region defined by x and y
+intervals. Pass the x and y intervals as two unnamed arguments.
+</p>
+<p><code>mark_range_x()</code>: Shade a vertical band defined by an x interval.
+An unnamed argument specifies the interval directly.
+</p>
+<p><code>mark_range_y()</code>: Shade a horizontal band defined by a y interval.
+An unnamed argument specifies the interval directly.
+</p>
+<p><code>mark_connector()</code>: Draw a connector line with optional labels
+between two data points. Pass the x and y coordinates as two unnamed
+two-element vectors.
+</p>
+<p><code>mark_box()</code>: Draw pre-computed box elements (for custom box
+plots).
+</p>
+<p><code>mark_boxplot()</code>: A composite mark that automatically computes box
+plot statistics (median, quartiles, whiskers) from raw data.
+</p>
+<p><code>mark_beeswarm()</code>: Display individual data points using force
+simulation to avoid overlapping. Particularly useful for visualizing
+distributions within categories.
+</p>
+<p><code>mark_density()</code>: Visualize probability density using kernel
+density estimation (KDE). When the chart has a numeric <code>x</code> aesthetic, the
+KDE transform and encodings are configured automatically: the density is
+computed for the <code>x</code> column, and if <code>color</code> is also mapped, separate
+density curves are drawn for each group. Explicit <code>data</code>/<code>encode</code> in <code>...</code>
+bypass this auto-configuration.
+</p>
+<p><code>mark_heatmap()</code>: A composite mark for rendering heatmaps from
+point data.
+</p>
+<p><code>mark_vector()</code>: Draw arrows or vectors. Useful for wind or flow
+field visualizations.
+</p>
+<p><code>mark_node()</code>: Used in graph visualizations together with
+<code><a href="mark.html">mark_edge()</a></code>.
+</p>
+<p><code>mark_edge()</code>: Used in graph visualizations together with
+<code><a href="mark.html">mark_node()</a></code>.
+</p>
+<p><code>mark_sankey()</code>: Draw a Sankey diagram. Data should have
+<code>source</code>, <code>target</code>, and <code>value</code> columns.
+</p>
+<p><code>mark_chord()</code>: Draw a chord diagram. Data should have <code>source</code>,
+<code>target</code>, and <code>value</code> columns.
+</p>
+<p><code>mark_treemap()</code>: Draw a treemap layout. Data should be
+hierarchical (a nested list with <code>name</code>, <code>value</code>, and optionally
+<code>children</code> fields).
+</p>
+<p><code>mark_pack()</code>: Draw a circle packing layout. Data format is the
+same as <code>mark_treemap()</code>.
+</p>
+<p><code>mark_force_graph()</code>: Draw a force-directed graph layout.
+</p>
+<p><code>mark_tree()</code>: Draw a tree layout.
+</p>
+<p><code>mark_word_cloud()</code>: Draw a word cloud.
+</p>
+<p><code>mark_gauge()</code>: Draw a gauge (speedometer) chart. An unnamed
+argument can supply a proportion or a list containing <code>target</code>, <code>total</code>,
+and optionally <code>name</code>, <code>percent</code>, and <code>thresholds</code>.
+</p>
+<p><code>mark_liquid()</code>: Draw a liquid fill gauge.
+</p>
+<p><code>mark_shape()</code>: A custom mark whose rendering is controlled by a
+JavaScript render function.
+</p>
+<p><code>mark_sunburst()</code>: A composite mark for sunburst (radial partition)
+visualization of hierarchical data. This wraps the partition mark with
+polar coordinates. The data should be a nested tree structure wrapped in a
+list, e.g., <code>data = list(value = list(tree))</code>.
+</p>
+<p><code>mark_partition()</code>: A composite mark for hierarchical icicle chart
+visualization. For a radial (sunburst) layout, use <code><a href="mark.html">mark_sunburst()</a></code>
+instead. The data should be a nested tree structure wrapped in a list,
+e.g., <code>data = list(value = list(tree))</code>.
+</p>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>The modified <code>g2</code> object.
+</p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r"># Bar chart
+df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(df, y ~ x) |&gt; mark_interval()
+</code></pre>
+<script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@v1.14.35/js/g2-patches.min.js" defer></script>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "B", "C"],
+      "y": [3, 7, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Stacked bar chart
+df = data.frame(
+  x = rep(c('A', 'B'), each = 2), y = c(3, 2, 5, 4),
+  color = rep(c('a', 'b'), 2)
+)
+g2(df, y ~ x, color = ~ color) |&gt;
+  mark_interval() |&gt; transform('stackY')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "A", "B", "B"],
+      "y": [3, 2, 5, 4],
+      "color": ["a", "b", "a", "b"]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "color": "color"
+      },
+      "transform": [
+        {
+          "type": "stackY"
+        }
+      ]
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Line and area chart
+df = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
+p = g2(df, y ~ x)
+p |&gt; mark_line()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [1, 2, 3, 4, 5],
+      "y": [3, 1, 4, 1, 5]
+    }
+  },
+  "children": [
+    {
+      "type": "line",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Scatter plot
+g2(mtcars, hp ~ mpg, color = ~ cyl) |&gt; mark_point()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
+      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4],
+      "cyl": [6, 6, 4, 6, 8, 6, 8, 4, 4, 6, 6, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 8, 8, 8, 8, 4, 4, 4, 8, 6, 8, 4]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "hp",
+        "x": "mpg",
+        "color": "cyl"
+      },
+      "style": {
+        "shape": "point"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Area chart
+p |&gt; mark_area()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [1, 2, 3, 4, 5],
+      "y": [3, 1, 4, 1, 5]
+    }
+  },
+  "children": [
+    {
+      "type": "area",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># 2-D histogram using bin transform
+g2(mtcars, hp ~ mpg) |&gt;
+  mark_rect() |&gt; transform('bin', thresholdsX = 10, thresholdsY = 10)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
+      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  },
+  "children": [
+    {
+      "type": "rect",
+      "encode": {
+        "y": "hp",
+        "x": "mpg"
+      },
+      "transform": [
+        {
+          "type": "bin",
+          "thresholdsX": 10,
+          "thresholdsY": 10
+        }
+      ]
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Heatmap cells
+df = expand.grid(x = LETTERS[1:4], y = LETTERS[1:4])
+df$value = seq_len(nrow(df))
+g2(df, y ~ x, color = ~ value) |&gt; mark_cell()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D"],
+      "y": ["A", "A", "A", "A", "B", "B", "B", "B", "C", "C", "C", "C", "D", "D", "D", "D"],
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    }
+  },
+  "children": [
+    {
+      "type": "cell",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "color": "value"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Bar chart with text labels
+df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(df, y ~ x) |&gt;
+  mark_interval() |&gt;
+  mark_text() |&gt; encode(text = ~ y)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "B", "C"],
+      "y": [3, 7, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "text": "y"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Spiral path (points connected in data order)
+n = 100
+t = seq(0, 4 * pi, length.out = n)
+df = data.frame(x = t * cos(t), y = t * sin(t))
+g2(df, y ~ x) |&gt; mark_path()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [0, 0.125911836472011, 0.245729335705743, 0.353521682205047, 0.44368141953074, 0.511076994992714, 0.551194554488185, 0.56026575298179, 0.535378636228072, 0.474569001104594, 0.376890048417144, 0.242458595230082, 0.0724766047008952, -0.130772689671181, -0.363954251846355, -0.622735945928841, -0.901867576802783, -1.19528284672331, -1.49622230609958, -1.79737491238694, -2.09103539163953, -2.36927423154078, -2.62411683030538, -2.84772808925869, -3.03259857339201, -3.17172827761557, -3.25880402916769, -3.28836662954, -3.25596399164775, -3.15828675756388, -2.99328318518238, -2.76025046346558, -2.45990004887855, -2.09439510239319, -1.6673586381149, -1.18385156126034, -0.650320364241705, -0.0745148537674933, 0.534623112434466, 1.16709830516235, 1.81202607179061, 2.45781886462067, 3.09239216494791, 3.70338617607253, 4.27839927969043, 4.80522894281618, 5.27211553345356, 5.66798435808046, 5.98268117657118, 6.20719648274924, 6.33387396198902, 6.35659875010688, 6.27096141745073, 6.07439398419649, 5.76627473137941, 5.34799909961303, 4.82301455488515, 4.19681793814359, 3.4769144914146, 2.67273845589116, 1.79553585409592, 0.858210785750068, -0.124862727934722, -1.13806063742298, -2.16475714059034, -3.18759739639613, -4.1887902047864, -5.15041572733948, -6.05474295211804, -6.88455132591947, -7.62345079411972, -8.25619440739252, -8.76897767877332, -9.14971900497083, -9.38831570174209, -9.47687054185003, -9.40988412102872, -9.18440890606882, -8.8001614314372, -8.25958979697614, -7.56789436794502, -6.73300037744812, -5.76548196654773, -4.67843805466444, -3.48732129720152, -2.20972224335286, -0.865111639363194, 0.52545538408149, 1.93966876184065, 3.35432143091259, 4.74569001104595, 6.08993198709432, 7.36349275347495, 8.54351559456688, 9.60824750586302, 10.5374337138551, 11.3126938305615, 11.9178727817286, 12.339359974257, 12.5663706143592],
+      "y": [0, 0.0160687645311999, 0.0637579532518741, 0.141528732159712, 0.246857712215365, 0.376298019024888, 0.52556294614999, 0.689630392416191, 0.862865832177074, 1.03916116148217, 1.2120864107544, 1.37505102313841, 1.52147117318212, 1.64493944770686, 1.7393931329623, 1.7992773513396, 1.81969936741873, 1.79657053582447, 1.72673258963269, 1.6080652638224, 1.43957260804599, 1.22144576004507, 0.955100417468133, 0.643187752733129, 0.289578053162408, -0.100683073526379, -0.521445521051193, -0.965551560927387, -1.42495724806993, -1.89087630184983, -2.35394391498323, -2.80439749352982, -3.23227093620203, -3.62759872846844, -3.98062586377545, -4.28201941653824, -4.52307748389643, -4.69593118862811, -4.7937354955412, -4.81084473798116, -4.74296897806139, -4.58730763049077, -4.34265716054927, -4.00949011548197, -3.59000325761738, -3.08813312790779, -2.50953797030312, -1.86154557947442, -1.15306728526621, -0.39447894475522, 0.402529535464512, 1.22513399059535, 2.05958234324829, 2.89142418317533, 3.70575975348935, 4.48750407202172, 5.22166154574396, 5.89360614645972, 6.48936201386499, 6.99587924264055, 7.4012995968941, 7.69520697968455, 7.86885766743089, 7.91538559681875, 7.82997836166993, 7.61002003368836, 7.25519745693687, 6.76756727267299, 6.15158159871058, 5.41407100446144, 4.56418417687889, 3.61328445046303, 2.57480416247303, 1.46405857833605, 0.298021897638075, -0.904931416132527, -2.12531605250947, -3.34285146113846, -4.53679853731028, -5.68631180178165, -6.77080111083116, -7.77029665334712, -8.66581081985921, -9.43969046848468, -10.0759531675018, -10.560601164414, -10.8819071155992, -11.0306660055704, -11.0004081851073, -10.7875690557141, -10.3916116148217, -9.81509884101422, -9.06371372889852, -8.14622566532484, -7.0744027576679, -5.86287066511491, -4.52891942911079, -3.09226073271589, -1.57473892405759, -6.15574621990973e-15]
+    }
+  },
+  "children": [
+    {
+      "type": "path",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Triangle polygon
+df = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
+g2(df, y ~ x) |&gt; mark_polygon()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [0, 1, 0.5],
+      "y": [0, 0, 1]
+    }
+  },
+  "children": [
+    {
+      "type": "polygon",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Image mark at two data points
+df = data.frame(x = 1:2, y = 1:2)
+g2(df, y ~ x) |&gt;
+  mark_image() |&gt;
+  style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [1, 2],
+      "y": [1, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "image",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      },
+      "style": {
+        "src": "https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Link mark connecting pairs of points
+df = data.frame(x = c(0, 1), y = c(0, 0), x1 = c(1, 2), y1 = c(1, 1))
+g2(df) |&gt;
+  mark_link() |&gt; encode(x = c('x', 'x1'), y = c('y', 'y1'))
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [0, 1],
+      "y": [0, 0],
+      "x1": [1, 2],
+      "y1": [1, 1]
+    }
+  },
+  "children": [
+    {
+      "type": "link",
+      "encode": {
+        "x": ["x", "x1"],
+        "y": ["y", "y1"]
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Scatter plot with reference lines and shaded regions
+p = g2(mtcars, hp ~ mpg) |&gt; mark_point()
+p |&gt; mark_line_x(20) |&gt; style_mark(stroke = 'red', lineDash = c(4, 4))
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
+      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "hp",
+        "x": "mpg"
+      },
+      "style": {
+        "shape": "point"
+      }
+    },
+    {
+      "type": "lineX",
+      "encode": {
+        "y": "hp",
+        "x": "x"
+      },
+      "data": {
+        "type": "inline",
+        "value": [
+          {
+            "x": 20
+          }
+        ]
+      },
+      "style": {
+        "stroke": "red",
+        "lineDash": [4, 4]
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r">p |&gt; mark_line_y(150) |&gt; style_mark(stroke = 'red', lineDash = c(4, 4))
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
+      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "hp",
+        "x": "mpg"
+      },
+      "style": {
+        "shape": "point"
+      }
+    },
+    {
+      "type": "lineY",
+      "encode": {
+        "y": "y",
+        "x": "mpg"
+      },
+      "data": {
+        "type": "inline",
+        "value": [
+          {
+            "y": 150
+          }
+        ]
+      },
+      "style": {
+        "stroke": "red",
+        "lineDash": [4, 4]
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r">p |&gt; mark_range(c(15, 25), c(100, 200)) |&gt;
+  style_mark(fill = 'steelblue', fillOpacity = 0.15)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
+      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "hp",
+        "x": "mpg"
+      },
+      "style": {
+        "shape": "point"
+      }
+    },
+    {
+      "type": "range",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      },
+      "data": {
+        "type": "inline",
+        "value": [
+          {
+            "x": [15, 25],
+            "y": [100, 200]
+          }
+        ]
+      },
+      "style": {
+        "fill": "steelblue",
+        "fillOpacity": 0.15
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r">p |&gt; mark_range_x(c(15, 25)) |&gt;
+  style_mark(fill = 'steelblue', fillOpacity = 0.15)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
+      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "hp",
+        "x": "mpg"
+      },
+      "style": {
+        "shape": "point"
+      }
+    },
+    {
+      "type": "rangeX",
+      "encode": {
+        "y": "hp",
+        "x": "x"
+      },
+      "data": {
+        "type": "inline",
+        "value": [
+          {
+            "x": [15, 25]
+          }
+        ]
+      },
+      "style": {
+        "fill": "steelblue",
+        "fillOpacity": 0.15
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r">p |&gt; mark_range_y(c(100, 200)) |&gt;
+  style_mark(fill = 'orange', fillOpacity = 0.15)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
+      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "hp",
+        "x": "mpg"
+      },
+      "style": {
+        "shape": "point"
+      }
+    },
+    {
+      "type": "rangeY",
+      "encode": {
+        "y": "y",
+        "x": "mpg"
+      },
+      "data": {
+        "type": "inline",
+        "value": [
+          {
+            "y": [100, 200]
+          }
+        ]
+      },
+      "style": {
+        "fill": "orange",
+        "fillOpacity": 0.15
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Bar chart with connector annotation
+df = data.frame(x = c('A', 'B'), y = c(3, 7))
+g2(df, y ~ x) |&gt;
+  mark_interval() |&gt; style_mark(fill = '#ddd') |&gt;
+  mark_connector(c('A', 'B'), c(3, 7)) |&gt;
+  style_mark(strokeOpacity = 1) |&gt;
+  labels(text = '+133%')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "B"],
+      "y": [3, 7]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      },
+      "style": {
+        "fill": "#ddd"
+      }
+    },
+    {
+      "type": "connector",
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "x1": "x1",
+        "y1": "y1"
+      },
+      "data": {
+        "type": "inline",
+        "value": [
+          {
+            "x": "A",
+            "x1": "B",
+            "y": 3,
+            "y1": 7
+          }
+        ]
+      },
+      "style": {
+        "strokeOpacity": 1
+      },
+      "labels": [
+        {
+          "text": "+133%"
+        }
+      ]
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Box plot and beeswarm
+p = g2(iris, Sepal.Width ~ Species)
+p |&gt; mark_boxplot()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "Sepal.Width": [3.5, 3, 3.2, 3.1, 3.6, 3.9, 3.4, 3.4, 2.9, 3.1, 3.7, 3.4, 3, 3, 4, 4.4, 3.9, 3.5, 3.8, 3.8, 3.4, 3.7, 3.6, 3.3, 3.4, 3, 3.4, 3.5, 3.4, 3.2, 3.1, 3.4, 4.1, 4.2, 3.1, 3.2, 3.5, 3.6, 3, 3.4, 3.5, 2.3, 3.2, 3.5, 3.8, 3, 3.8, 3.2, 3.7, 3.3, 3.2, 3.2, 3.1, 2.3, 2.8, 2.8, 3.3, 2.4, 2.9, 2.7, 2, 3, 2.2, 2.9, 2.9, 3.1, 3, 2.7, 2.2, 2.5, 3.2, 2.8, 2.5, 2.8, 2.9, 3, 2.8, 3, 2.9, 2.6, 2.4, 2.4, 2.7, 2.7, 3, 3.4, 3.1, 2.3, 3, 2.5, 2.6, 3, 2.6, 2.3, 2.7, 3, 2.9, 2.9, 2.5, 2.8, 3.3, 2.7, 3, 2.9, 3, 3, 2.5, 2.9, 2.5, 3.6, 3.2, 2.7, 3, 2.5, 2.8, 3.2, 3, 3.8, 2.6, 2.2, 3.2, 2.8, 2.8, 2.7, 3.3, 3.2, 2.8, 3, 2.8, 3, 2.8, 3.8, 2.8, 2.8, 2.6, 3, 3.4, 3.1, 3, 3.1, 3.1, 3.1, 2.7, 3.2, 3.3, 3, 2.5, 3, 3.4, 3],
+      "Species": ["setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica"]
+    }
+  },
+  "children": [
+    {
+      "type": "boxplot",
+      "encode": {
+        "y": "Sepal.Width",
+        "x": "Species"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r">p |&gt; mark_beeswarm()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "Sepal.Width": [3.5, 3, 3.2, 3.1, 3.6, 3.9, 3.4, 3.4, 2.9, 3.1, 3.7, 3.4, 3, 3, 4, 4.4, 3.9, 3.5, 3.8, 3.8, 3.4, 3.7, 3.6, 3.3, 3.4, 3, 3.4, 3.5, 3.4, 3.2, 3.1, 3.4, 4.1, 4.2, 3.1, 3.2, 3.5, 3.6, 3, 3.4, 3.5, 2.3, 3.2, 3.5, 3.8, 3, 3.8, 3.2, 3.7, 3.3, 3.2, 3.2, 3.1, 2.3, 2.8, 2.8, 3.3, 2.4, 2.9, 2.7, 2, 3, 2.2, 2.9, 2.9, 3.1, 3, 2.7, 2.2, 2.5, 3.2, 2.8, 2.5, 2.8, 2.9, 3, 2.8, 3, 2.9, 2.6, 2.4, 2.4, 2.7, 2.7, 3, 3.4, 3.1, 2.3, 3, 2.5, 2.6, 3, 2.6, 2.3, 2.7, 3, 2.9, 2.9, 2.5, 2.8, 3.3, 2.7, 3, 2.9, 3, 3, 2.5, 2.9, 2.5, 3.6, 3.2, 2.7, 3, 2.5, 2.8, 3.2, 3, 3.8, 2.6, 2.2, 3.2, 2.8, 2.8, 2.7, 3.3, 3.2, 2.8, 3, 2.8, 3, 2.8, 3.8, 2.8, 2.8, 2.6, 3, 3.4, 3.1, 3, 3.1, 3.1, 3.1, 2.7, 3.2, 3.3, 3, 2.5, 3, 3.4, 3],
+      "Species": ["setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica"]
+    }
+  },
+  "children": [
+    {
+      "type": "beeswarm",
+      "encode": {
+        "y": "Sepal.Width",
+        "x": "Species"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Density plot by species
+g2(iris, ~ Sepal.Width, color = ~ Species) |&gt; mark_density()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "Species": ["setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica"],
+      ".x": ["setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica"],
+      "Sepal.Width": [3.5, 3, 3.2, 3.1, 3.6, 3.9, 3.4, 3.4, 2.9, 3.1, 3.7, 3.4, 3, 3, 4, 4.4, 3.9, 3.5, 3.8, 3.8, 3.4, 3.7, 3.6, 3.3, 3.4, 3, 3.4, 3.5, 3.4, 3.2, 3.1, 3.4, 4.1, 4.2, 3.1, 3.2, 3.5, 3.6, 3, 3.4, 3.5, 2.3, 3.2, 3.5, 3.8, 3, 3.8, 3.2, 3.7, 3.3, 3.2, 3.2, 3.1, 2.3, 2.8, 2.8, 3.3, 2.4, 2.9, 2.7, 2, 3, 2.2, 2.9, 2.9, 3.1, 3, 2.7, 2.2, 2.5, 3.2, 2.8, 2.5, 2.8, 2.9, 3, 2.8, 3, 2.9, 2.6, 2.4, 2.4, 2.7, 2.7, 3, 3.4, 3.1, 2.3, 3, 2.5, 2.6, 3, 2.6, 2.3, 2.7, 3, 2.9, 2.9, 2.5, 2.8, 3.3, 2.7, 3, 2.9, 3, 3, 2.5, 2.9, 2.5, 3.6, 3.2, 2.7, 3, 2.5, 2.8, 3.2, 3, 3.8, 2.6, 2.2, 3.2, 2.8, 2.8, 2.7, 3.3, 3.2, 2.8, 3, 2.8, 3, 2.8, 3.8, 2.8, 2.8, 2.6, 3, 3.4, 3.1, 3, 3.1, 3.1, 3.1, 2.7, 3.2, 3.3, 3, 2.5, 3, 3.4, 3]
+    }
+  },
+  "children": [
+    {
+      "type": "density",
+      "encode": {
+        "color": "Species",
+        "x": ".x",
+        "y": "y",
+        "size": "size"
+      },
+      "data": {
+        "transform": [
+          {
+            "type": "kde",
+            "field": "Sepal.Width",
+            "groupBy": [
+              ".x",
+              "Species"
+            ],
+            "size": 20
+          }
+        ]
+      },
+      "tooltip": false
+    }
+  ],
+  "axis": {
+    "x": {
+      "title": "Species"
+    },
+    "y": {
+      "title": "Sepal.Width"
+    }
+  }
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Heatmap from point data
+g2(iris, Sepal.Length ~ Sepal.Width, color = ~ Petal.Length) |&gt;
+  mark_heatmap()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "Sepal.Length": [5.1, 4.9, 4.7, 4.6, 5, 5.4, 4.6, 5, 4.4, 4.9, 5.4, 4.8, 4.8, 4.3, 5.8, 5.7, 5.4, 5.1, 5.7, 5.1, 5.4, 5.1, 4.6, 5.1, 4.8, 5, 5, 5.2, 5.2, 4.7, 4.8, 5.4, 5.2, 5.5, 4.9, 5, 5.5, 4.9, 4.4, 5.1, 5, 4.5, 4.4, 5, 5.1, 4.8, 5.1, 4.6, 5.3, 5, 7, 6.4, 6.9, 5.5, 6.5, 5.7, 6.3, 4.9, 6.6, 5.2, 5, 5.9, 6, 6.1, 5.6, 6.7, 5.6, 5.8, 6.2, 5.6, 5.9, 6.1, 6.3, 6.1, 6.4, 6.6, 6.8, 6.7, 6, 5.7, 5.5, 5.5, 5.8, 6, 5.4, 6, 6.7, 6.3, 5.6, 5.5, 5.5, 6.1, 5.8, 5, 5.6, 5.7, 5.7, 6.2, 5.1, 5.7, 6.3, 5.8, 7.1, 6.3, 6.5, 7.6, 4.9, 7.3, 6.7, 7.2, 6.5, 6.4, 6.8, 5.7, 5.8, 6.4, 6.5, 7.7, 7.7, 6, 6.9, 5.6, 7.7, 6.3, 6.7, 7.2, 6.2, 6.1, 6.4, 7.2, 7.4, 7.9, 6.4, 6.3, 6.1, 7.7, 6.3, 6.4, 6, 6.9, 6.7, 6.9, 5.8, 6.8, 6.7, 6.7, 6.3, 6.5, 6.2, 5.9],
+      "Sepal.Width": [3.5, 3, 3.2, 3.1, 3.6, 3.9, 3.4, 3.4, 2.9, 3.1, 3.7, 3.4, 3, 3, 4, 4.4, 3.9, 3.5, 3.8, 3.8, 3.4, 3.7, 3.6, 3.3, 3.4, 3, 3.4, 3.5, 3.4, 3.2, 3.1, 3.4, 4.1, 4.2, 3.1, 3.2, 3.5, 3.6, 3, 3.4, 3.5, 2.3, 3.2, 3.5, 3.8, 3, 3.8, 3.2, 3.7, 3.3, 3.2, 3.2, 3.1, 2.3, 2.8, 2.8, 3.3, 2.4, 2.9, 2.7, 2, 3, 2.2, 2.9, 2.9, 3.1, 3, 2.7, 2.2, 2.5, 3.2, 2.8, 2.5, 2.8, 2.9, 3, 2.8, 3, 2.9, 2.6, 2.4, 2.4, 2.7, 2.7, 3, 3.4, 3.1, 2.3, 3, 2.5, 2.6, 3, 2.6, 2.3, 2.7, 3, 2.9, 2.9, 2.5, 2.8, 3.3, 2.7, 3, 2.9, 3, 3, 2.5, 2.9, 2.5, 3.6, 3.2, 2.7, 3, 2.5, 2.8, 3.2, 3, 3.8, 2.6, 2.2, 3.2, 2.8, 2.8, 2.7, 3.3, 3.2, 2.8, 3, 2.8, 3, 2.8, 3.8, 2.8, 2.8, 2.6, 3, 3.4, 3.1, 3, 3.1, 3.1, 3.1, 2.7, 3.2, 3.3, 3, 2.5, 3, 3.4, 3],
+      "Petal.Length": [1.4, 1.4, 1.3, 1.5, 1.4, 1.7, 1.4, 1.5, 1.4, 1.5, 1.5, 1.6, 1.4, 1.1, 1.2, 1.5, 1.3, 1.4, 1.7, 1.5, 1.7, 1.5, 1, 1.7, 1.9, 1.6, 1.6, 1.5, 1.4, 1.6, 1.6, 1.5, 1.5, 1.4, 1.5, 1.2, 1.3, 1.4, 1.3, 1.5, 1.3, 1.3, 1.3, 1.6, 1.9, 1.4, 1.6, 1.4, 1.5, 1.4, 4.7, 4.5, 4.9, 4, 4.6, 4.5, 4.7, 3.3, 4.6, 3.9, 3.5, 4.2, 4, 4.7, 3.6, 4.4, 4.5, 4.1, 4.5, 3.9, 4.8, 4, 4.9, 4.7, 4.3, 4.4, 4.8, 5, 4.5, 3.5, 3.8, 3.7, 3.9, 5.1, 4.5, 4.5, 4.7, 4.4, 4.1, 4, 4.4, 4.6, 4, 3.3, 4.2, 4.2, 4.2, 4.3, 3, 4.1, 6, 5.1, 5.9, 5.6, 5.8, 6.6, 4.5, 6.3, 5.8, 6.1, 5.1, 5.3, 5.5, 5, 5.1, 5.3, 5.5, 6.7, 6.9, 5, 5.7, 4.9, 6.7, 4.9, 5.7, 6, 4.8, 4.9, 5.6, 5.8, 6.1, 6.4, 5.6, 5.1, 5.6, 6.1, 5.6, 5.5, 4.8, 5.4, 5.6, 5.1, 5.1, 5.9, 5.7, 5.2, 5, 5.2, 5.4, 5.1]
+    }
+  },
+  "children": [
+    {
+      "type": "heatmap",
+      "encode": {
+        "y": "Sepal.Length",
+        "x": "Sepal.Width",
+        "color": "Petal.Length"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Sankey and chord diagrams
+df = data.frame(
+  source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
+  value = c(5, 3, 2)
+)
+g2(df) |&gt; mark_sankey() |&gt;
+  encode(source = ~ source, target = ~ target, value = ~ value) |&gt;
+  layout_mark(nodeAlign = 'center')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "source": ["A", "A", "B"],
+      "target": ["B", "C", "C"],
+      "value": [5, 3, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "sankey",
+      "encode": {
+        "source": "source",
+        "target": "target",
+        "value": "value"
+      },
+      "layout": {
+        "nodeAlign": "center"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r">g2(df) |&gt; mark_chord() |&gt;
+  encode(source = ~ source, target = ~ target, value = ~ value)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "source": ["A", "A", "B"],
+      "target": ["B", "C", "C"],
+      "value": [5, 3, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "chord",
+      "encode": {
+        "source": "source",
+        "target": "target",
+        "value": "value"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Treemap and circle packing
+tree_data = list(
+  name = 'root', children = list(
+    list(name = 'A', value = 10),
+    list(name = 'B', value = 20),
+    list(name = 'C', value = 15)
+  )
+)
+g2() |&gt; mark_treemap(data = list(value = tree_data)) |&gt; encode(value = ~ value)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "children": [
+    {
+      "type": "treemap",
+      "data": {
+        "value": {
+          "name": "root",
+          "children": [
+            {
+              "name": "A",
+              "value": 10
+            },
+            {
+              "name": "B",
+              "value": 20
+            },
+            {
+              "name": "C",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "encode": {
+        "value": "value"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r">g2() |&gt; mark_pack(data = list(value = tree_data)) |&gt;
+  encode(value = ~ value, color = ~ name)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "children": [
+    {
+      "type": "pack",
+      "data": {
+        "value": {
+          "name": "root",
+          "children": [
+            {
+              "name": "A",
+              "value": 10
+            },
+            {
+              "name": "B",
+              "value": 20
+            },
+            {
+              "name": "C",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "encode": {
+        "value": "value",
+        "color": "name"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Word cloud
+df = data.frame(
+  text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart'),
+  value = c(30, 25, 20, 15, 10, 5)
+)
+g2(df) |&gt;
+  mark_word_cloud() |&gt; encode(text = ~ text, value = ~ value, color = ~ text)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "text": ["Hello", "Data", "Science", "R", "G2", "Chart"],
+      "value": [30, 25, 20, 15, 10, 5]
+    }
+  },
+  "children": [
+    {
+      "type": "wordCloud",
+      "encode": {
+        "text": "text",
+        "value": "value",
+        "color": "text"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r">g2() |&gt; mark_gauge(0.6)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "children": [
+    {
+      "type": "gauge",
+      "data": 0.6
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r">g2() |&gt; mark_gauge(list(target = 120, total = 400, name = 'score'))
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "children": [
+    {
+      "type": "gauge",
+      "data": {
+        "value": {
+          "target": 120,
+          "total": 400,
+          "name": "score"
+        }
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Liquid fill gauge
+g2() |&gt; mark_liquid(data = 0.3) |&gt; style_mark(contentText = '30%')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "children": [
+    {
+      "type": "liquid",
+      "data": 0.3,
+      "style": {
+        "contentText": "30%"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Sunburst chart (hierarchical radial partition)
+tree = list(name = 'root', children = list(
+  list(name = 'A', value = 10, children = list(
+    list(name = 'A1', value = 5), list(name = 'A2', value = 5)
+  )),
+  list(name = 'B', value = 20)
+))
+g2() |&gt; mark_sunburst(data = list(value = list(tree))) |&gt;
+  encode(value = ~ value)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "children": [
+    {
+      "type": "partition",
+      "data": {
+        "value": [
+          {
+            "name": "root",
+            "children": [
+              {
+                "name": "A",
+                "value": 10,
+                "children": [
+                  {
+                    "name": "A1",
+                    "value": 5
+                  },
+                  {
+                    "name": "A2",
+                    "value": 5
+                  }
+                ]
+              },
+              {
+                "name": "B",
+                "value": 20
+              }
+            ]
+          }
+        ]
+      },
+      "coordinate": {
+        "type": "polar"
+      },
+      "axis": false,
+      "legend": false,
+      "encode": {
+        "value": "value"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/manual.min.css">
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by Yihui Xie</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/link-functions.min.js" defer></script>
+</body>
+</html>

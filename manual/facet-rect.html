@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0.28">
+<title>Facet by a Rectangular Grid</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.35</small>
+<a href="../articles.html">Articles</a>
+<a href="../examples.html">Examples</a>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../playground/">Playground</a>
+<span class="pagesjs-toggle"></span>
+<a href="https://github.com/yihui/gglite/" title="GitHub repository"><img src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-24.svg" alt="GitHub" class="no-invert" /></a></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Facet by a Rectangular Grid</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:examples">Examples</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>Split the chart into a grid of panels based on one or two variables,
+similar to ggplot2's <code>facet_grid()</code> / <code>facet_wrap()</code>. Use the <code>x</code> and/or
+<code>y</code> arguments to specify faceting variables. An unnamed first formula
+argument is interpreted as: <code>~var</code> sets <code>x = 'var'</code>; <code>y ~ x</code> sets both
+<code>x = 'x'</code> and <code>y = 'y'</code>.
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">facet_rect(chart = NULL, ...)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>chart</code></td>
+<td>
+<p>A <code>g2</code> object.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Facet encoding and options. Pass <code>x = ~var</code> and/or <code>y = ~var</code>
+to specify the faceting variable(s). An unnamed formula <code>~var</code> sets
+<code>x = 'var'</code>; <code>y ~ x</code> sets <code>x = 'x'</code> and <code>y = 'y'</code>. Character strings
+are also accepted.</p>
+</td></tr>
+</table>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>The modified <code>g2</code> object.
+</p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r">g2(iris, Sepal.Length ~ Sepal.Width) |&gt;
+  facet_rect(x = ~ Species)
+</code></pre>
+<script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@v1.14.35/js/g2-patches.min.js" defer></script>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "Sepal.Length": [5.1, 4.9, 4.7, 4.6, 5, 5.4, 4.6, 5, 4.4, 4.9, 5.4, 4.8, 4.8, 4.3, 5.8, 5.7, 5.4, 5.1, 5.7, 5.1, 5.4, 5.1, 4.6, 5.1, 4.8, 5, 5, 5.2, 5.2, 4.7, 4.8, 5.4, 5.2, 5.5, 4.9, 5, 5.5, 4.9, 4.4, 5.1, 5, 4.5, 4.4, 5, 5.1, 4.8, 5.1, 4.6, 5.3, 5, 7, 6.4, 6.9, 5.5, 6.5, 5.7, 6.3, 4.9, 6.6, 5.2, 5, 5.9, 6, 6.1, 5.6, 6.7, 5.6, 5.8, 6.2, 5.6, 5.9, 6.1, 6.3, 6.1, 6.4, 6.6, 6.8, 6.7, 6, 5.7, 5.5, 5.5, 5.8, 6, 5.4, 6, 6.7, 6.3, 5.6, 5.5, 5.5, 6.1, 5.8, 5, 5.6, 5.7, 5.7, 6.2, 5.1, 5.7, 6.3, 5.8, 7.1, 6.3, 6.5, 7.6, 4.9, 7.3, 6.7, 7.2, 6.5, 6.4, 6.8, 5.7, 5.8, 6.4, 6.5, 7.7, 7.7, 6, 6.9, 5.6, 7.7, 6.3, 6.7, 7.2, 6.2, 6.1, 6.4, 7.2, 7.4, 7.9, 6.4, 6.3, 6.1, 7.7, 6.3, 6.4, 6, 6.9, 6.7, 6.9, 5.8, 6.8, 6.7, 6.7, 6.3, 6.5, 6.2, 5.9],
+      "Sepal.Width": [3.5, 3, 3.2, 3.1, 3.6, 3.9, 3.4, 3.4, 2.9, 3.1, 3.7, 3.4, 3, 3, 4, 4.4, 3.9, 3.5, 3.8, 3.8, 3.4, 3.7, 3.6, 3.3, 3.4, 3, 3.4, 3.5, 3.4, 3.2, 3.1, 3.4, 4.1, 4.2, 3.1, 3.2, 3.5, 3.6, 3, 3.4, 3.5, 2.3, 3.2, 3.5, 3.8, 3, 3.8, 3.2, 3.7, 3.3, 3.2, 3.2, 3.1, 2.3, 2.8, 2.8, 3.3, 2.4, 2.9, 2.7, 2, 3, 2.2, 2.9, 2.9, 3.1, 3, 2.7, 2.2, 2.5, 3.2, 2.8, 2.5, 2.8, 2.9, 3, 2.8, 3, 2.9, 2.6, 2.4, 2.4, 2.7, 2.7, 3, 3.4, 3.1, 2.3, 3, 2.5, 2.6, 3, 2.6, 2.3, 2.7, 3, 2.9, 2.9, 2.5, 2.8, 3.3, 2.7, 3, 2.9, 3, 3, 2.5, 2.9, 2.5, 3.6, 3.2, 2.7, 3, 2.5, 2.8, 3.2, 3, 3.8, 2.6, 2.2, 3.2, 2.8, 2.8, 2.7, 3.3, 3.2, 2.8, 3, 2.8, 3, 2.8, 3.8, 2.8, 2.8, 2.6, 3, 3.4, 3.1, 3, 3.1, 3.1, 3.1, 2.7, 3.2, 3.3, 3, 2.5, 3, 3.4, 3],
+      "Species": ["setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica"]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "Sepal.Length",
+        "x": "Sepal.Width"
+      },
+      "style": {
+        "shape": "point"
+      }
+    }
+  ],
+  "type": "facetRect",
+  "encode": {
+    "x": "Species"
+  }
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Unnamed formula shorthand
+g2(iris, Sepal.Length ~ Sepal.Width) |&gt;
+  facet_rect(~ Species)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "Sepal.Length": [5.1, 4.9, 4.7, 4.6, 5, 5.4, 4.6, 5, 4.4, 4.9, 5.4, 4.8, 4.8, 4.3, 5.8, 5.7, 5.4, 5.1, 5.7, 5.1, 5.4, 5.1, 4.6, 5.1, 4.8, 5, 5, 5.2, 5.2, 4.7, 4.8, 5.4, 5.2, 5.5, 4.9, 5, 5.5, 4.9, 4.4, 5.1, 5, 4.5, 4.4, 5, 5.1, 4.8, 5.1, 4.6, 5.3, 5, 7, 6.4, 6.9, 5.5, 6.5, 5.7, 6.3, 4.9, 6.6, 5.2, 5, 5.9, 6, 6.1, 5.6, 6.7, 5.6, 5.8, 6.2, 5.6, 5.9, 6.1, 6.3, 6.1, 6.4, 6.6, 6.8, 6.7, 6, 5.7, 5.5, 5.5, 5.8, 6, 5.4, 6, 6.7, 6.3, 5.6, 5.5, 5.5, 6.1, 5.8, 5, 5.6, 5.7, 5.7, 6.2, 5.1, 5.7, 6.3, 5.8, 7.1, 6.3, 6.5, 7.6, 4.9, 7.3, 6.7, 7.2, 6.5, 6.4, 6.8, 5.7, 5.8, 6.4, 6.5, 7.7, 7.7, 6, 6.9, 5.6, 7.7, 6.3, 6.7, 7.2, 6.2, 6.1, 6.4, 7.2, 7.4, 7.9, 6.4, 6.3, 6.1, 7.7, 6.3, 6.4, 6, 6.9, 6.7, 6.9, 5.8, 6.8, 6.7, 6.7, 6.3, 6.5, 6.2, 5.9],
+      "Sepal.Width": [3.5, 3, 3.2, 3.1, 3.6, 3.9, 3.4, 3.4, 2.9, 3.1, 3.7, 3.4, 3, 3, 4, 4.4, 3.9, 3.5, 3.8, 3.8, 3.4, 3.7, 3.6, 3.3, 3.4, 3, 3.4, 3.5, 3.4, 3.2, 3.1, 3.4, 4.1, 4.2, 3.1, 3.2, 3.5, 3.6, 3, 3.4, 3.5, 2.3, 3.2, 3.5, 3.8, 3, 3.8, 3.2, 3.7, 3.3, 3.2, 3.2, 3.1, 2.3, 2.8, 2.8, 3.3, 2.4, 2.9, 2.7, 2, 3, 2.2, 2.9, 2.9, 3.1, 3, 2.7, 2.2, 2.5, 3.2, 2.8, 2.5, 2.8, 2.9, 3, 2.8, 3, 2.9, 2.6, 2.4, 2.4, 2.7, 2.7, 3, 3.4, 3.1, 2.3, 3, 2.5, 2.6, 3, 2.6, 2.3, 2.7, 3, 2.9, 2.9, 2.5, 2.8, 3.3, 2.7, 3, 2.9, 3, 3, 2.5, 2.9, 2.5, 3.6, 3.2, 2.7, 3, 2.5, 2.8, 3.2, 3, 3.8, 2.6, 2.2, 3.2, 2.8, 2.8, 2.7, 3.3, 3.2, 2.8, 3, 2.8, 3, 2.8, 3.8, 2.8, 2.8, 2.6, 3, 3.4, 3.1, 3, 3.1, 3.1, 3.1, 2.7, 3.2, 3.3, 3, 2.5, 3, 3.4, 3],
+      "Species": ["setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "setosa", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "versicolor", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica", "virginica"]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "Sepal.Length",
+        "x": "Sepal.Width"
+      },
+      "style": {
+        "shape": "point"
+      }
+    }
+  ],
+  "type": "facetRect",
+  "encode": {
+    "x": "Species"
+  }
+});
+chart.render();
+</script>
+<pre><code class="language-r"># Two-sided formula: y ~ x
+df = data.frame(
+  x = rnorm(200), y = rnorm(200),
+  sex = sample(c('M', 'F'), 200, replace = TRUE),
+  species = sample(c('A', 'B'), 200, replace = TRUE)
+)
+g2(df, y ~ x) |&gt;
+  facet_rect(sex ~ species)
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [1.70455272386342, 0.865213649600616, -2.74355297777182, 0.842678713187152, -1.21443961929444, -0.908366290374751, 0.136253139469893, 1.39410714963293, -0.534052509118565, 0.483898474813892, -1.23904641339237, -1.18841727251678, 0.81821512801932, 0.953532308681525, -0.512722827401183, 0.740730625295175, 0.86014703533031, 1.36067209001012, -1.25808591961098, -0.0263808589913265, -0.172437982164538, -0.242105226162989, -1.31396550747139, -0.503226824742747, -0.407723894408197, -0.0309276227895535, 0.400884969804129, -1.36857458619863, 1.05602981907894, -1.50587233425023, -2.17455326015855, 0.706647595775846, -1.27459995126126, -0.625591213570319, 0.50930224935386, 1.44308254288158, 1.21208916044035, -0.207365145968061, -0.213839792090731, 0.574858015529322, -1.01741612856203, -0.288851684050135, -0.152670385895189, 1.03417657410623, -0.696464884586673, -0.873033058025908, -0.195003214813275, 0.420849226941289, -0.185500001248767, 0.363504610672744, 1.01174246374663, 1.49272674913638, -1.29345085643848, 0.0963557416457713, 2.01858241523788, 0.780984805508258, -1.0159177674145, 0.310342700204565, 0.382319495188004, 0.289595621310592, 1.38726464042986, 0.024607510144099, 0.0809059406829823, 0.572013517937965, -1.01948149721128, -1.19898213031854, -0.61002187284208, 0.66203104681786, -1.68930107223545, 0.0108787561934698, 0.379456034209059, -0.317264493651307, 1.4604957563081, -1.68288096559363, -0.565438460577128, -0.858145402581965, -1.8673026525888, 1.27576103560434, -0.762920160626548, 0.145708870861759, 1.01497138035131, -0.0676774556525653, 0.401581218593097, -0.346076851611017, 0.224739897885021, 0.233738158680113, -0.596363914382832, 1.17730339956059, -1.06106242010676, 1.93263742345087, -0.298529802259703, -1.13374491604674, 1.07022122433269, -1.09916893539775, 0.217442902936414, 0.792715526558349, 1.33594088262705, 1.57130946142078, -1.33134991787077, 0.358361711010257, 0.00935295873644771, -0.127150696390146, 0.52836303804859, 2.14289163559894, 0.868057195499741, 0.607029239412691, 0.0948026611209677, -0.699351033084016, -0.325113570583131, -2.77824072181573, 0.282170334962051, -0.520181767454845, 0.0532694886879456, 0.0453038294646028, -0.844349201599098, 0.742908361327824, -0.728415420037147, -1.12688465399079, 0.207985105572513, -0.0908084004078649, -1.57679973859862, 0.509948015438062, -0.0943314671788464, -0.228669981315321, -0.356532721919978, -0.0188345976831696, 0.484824580617177, 0.0353499522135266, -0.109060340789668, -1.38511486063777, -0.077526897138323, -1.25973915979802, -0.358186994056511, -0.546871470979709, -1.84121774772098, 0.48289311934823, 1.23677648741906, 0.900403487987616, -0.0888527545600542, 0.450689196281711, -0.427611446238363, -0.892785089673184, -1.40916769032501, -0.0509116791300889, 0.240475788199008, -0.634959627188364, -1.58640238139991, -1.22490726824248, 0.283697238020797, -0.466636741082899, -1.12367369398181, 0.57137594962711, 1.14878471287998, 1.25628999925439, 1.52785597461169, 0.331427817934357, -0.334482381398321, -0.285736177773273, 0.614739441971949, -1.14228736366551, -1.25990044803473, -1.58311293116266, -0.748849505501802, -2.7737703866923, 1.00958438854555, 0.575132592221375, 0.604487561305436, -0.59965821821488, -0.722130146161278, 0.331007194756956, -0.636893003554678, -0.493123871952056, -0.295670414596969, -1.26600208275014, 0.448239584659392, -0.629589848623977, -0.172544832814243, -1.22074570091896, -0.791296600192338, -0.0904863445840409, 0.780127083442018, 0.508501214143072, 0.819700079327374, -0.33389725763481, 0.519518915373959, -2.20806707272486, -0.179227829170521, 1.0539916133661, 0.694254998146492, 0.692256996104839, -0.554415129529779, 0.356800591879561, 0.565250948493253, -1.22891717740441, -0.501191784462604, 0.551649117245668, -0.710547443771054, 1.03885255207693, 1.41218208805999, -2.34055097219783],
+      "y": [-0.556421200522925, -1.14594792216726, -1.93092541515483, 0.41803502969015, -0.131728133081807, -0.296394522761922, -0.759619694135471, -0.116552627929207, 0.133365286318823, -0.139242698083431, 0.952569492443967, 1.62824722352645, -0.302404408120604, 0.521411386054196, -0.0149933908975159, -0.925736723505595, -1.1314511559952, 0.328250063144761, -1.52040926865796, -1.01941587955884, 0.0875684900710907, 0.372648909184146, 1.2031414776362, -0.578021734187931, 1.90350184568089, 0.223671724799537, 0.80892883629971, 1.56190179028659, 1.01852400933345, 0.327493412439693, 0.0878086658526365, -0.314663746696427, -1.58250647958032, 0.178294691109915, 0.389813490373965, 0.266846676953473, 1.57818897932004, 1.044157068304, 0.58045650077043, -0.730500474325704, 0.170815771788666, -0.46257001239551, 0.123617144183216, -1.45052936731208, 1.23190984762599, -0.130194339035158, -0.0522915999246669, -2.29841779069606, -0.0201309731873946, 1.07578847556092, -0.196635905658638, -1.22513012164587, 1.28221135980815, 2.34300574804706, 1.92837345536127, 1.61347131353902, -0.221923932436929, -0.0856531267121744, 0.543462660188129, -0.847115373271264, 1.45731436096596, -0.101568441239659, 0.0698068273666813, 0.54901773639885, -1.19434964947002, 1.48486248166255, 1.55023284683808, -0.0318315918803305, -0.313741236020237, 0.0794103563617665, -0.0125655289682196, -0.796252834820716, 0.659790842380846, -0.496157646682546, 1.14250642890282, -0.448919720803693, 1.41550249117079, 0.993242383465479, 1.84697392002455, 0.0807585470858508, -0.951478303919735, 0.194050029672386, 0.0708433024264366, 1.50658935463125, -1.49710352601014, 0.27000816978912, -1.86798598637207, -0.869297706420545, -1.01948663530577, 0.712132520408193, -0.804926521303327, 0.280526084546968, 0.0694300648150311, 0.761119135684383, 0.673507236236927, -0.597608317797526, -2.19967129473851, -0.288589063994357, 0.514733828377305, -0.92934844678528, 1.56725425390486, 0.19072770760035, -0.503539687114507, 0.942107599251982, -0.750645187403573, -0.0460278069210412, -0.426755158992753, 1.21179504616717, -0.368622736984712, -2.55171641550959, -0.0566244081616793, -0.767844883168641, -0.901110016184391, -0.00477353203749121, -0.144863073432443, -1.24756106034122, -0.498847251944459, -0.702587598814308, 0.644107519213266, 0.726278156116081, 0.383578653195937, -1.306332726168, -0.269682713252954, -0.161001545914069, 0.448948831080737, -1.74987349997321, 1.43428697774618, 0.805424717751424, 0.430648621569536, -0.639226275067203, 1.23335947301438, -1.0325279675518, -0.464700979288217, -2.77823268533099, -0.349474262072866, -0.242295200543087, -0.342632800900626, 1.37055269761037, -0.0224630573119897, -0.0149921257417108, -0.19189910780324, -0.651232604645976, -0.659130684225169, -0.666977419518523, -0.571925337683146, 0.911881874834605, 0.265918541197247, -0.130553555435949, -0.108126806106762, -0.425049084335054, -1.11729345772793, 0.473714183715562, 1.08247025262367, 0.363679064190368, 1.31987874784462, 0.204142756043949, 1.03679950305413, -0.450511309598934, 1.55925420022906, -0.736205751120514, 0.245373338859644, 1.50680031142349, 0.0416495796206794, 0.618066667896724, 0.52528024906647, 0.720662619998073, 0.212629326462391, -1.06867971308384, 1.39922299305906, -2.77522002186187, 1.20165217615589, 0.602848509627545, 0.180719074140157, -0.316704989442034, -0.355133584438846, -1.03506791451542, -0.486980180533996, -2.01762616781679, -0.484194043479444, -0.499056254967379, 2.46969771608578, 0.0877902267118685, 1.44675587066286, -1.21018878717321, -1.04701181686451, 1.17767478916872, 0.59051942162281, 1.4619505227616, 0.563528620562368, 0.697311078320611, -0.654992952670687, -0.670871683524349, -0.696865019871161, 0.813306329251505, -0.779180940242337, 2.66339040578134, -0.0460748239989318, 0.486951223732646, 0.512974773853956, 0.541628777074113],
+      "sex": ["F", "F", "M", "M", "M", "F", "F", "M", "M", "F", "F", "M", "M", "F", "M", "M", "M", "M", "M", "F", "M", "F", "F", "M", "M", "M", "M", "F", "M", "M", "F", "M", "M", "F", "F", "F", "F", "F", "F", "M", "F", "M", "F", "M", "M", "F", "F", "F", "M", "F", "M", "M", "M", "F", "F", "M", "M", "F", "M", "F", "F", "M", "F", "M", "F", "F", "M", "F", "M", "F", "F", "F", "M", "F", "M", "F", "M", "F", "M", "M", "F", "M", "M", "M", "M", "M", "F", "M", "M", "M", "F", "M", "F", "M", "M", "F", "M", "F", "M", "F", "F", "M", "M", "M", "F", "M", "M", "M", "F", "F", "F", "M", "M", "M", "F", "F", "F", "M", "F", "F", "M", "F", "M", "M", "F", "F", "F", "M", "F", "F", "M", "M", "M", "F", "M", "F", "M", "M", "M", "M", "F", "F", "M", "M", "F", "M", "M", "F", "M", "F", "M", "M", "M", "M", "F", "M", "F", "M", "F", "M", "F", "M", "M", "M", "M", "F", "M", "F", "M", "F", "F", "F", "M", "F", "M", "F", "M", "M", "M", "F", "M", "M", "F", "F", "M", "M", "M", "F", "M", "M", "M", "M", "F", "M", "M", "M", "F", "F", "M", "M"],
+      "species": ["B", "B", "B", "B", "A", "A", "B", "A", "A", "B", "A", "B", "B", "A", "A", "B", "A", "B", "B", "B", "B", "A", "A", "A", "B", "A", "B", "A", "A", "A", "B", "B", "B", "A", "B", "B", "A", "B", "B", "A", "B", "B", "B", "B", "A", "A", "B", "B", "A", "A", "B", "A", "A", "A", "B", "A", "A", "A", "A", "B", "B", "A", "A", "A", "A", "A", "A", "A", "B", "B", "A", "A", "B", "A", "B", "A", "B", "A", "A", "A", "B", "B", "A", "A", "B", "B", "B", "B", "A", "A", "A", "B", "A", "A", "A", "B", "A", "A", "B", "B", "A", "B", "B", "A", "B", "A", "B", "A", "B", "B", "B", "B", "B", "A", "A", "A", "B", "B", "B", "A", "B", "A", "A", "B", "B", "B", "A", "B", "A", "A", "A", "B", "A", "A", "B", "A", "A", "A", "B", "A", "A", "B", "A", "B", "A", "B", "B", "B", "B", "B", "A", "A", "A", "B", "A", "A", "B", "B", "A", "B", "B", "B", "A", "A", "A", "B", "B", "A", "A", "A", "B", "B", "A", "A", "B", "B", "A", "B", "A", "A", "A", "A", "B", "A", "B", "B", "B", "B", "B", "A", "B", "B", "A", "B", "B", "A", "A", "A", "B", "A"]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      },
+      "style": {
+        "shape": "point"
+      }
+    }
+  ],
+  "type": "facetRect",
+  "encode": {
+    "x": "species",
+    "y": "sex"
+  }
+});
+chart.render();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/manual.min.css">
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by Yihui Xie</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/link-functions.min.js" defer></script>
+</body>
+</html>

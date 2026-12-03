@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0.28">
+<title>Add a Scrollbar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.35</small>
+<a href="../articles.html">Articles</a>
+<a href="../examples.html">Examples</a>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../playground/">Playground</a>
+<span class="pagesjs-toggle"></span>
+<a href="https://github.com/yihui/gglite/" title="GitHub repository"><img src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-24.svg" alt="GitHub" class="no-invert" /></a></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Add a Scrollbar</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:examples">Examples</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>Add a scrollbar to a positional channel for zooming/panning.
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">scroll_(chart = NULL, channel, ...)
+
+scroll_x(chart = NULL, ...)
+
+scroll_y(chart = NULL, ...)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>chart</code></td>
+<td>
+<p>A <code>g2</code> object.</p>
+</td></tr>
+<tr><td><code>channel</code></td>
+<td>
+<p>Positional channel: <code>'x'</code> or <code>'y'</code>.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Scrollbar options.</p>
+</td></tr>
+</table>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>The modified <code>g2</code> object.
+</p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r">df = data.frame(x = 1:100, y = cumsum(rnorm(100)))
+p = g2(df, y ~ x) |&gt; mark_line()
+p |&gt; scroll_x() |&gt; scroll_y()
+</code></pre>
+<script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@v1.14.35/js/g2-patches.min.js" defer></script>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100],
+      "y": [1.26125483180909, 2.53318497466053, 2.48738985328041, 1.90808376814438, 2.1426299988088, 3.4227492104927, 2.23492107903503, 2.42059441297624, 3.78285709584294, 2.21438191571186, 3.84407900670346, 3.96933183146029, 2.48684569530511, 2.66282169803788, 3.60703089306194, 3.84134817849221, 3.06965500941962, 1.64656663717749, 0.773857555607903, 0.952391387360506, -0.954299765719808, -2.25829175390627, -1.77115370878227, -1.79455084608034, -1.87087244486444, -2.75190314839729, -2.21870784120555, -3.34235682945841, -4.23033785733357, -4.00509794637279, -5.19963732339008, -5.12883149621122, -3.63813783194164, -4.07901629959552, -4.28349461477315, -3.30902923528133, -3.08646052364778, -1.49569512460617, -1.27299947761968, -0.0827860633879693, -0.591179687711731, -2.16892170366561, -2.78274144140008, -4.0383521458022, -5.4116194824482, -7.04691785617194, -6.91125918832245, -5.98182020632894, -6.00023421179888, -6.31328908775864, -8.10000509074366, -7.71730820341317, -7.92240562916673, -5.3410580326313, -4.1124617909195, -4.75314561525778, -3.01115979004095, -2.23111015633985, -2.64596553318498, -3.71980755821171, -3.46200357381619, -4.12681286319135, -4.44459510332614, -6.09534303941887, -6.78942452295503, -6.2983952204473, -6.01188459703433, -6.04619763008797, -6.50390278611616, -5.55016452133435, -6.89304490001599, -4.44656799257848, -4.91717415860629, -5.57853162371111, -3.82466873826952, -2.79444324789027, -2.61555715701825, -2.30155280602508, -3.23259762497314, -4.96448053814581, -4.61623599470547, -3.61923108177026, -2.6346471640609, -2.5606418435704, -2.20399172585492, -3.2415098795156, -3.81072902682364, -3.18176938658314, -2.73069048979329, -2.47814721161097, -3.39525348618478, -3.1782053285306, -3.78976637391694, -3.08658475529039, -2.88315334825245, -2.89768641646132, -2.64836208384887, -3.43713205623554, -4.48730683938819, -3.98421496286163]
+    }
+  },
+  "children": [
+    {
+      "type": "line",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      },
+      "scrollbar": {
+        "x": true,
+        "y": true
+      }
+    }
+  ],
+  "clip": true
+});
+chart.render();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/manual.min.css">
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by Yihui Xie</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/link-functions.min.js" defer></script>
+</body>
+</html>

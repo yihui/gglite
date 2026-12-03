@@ -7,7 +7,7 @@ internal structure:
 
 - **Chart-level** (`tooltip()` → `interaction.tooltip`): controls tooltip
   *behavior* — crosshairs, shared mode, marker style, position, and rendering.
-- **Mark-level** (`mark_*(tooltip = list(...))` → mark spec `tooltip`): controls
+- **Mark-level** (`tooltip_mark()` → mark spec `tooltip`): controls
   what *data* is shown for a specific mark — which channels to display, value
   formatting, custom item names.
 
@@ -163,10 +163,9 @@ p2 |> tooltip(shared = TRUE)
 p2 |> tooltip(shared = TRUE, groupName = FALSE)
 ```
 
-## Mark-Level Tooltip (`mark_*(tooltip = list(...))`)
+## Mark-Level Tooltip (`tooltip_mark()`)
 
-Pass a `tooltip` argument to any `mark_*()` call to control what data is shown
-in the tooltip for that specific mark.
+Use `tooltip_mark()` after a mark to control what data is shown in its tooltip.
 
 | Option | Description |
 |--------|-------------|
@@ -175,8 +174,8 @@ in the tooltip for that specific mark.
 | `name` | Custom label for the tooltip item |
 | `valueFormatter` | [d3-format](https://d3js.org/d3-format) string, e.g. `'.1f'`, `'.0%'` |
 | `color` | Custom color swatch for the item |
-| `title` | Title spec: `list(channel = 'x')` or `list(field = 'Date')` |
-| `items` | List of item specs for full control over multiple items |
+| `tooltip_title()` | Set the tooltip title from a channel or field |
+| `tooltip_item()` | Add an item for full control over multiple entries |
 | `FALSE` | Disable tooltip for this mark entirely |
 
 ### Show a Single Channel
@@ -186,7 +185,7 @@ to see only the temperature value instead of both month and temperature.
 
 ```{r}
 p_bar = g2(air_monthly, Temp ~ Month)
-p_bar |> mark_interval(tooltip = list(channel = 'y'))
+p_bar |> mark_interval() |> tooltip_mark(channel = 'y')
 ```
 
 ### Custom Item Name
@@ -194,7 +193,7 @@ p_bar |> mark_interval(tooltip = list(channel = 'y'))
 Use `name` to replace the default field name with a descriptive label.
 
 ```{r}
-p_bar |> mark_interval(tooltip = list(channel = 'y', name = 'Avg Temp (°F)'))
+p_bar |> mark_interval() |> tooltip_mark(channel = 'y', name = 'Avg Temp (°F)')
 ```
 
 ### Value Formatter
@@ -202,14 +201,15 @@ p_bar |> mark_interval(tooltip = list(channel = 'y', name = 'Avg Temp (°F)'))
 Use `valueFormatter` with a d3-format string to format the displayed value.
 
 ```{r}
-p_bar |> mark_interval(tooltip = list(channel = 'y', name = 'Avg Temp', valueFormatter = '.1f'))
+p_bar |> mark_interval() |>
+  tooltip_mark(channel = 'y', name = 'Avg Temp', valueFormatter = '.1f')
 ```
 
 ```{r}
 # Percentage formatter in a normalized stacked bar chart
 wb = aggregate(breaks ~ wool + tension, data = warpbreaks, FUN = mean)
 g2(wb, breaks ~ tension, color = ~ wool) |>
-  mark_interval(tooltip = list(channel = 'y', valueFormatter = '.2%')) |>
+  mark_interval() |> tooltip_mark(channel = 'y', valueFormatter = '.2%') |>
   transform('stackY') |>
   transform('normalizeY') |>
   axis_y(labelFormatter = '.0%') |>
@@ -222,13 +222,14 @@ g2(wb, breaks ~ tension, color = ~ wool) |>
 Use `color` to override the color swatch shown next to the tooltip item.
 
 ```{r}
-p_bar |> mark_interval(tooltip = list(channel = 'y', name = 'Avg Temp', color = 'tomato'))
+p_bar |> mark_interval() |>
+  tooltip_mark(channel = 'y', name = 'Avg Temp', color = 'tomato')
 ```
 
 ### Custom Title
 
-Use `title` with a field reference to display a specific data field as the
-tooltip title. Use `items` for full control over multiple tooltip entries.
+Use `tooltip_title()` with a channel or field reference to set the title, and
+`tooltip_item()` to add entries.
 
 ```{r}
 air_daily = airquality[, c('Month', 'Day', 'Temp')]
@@ -236,17 +237,14 @@ air_daily$Date = as.character(
   as.Date(paste('1973', air_daily$Month, air_daily$Day, sep = '-'))
 )
 p_daily = g2(air_daily, Temp ~ Date) |> mark_line() |> mark_point()
-p_daily |> mark_point(
-  tooltip = list(
-    title = list(channel = 'x'),
-    items = list(list(channel = 'y', name = 'Temp (°F)'))
-  )
-)
+p_daily |>
+  tooltip_title(channel = 'x') |>
+  tooltip_item(channel = 'y', name = 'Temp (°F)')
 ```
 
 ### Disable Tooltip for One Mark
 
-Set `tooltip = FALSE` on a specific mark to suppress its tooltip entry while
+Use `tooltip_mark(FALSE)` on a specific mark to suppress its tooltip entry while
 keeping it for others. In this dual-axis chart, the bars have no tooltip; only
 the wind speed line shows a value on hover.
 
@@ -254,16 +252,12 @@ the wind speed line shows a value on hover.
 air_tw = aggregate(cbind(Temp, Wind) ~ Month, data = airquality, FUN = mean)
 air_tw$Month = month.abb[air_tw$Month]
 g2(air_tw, ~ Month) |>
-  mark_interval(
-    encode = list(y = 'Temp'), tooltip = FALSE,
-    style = list(fill = '#91caff', fillOpacity = 0.8)
-  ) |>
+  mark_interval() |> encode(y = ~ Temp) |> tooltip_mark(FALSE) |>
+  style_mark(fill = '#91caff', fillOpacity = 0.8) |>
   scale_y(independent = TRUE) |>
   axis_y(title = 'Temp (°F)') |>
-  mark_line(
-    encode = list(y = 'Wind'),
-    style = list(stroke = 'tomato', lineWidth = 2)
-  ) |>
+  mark_line() |> encode(y = ~ Wind) |>
+  style_mark(stroke = 'tomato', lineWidth = 2) |>
   scale_y(independent = TRUE) |>
   axis_y(position = 'right', title = 'Wind (mph)')
 ```
