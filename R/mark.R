@@ -9,6 +9,11 @@
 #'   `transform`, `style`, `animate`, `labels`, `tooltip`, `axis`, `legend`.
 #'   When `data` is a data frame, only columns referenced by the chart or
 #'   mark-level encodings are kept. Wrap it in [I()] to preserve all columns.
+#'   For reference lines, ranges, connectors, and gauges, unnamed arguments
+#'   can specify positions or gauge data directly. Named options, including
+#'   `x` and `y`, are passed to G2. Unnamed values cannot be combined with
+#'   `data`, and unnamed positions cannot be combined with conflicting
+#'   encodings.
 #' @return The modified `g2` object.
 mark_ = function(chart = NULL, type, ...) {
   mod = check_chart(mark_, chart, c(if (!missing(type)) list(type), list(...)))
@@ -158,54 +163,98 @@ mark_link = function(chart = NULL, ...) mark_(chart, 'link', ...)
 # ---- Reference / annotation marks ----
 
 #' @details `mark_line_x()`: Draw a vertical reference line at a given x
-#'   position.
+#'   position. An unnamed argument specifies the position directly.
 #' @rdname mark_
 #' @export
 #' @examples
 #'
 #' # Scatter plot with reference lines and shaded regions
 #' p = g2(mtcars, hp ~ mpg) |> mark_point()
-#' p |> mark_line_x(data = inline_data(x = 20, .array = TRUE)) |>
-#'   encode(x = ~ x) |> style_mark(stroke = 'red', lineDash = c(4, 4))
-mark_line_x = function(chart = NULL, ...) mark_(chart, 'lineX', ...)
+#' p |> mark_line_x(20) |> style_mark(stroke = 'red', lineDash = c(4, 4))
+mark_line_x = function(chart = NULL, ...)
+  mark_reference(mark_line_x, chart, 'lineX', 'x', 1L, list(...))
 
 #' @details `mark_line_y()`: Draw a horizontal reference line at a given y
-#'   position.
+#'   position. An unnamed argument specifies the position directly.
 #' @rdname mark_
 #' @export
 #' @examples
-#' p |> mark_line_y(data = inline_data(y = 150, .array = TRUE)) |>
-#'   encode(y = ~ y) |> style_mark(stroke = 'red', lineDash = c(4, 4))
-mark_line_y = function(chart = NULL, ...) mark_(chart, 'lineY', ...)
+#' p |> mark_line_y(150) |> style_mark(stroke = 'red', lineDash = c(4, 4))
+mark_line_y = function(chart = NULL, ...)
+  mark_reference(mark_line_y, chart, 'lineY', 'y', 1L, list(...))
 
 #' @details `mark_range()`: Shade a rectangular region defined by x and y
-#'   intervals.
+#'   intervals. Pass the x and y intervals as two unnamed arguments.
 #' @rdname mark_
 #' @export
 #' @examples
-#' p |> mark_range(data = inline_data(x = c(15, 25), y = c(100, 200),
-#'   .array = TRUE)) |>
-#'   encode(x = ~ x, y = ~ y) |> style_mark(fill = 'steelblue', fillOpacity = 0.15)
-mark_range = function(chart = NULL, ...) mark_(chart, 'range', ...)
+#' p |> mark_range(c(15, 25), c(100, 200)) |>
+#'   style_mark(fill = 'steelblue', fillOpacity = 0.15)
+mark_range = function(chart = NULL, ...)
+  mark_reference(mark_range, chart, 'range', c('x', 'y'), 2L, list(...))
 
 #' @details `mark_range_x()`: Shade a vertical band defined by an x interval.
+#'   An unnamed argument specifies the interval directly.
 #' @rdname mark_
 #' @export
 #' @examples
-#' p |> mark_range_x(data = inline_data(x = c(15, 25), .array = TRUE)) |>
-#'   encode(x = ~ x) |> style_mark(fill = 'steelblue', fillOpacity = 0.15)
-mark_range_x = function(chart = NULL, ...) mark_(chart, 'rangeX', ...)
+#' p |> mark_range_x(c(15, 25)) |>
+#'   style_mark(fill = 'steelblue', fillOpacity = 0.15)
+mark_range_x = function(chart = NULL, ...)
+  mark_reference(mark_range_x, chart, 'rangeX', 'x', 2L, list(...))
 
 #' @details `mark_range_y()`: Shade a horizontal band defined by a y interval.
+#'   An unnamed argument specifies the interval directly.
 #' @rdname mark_
 #' @export
 #' @examples
-#' p |> mark_range_y(data = inline_data(y = c(100, 200), .array = TRUE)) |>
-#'   encode(y = ~ y) |> style_mark(fill = 'orange', fillOpacity = 0.15)
-mark_range_y = function(chart = NULL, ...) mark_(chart, 'rangeY', ...)
+#' p |> mark_range_y(c(100, 200)) |>
+#'   style_mark(fill = 'orange', fillOpacity = 0.15)
+mark_range_y = function(chart = NULL, ...)
+  mark_reference(mark_range_y, chart, 'rangeY', 'y', 2L, list(...))
+
+mark_inline = function(fn, chart, type, args, convert) {
+  mod = check_chart(fn, chart, args)
+  if (!is.null(mod)) return(mod)
+  nms = names(args)
+  if (is.null(nms)) nms = rep('', length(args))
+  values = args[!nzchar(nms)]
+  opts = args[nzchar(nms)]
+  if (length(values)) {
+    if ('data' %in% names(opts))
+      stop('Cannot combine unnamed values with mark data')
+    inline = convert(values)
+    if (!is.null(inline$encode) && 'encode' %in% names(opts) && (
+      !is.list(opts$encode) || any(names(inline$encode) %in% names(opts$encode))
+    )) stop('Cannot combine unnamed positions with conflicting encodings')
+    opts = modifyList(opts, inline)
+  }
+  do.call(mark_, c(list(chart, type), opts))
+}
+
+mark_reference = function(
+  fn, chart, type, channels, size, args, endpoints = FALSE
+) {
+  mark_inline(fn, chart, type, args, function(positions) {
+    if (length(positions) != length(channels) ||
+        any(!vapply(positions, function(x) is.atomic(x) && length(x) == size,
+                    logical(1))))
+      stop('Supply ', length(channels), ' unnamed position(s), each of length ', size)
+    if (endpoints) {
+      positions = unlist(lapply(positions, as.list), recursive = FALSE)
+      channels = as.vector(rbind(channels, paste0(channels, '1')))
+    }
+    names(positions) = channels
+    list(
+      data = list(type = 'inline', value = list(positions)),
+      encode = as.list(setNames(channels, channels))
+    )
+  })
+}
 
 #' @details `mark_connector()`: Draw a connector line with optional labels
-#'   between two data points.
+#'   between two data points. Pass the x and y coordinates as two unnamed
+#'   two-element vectors.
 #' @rdname mark_
 #' @export
 #' @examples
@@ -214,9 +263,12 @@ mark_range_y = function(chart = NULL, ...) mark_(chart, 'rangeY', ...)
 #' df = data.frame(x = c('A', 'B'), y = c(3, 7))
 #' g2(df, y ~ x) |>
 #'   mark_interval() |>
-#'   mark_connector(data = inline_data(x = 'A', x1 = 'B', .array = TRUE)) |>
-#'   encode(x = ~ x, x1 = ~ x1) |> labels(text = '+133%')
-mark_connector = function(chart = NULL, ...) mark_(chart, 'connector', ...)
+#'   mark_connector(c('A', 'B'), c(3, 7)) |> labels(text = '+133%')
+mark_connector = function(chart = NULL, ...)
+  mark_reference(
+    mark_connector, chart, 'connector', c('x', 'y'), 2L, list(...),
+    endpoints = TRUE
+  )
 
 # ---- Statistical / composite marks ----
 
@@ -390,7 +442,7 @@ mark_chord = function(chart = NULL, ...) mark_(chart, 'chord', ...)
 #'     list(name = 'C', value = 15)
 #'   )
 #' )
-#' g2() |> mark_treemap(data = inline_data(tree_data)) |> encode(value = ~ value)
+#' g2() |> mark_treemap(data = list(value = tree_data)) |> encode(value = ~ value)
 mark_treemap = function(chart = NULL, ...) mark_(chart, 'treemap', ...)
 
 #' @details `mark_pack()`: Draw a circle packing layout. Data format is the
@@ -398,7 +450,7 @@ mark_treemap = function(chart = NULL, ...) mark_(chart, 'treemap', ...)
 #' @rdname mark_
 #' @export
 #' @examples
-#' g2() |> mark_pack(data = inline_data(tree_data)) |>
+#' g2() |> mark_pack(data = list(value = tree_data)) |>
 #'   encode(value = ~ value, color = ~ name)
 mark_pack = function(chart = NULL, ...) mark_(chart, 'pack', ...)
 
@@ -426,10 +478,27 @@ mark_tree = function(chart = NULL, ...) mark_(chart, 'tree', ...)
 #'   mark_word_cloud() |> encode(text = ~ text, value = ~ value, color = ~ text)
 mark_word_cloud = function(chart = NULL, ...) mark_(chart, 'wordCloud', ...)
 
-#' @details `mark_gauge()`: Draw a gauge (speedometer) chart.
+#' @details `mark_gauge()`: Draw a gauge (speedometer) chart. An unnamed
+#'   argument can supply a proportion or a list containing `target`, `total`,
+#'   and optionally `name`, `percent`, and `thresholds`.
 #' @rdname mark_
 #' @export
-mark_gauge = function(chart = NULL, ...) mark_(chart, 'gauge', ...)
+#' @examples
+#' g2() |> mark_gauge(0.6)
+#' g2() |> mark_gauge(list(target = 120, total = 400, name = 'score'))
+mark_gauge = function(chart = NULL, ...) {
+  mark_inline(mark_gauge, chart, 'gauge', list(...), function(values) {
+    if (length(values) != 1L)
+      stop('Supply one unnamed proportion or named list of gauge data')
+    value = values[[1]]
+    scalar = is.numeric(value) && length(value) == 1L
+    object = is.list(value) && !is.data.frame(value) &&
+      !is.null(names(value)) && all(nzchar(names(value)))
+    if (!scalar && !object)
+      stop('Supply one unnamed proportion or named list of gauge data')
+    list(data = if (is.list(value)) list(value = value) else value)
+  })
+}
 
 #' @details `mark_liquid()`: Draw a liquid fill gauge.
 #' @rdname mark_
@@ -437,9 +506,7 @@ mark_gauge = function(chart = NULL, ...) mark_(chart, 'gauge', ...)
 #' @examples
 #'
 #' # Liquid fill gauge
-#' g2() |>
-#'   mark_liquid(data = inline_data(value = 0.3, .array = TRUE)) |>
-#'   encode(y = ~ value) |> style_mark(textContent = '30%')
+#' g2() |> mark_liquid(data = 0.3) |> style_mark(contentText = '30%')
 mark_liquid = function(chart = NULL, ...) mark_(chart, 'liquid', ...)
 
 #' @details `mark_shape()`: A custom mark whose rendering is controlled by a
@@ -451,7 +518,7 @@ mark_shape = function(chart = NULL, ...) mark_(chart, 'shape', ...)
 #' @details `mark_sunburst()`: A composite mark for sunburst (radial partition)
 #'   visualization of hierarchical data. This wraps the partition mark with
 #'   polar coordinates. The data should be a nested tree structure wrapped in a
-#'   list, e.g., `data = inline_data(tree, .array = TRUE)`.
+#'   list, e.g., `data = list(value = list(tree))`.
 #' @rdname mark_
 #' @export
 #' @examples
@@ -463,7 +530,7 @@ mark_shape = function(chart = NULL, ...) mark_(chart, 'shape', ...)
 #'   )),
 #'   list(name = 'B', value = 20)
 #' ))
-#' g2() |> mark_sunburst(data = inline_data(tree, .array = TRUE)) |>
+#' g2() |> mark_sunburst(data = list(value = list(tree))) |>
 #'   encode(value = ~ value)
 mark_sunburst = function(chart = NULL, ...) {
   mod = check_chart(mark_sunburst, chart, list(...))
@@ -484,7 +551,7 @@ mark_sunburst = function(chart = NULL, ...) {
 #' @details `mark_partition()`: A composite mark for hierarchical icicle chart
 #'   visualization. For a radial (sunburst) layout, use [mark_sunburst()]
 #'   instead. The data should be a nested tree structure wrapped in a list,
-#'   e.g., `data = inline_data(tree, .array = TRUE)`.
+#'   e.g., `data = list(value = list(tree))`.
 #' @rdname mark_
 #' @export
 mark_partition = function(chart = NULL, ...) mark_(chart, 'partition', ...)

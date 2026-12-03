@@ -181,20 +181,17 @@ g2(df) |>
 ### Vertical reference line (lineX)
 
 ```{r}
-g2(mtcars, hp ~ mpg) |>
-  mark_point() |>
-  mark_line_x(data = inline_data(x = mean(mtcars$mpg), .array = TRUE)) |>
-  encode(x = ~ x) |>
+p = g2(mtcars, hp ~ mpg) |> mark_point()
+p |>
+  mark_line_x(mean(mtcars$mpg)) |>
   style_mark(stroke = 'red', lineDash = c(4, 4))
 ```
 
 ### Horizontal reference line (lineY)
 
 ```{r}
-g2(mtcars, hp ~ mpg) |>
-  mark_point() |>
-  mark_line_y(data = inline_data(y = mean(mtcars$hp), .array = TRUE)) |>
-  encode(y = ~ y) |>
+p |>
+  mark_line_y(mean(mtcars$hp)) |>
   style_mark(stroke = 'red', lineDash = c(4, 4))
 ```
 
@@ -203,30 +200,24 @@ g2(mtcars, hp ~ mpg) |>
 ### Full range
 
 ```{r}
-g2(mtcars, hp ~ mpg) |>
-  mark_point() |>
-  mark_range(data = inline_data(x = c(15, 25), y = c(100, 200), .array = TRUE)) |>
-  encode(x = ~ x, y = ~ y) |>
+p |>
+  mark_range(c(15, 25), c(100, 200)) |>
   style_mark(fill = 'steelblue', fillOpacity = 0.15)
 ```
 
 ### Horizontal range (rangeX)
 
 ```{r}
-g2(mtcars, hp ~ mpg) |>
-  mark_point() |>
-  mark_range_x(data = inline_data(x = c(15, 25), .array = TRUE)) |>
-  encode(x = ~ x) |>
+p |>
+  mark_range_x(c(15, 25)) |>
   style_mark(fill = 'steelblue', fillOpacity = 0.15)
 ```
 
 ### Vertical range (rangeY)
 
 ```{r}
-g2(mtcars, hp ~ mpg) |>
-  mark_point() |>
-  mark_range_y(data = inline_data(y = c(100, 200), .array = TRUE)) |>
-  encode(y = ~ y) |>
+p |>
+  mark_range_y(c(100, 200)) |>
   style_mark(fill = 'orange', fillOpacity = 0.15)
 ```
 
@@ -236,8 +227,7 @@ g2(mtcars, hp ~ mpg) |>
 df = data.frame(x = c('A', 'B'), y = c(3, 7))
 g2(df, y ~ x) |>
   mark_interval() |>
-  mark_connector(data = inline_data(x = 'A', x1 = 'B', .array = TRUE)) |>
-  encode(x = ~ x, x1 = ~ x1) |>
+  mark_connector(c('A', 'B'), c(3, 7)) |>
   labels(text = '+133%')
 ```
 
@@ -275,7 +265,7 @@ g2(iris, Sepal.Width ~ Species) |>
 
 ```{r}
 g2() |>
-  mark_liquid(data = inline_data(0.6)) |>
+  mark_liquid(data = 0.6) |>
   style_mark(contentText = '60%', contentFill = 'white', contentFontSize = 40)
 ```
 
@@ -360,14 +350,14 @@ tree_data = list(
     ))
   )
 )
-g2() |> mark_treemap(data = inline_data(tree_data)) |> encode(value = ~ value)
+g2() |> mark_treemap(data = list(value = tree_data)) |> encode(value = ~ value)
 ```
 
 ## Pack (Circle Packing)
 
 ```{r}
 g2() |>
-  mark_pack(data = inline_data(tree_data), legend = FALSE) |>
+  mark_pack(data = list(value = tree_data), legend = FALSE) |>
   encode(value = ~ value, color = ~ depth) |>
   style_mark(labelText = js(
     '(d) => d.r >= 10 && d.height === 0 ? d.data.name : ""'
@@ -377,8 +367,7 @@ g2() |>
 ## Gauge
 
 ```{r}
-g2() |>
-  mark_gauge(data = inline_data(target = 120, total = 400, name = 'score'))
+g2() |> mark_gauge(list(target = 120, total = 400, name = 'score'))
 ```
 
 ## Force Graph
@@ -414,7 +403,7 @@ company = list(
     ))
   )
 )
-g2() |> mark_tree(data = inline_data(company)) |> labels_node(text = ~ name)
+g2() |> mark_tree(data = list(value = company)) |> labels_node(text = ~ name)
 ```
 
 ## Density
@@ -430,7 +419,7 @@ g2(iris, ~ Sepal.Width, color = ~ Species) |> mark_density()
 
 ```{r}
 g2() |>
-  mark_sunburst(data = inline_data(tree_data, .array = TRUE)) |>
+  mark_sunburst(data = list(value = list(tree_data))) |>
   encode(value = ~ value) |>
   style_mark(inset = 0.5)
 ```

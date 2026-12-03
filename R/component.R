@@ -320,7 +320,7 @@ tooltip_part = function(chart, part, args) {
 #' @export
 #' @examples
 #' tree = list(name = 'root', children = list(list(name = 'leaf')))
-#' g2() |> mark_tree(data = inline_data(tree)) |> labels_node(text = ~ name)
+#' g2() |> mark_tree(data = list(value = tree)) |> labels_node(text = ~ name)
 labels_node = function(chart = NULL, ...) {
   mod = check_chart(labels_node, chart, list(...))
   if (!is.null(mod)) return(mod)

@@ -19,5 +19,5 @@ Append a node label to the most recently added mark.
 }
 \examples{
 tree = list(name = 'root', children = list(list(name = 'leaf')))
-g2() |> mark_tree(data = inline_data(tree)) |> labels_node(text = ~ name)
+g2() |> mark_tree(data = list(value = tree)) |> labels_node(text = ~ name)
 }

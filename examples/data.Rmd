@@ -28,18 +28,23 @@ g2(mtcars, hp ~ mpg) |>
 
 ## Mark-Level Data
 
-Supply a data frame directly to a mark to override or supplement the
-chart-level data for that mark only. This is useful for annotation layers
-or overlays that use a different data source.
+Supply data directly to a mark and use `encode()` to map its fields. This
+overrides or supplements the chart-level data for that mark only, which is
+useful for annotation layers or overlays that use a different data source.
 
 ```{r}
-# Mark-level data for an annotation line
-g2(mtcars, hp ~ mpg) |>
-  mark_point() |>
+p = g2(mtcars, hp ~ mpg) |> mark_point()
+p |>
   mark_line_y(data = data.frame(y = 150)) |>
   encode(y = ~ y) |>
   style_mark(stroke = 'red', lineDash = c(4, 4))
 ```
+
+For a single reference line, `p |> mark_line_y(150)` is a shorter alternative.
+The [mark examples](marks.html#sec:reference-lines) also show shortcuts for
+ranges and connectors. Positional values cannot be combined with mark-level
+`data` or conflicting encodings; named options, including `x` and `y`, are
+passed through to G2.
 
 Marks can have entirely independent data:
 
@@ -53,25 +58,13 @@ g2() |>
 
 ## Inline Data
 
-Use `inline_data()` to supply an object or an array of records, including
-records with vector-valued fields. Set `.array = TRUE` for a single record.
+For hierarchical data, pass the tree as `value` in a G2 data specification.
 
 ```{r}
-# A single reference line at y = 150
-g2(mtcars, hp ~ mpg) |>
-  mark_point() |>
-  mark_line_y(data = inline_data(y = 150, .array = TRUE)) |>
-  encode(y = ~ y) |>
-  style_mark(stroke = 'tomato', lineWidth = 2)
-```
-
-```{r}
-# A shaded region between x = 15 and x = 25
-g2(mtcars, hp ~ mpg) |>
-  mark_point() |>
-  mark_range_x(data = inline_data(x = c(15, 25), .array = TRUE)) |>
-  encode(x = ~ x) |>
-  style_mark(fill = 'steelblue', fillOpacity = 0.15)
+tree = list(name = 'root', children = list(
+  list(name = 'A', value = 10), list(name = 'B', value = 20)
+))
+g2() |> mark_treemap(data = list(value = tree)) |> encode(value = ~ value)
 ```
 
 ## Fetching Remote Data
