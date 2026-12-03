@@ -262,8 +262,10 @@ mark_reference = function(
 #' # Bar chart with connector annotation
 #' df = data.frame(x = c('A', 'B'), y = c(3, 7))
 #' g2(df, y ~ x) |>
-#'   mark_interval() |>
-#'   mark_connector(c('A', 'B'), c(3, 7)) |> labels(text = '+133%')
+#'   mark_interval() |> style_mark(fill = '#ddd') |>
+#'   mark_connector(c('A', 'B'), c(3, 7)) |>
+#'   style_mark(strokeOpacity = 1) |>
+#'   labels(text = '+133%')
 mark_connector = function(chart = NULL, ...)
   mark_reference(
     mark_connector, chart, 'connector', c('x', 'y'), 2L, list(...),
