@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.28">
+<meta name="generator" content="litedown 1.0.29">
 <title>Marks (Geometry Layers)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.35</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.36</small>
 <a href="../articles.html">Articles</a>
 <a href="../examples.html">Examples</a>
 <a href="../manual.html">Manual</a>
@@ -310,7 +310,41 @@ chart.options({
     "type": "column",
     "value": {
       "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-      "y": [-0.205322297386401, -0.592760650587236, -0.616955339533065, -0.111224800852094, -1.0993345275363, -1.23196963241523, -1.19661987722097, -1.42801421446113, -0.718290988722061, 1.46689425026507]
+      "y": [-2.0099694773199, -0.558641080008954, -1.79385186099839, -0.753367891661535, -3.5212680331243, -3.74609266374074, -2.22927885984289, -1.73532366726637, -1.62755992089482, -1.86077893355573]
+    }
+  },
+  "children": [
+    {
+      "type": "line",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
+<pre><code class="language-r"># spiral
+n = 100
+t = seq(0, 4 * pi, length.out = n)
+df = data.frame(x = t * cos(t), y = t * sin(t))
+g2(df, y ~ x) |&gt; mark_line()
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [0, 0.125911836472011, 0.245729335705743, 0.353521682205047, 0.44368141953074, 0.511076994992714, 0.551194554488185, 0.56026575298179, 0.535378636228072, 0.474569001104594, 0.376890048417144, 0.242458595230082, 0.0724766047008952, -0.130772689671181, -0.363954251846355, -0.622735945928841, -0.901867576802783, -1.19528284672331, -1.49622230609958, -1.79737491238694, -2.09103539163953, -2.36927423154078, -2.62411683030538, -2.84772808925869, -3.03259857339201, -3.17172827761557, -3.25880402916769, -3.28836662954, -3.25596399164775, -3.15828675756388, -2.99328318518238, -2.76025046346558, -2.45990004887855, -2.09439510239319, -1.6673586381149, -1.18385156126034, -0.650320364241705, -0.0745148537674933, 0.534623112434466, 1.16709830516235, 1.81202607179061, 2.45781886462067, 3.09239216494791, 3.70338617607253, 4.27839927969043, 4.80522894281618, 5.27211553345356, 5.66798435808046, 5.98268117657118, 6.20719648274924, 6.33387396198902, 6.35659875010688, 6.27096141745073, 6.07439398419649, 5.76627473137941, 5.34799909961303, 4.82301455488515, 4.19681793814359, 3.4769144914146, 2.67273845589116, 1.79553585409592, 0.858210785750068, -0.124862727934722, -1.13806063742298, -2.16475714059034, -3.18759739639613, -4.1887902047864, -5.15041572733948, -6.05474295211804, -6.88455132591947, -7.62345079411972, -8.25619440739252, -8.76897767877332, -9.14971900497083, -9.38831570174209, -9.47687054185003, -9.40988412102872, -9.18440890606882, -8.8001614314372, -8.25958979697614, -7.56789436794502, -6.73300037744812, -5.76548196654773, -4.67843805466444, -3.48732129720152, -2.20972224335286, -0.865111639363194, 0.52545538408149, 1.93966876184065, 3.35432143091259, 4.74569001104595, 6.08993198709432, 7.36349275347495, 8.54351559456688, 9.60824750586302, 10.5374337138551, 11.3126938305615, 11.9178727817286, 12.339359974257, 12.5663706143592],
+      "y": [0, 0.0160687645311999, 0.0637579532518741, 0.141528732159712, 0.246857712215365, 0.376298019024888, 0.52556294614999, 0.689630392416191, 0.862865832177074, 1.03916116148217, 1.2120864107544, 1.37505102313841, 1.52147117318212, 1.64493944770686, 1.7393931329623, 1.7992773513396, 1.81969936741873, 1.79657053582447, 1.72673258963269, 1.6080652638224, 1.43957260804599, 1.22144576004507, 0.955100417468133, 0.643187752733129, 0.289578053162408, -0.100683073526379, -0.521445521051193, -0.965551560927387, -1.42495724806993, -1.89087630184983, -2.35394391498323, -2.80439749352982, -3.23227093620203, -3.62759872846844, -3.98062586377545, -4.28201941653824, -4.52307748389643, -4.69593118862811, -4.7937354955412, -4.81084473798116, -4.74296897806139, -4.58730763049077, -4.34265716054927, -4.00949011548197, -3.59000325761738, -3.08813312790779, -2.50953797030312, -1.86154557947442, -1.15306728526621, -0.39447894475522, 0.402529535464512, 1.22513399059535, 2.05958234324829, 2.89142418317533, 3.70575975348935, 4.48750407202172, 5.22166154574396, 5.89360614645972, 6.48936201386499, 6.99587924264055, 7.4012995968941, 7.69520697968455, 7.86885766743089, 7.91538559681875, 7.82997836166993, 7.61002003368836, 7.25519745693687, 6.76756727267299, 6.15158159871058, 5.41407100446144, 4.56418417687889, 3.61328445046303, 2.57480416247303, 1.46405857833605, 0.298021897638075, -0.904931416132527, -2.12531605250947, -3.34285146113846, -4.53679853731028, -5.68631180178165, -6.77080111083116, -7.77029665334712, -8.66581081985921, -9.43969046848468, -10.0759531675018, -10.560601164414, -10.8819071155992, -11.0306660055704, -11.0004081851073, -10.7875690557141, -10.3916116148217, -9.81509884101422, -9.06371372889852, -8.14622566532484, -7.0744027576679, -5.86287066511491, -4.52891942911079, -3.09226073271589, -1.57473892405759, -6.15574621990973e-15]
     }
   },
   "children": [
@@ -630,7 +664,7 @@ chart.render();
 <pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 g2(df, y ~ x) |&gt;
   mark_interval() |&gt;
-  mark_text() |&gt; encode(text = ~ y)
+  mark_text(text = ~ y)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -669,16 +703,26 @@ chart.options({
 chart.render();
 </script>
 <h2 id="sec:path"><span class="section-number main-number">8</span> Path</h2>
-<p>The <code>path</code> mark in G2 uses an SVG-like <code>d</code> channel to draw arbitrary
-shapes. It does not use x/y data coordinates like <code>mark_line()</code>. Use
-<code>mark_line()</code> to connect data points in order.</p>
-<pre><code class="language-r">g2(df, y ~ x) |&gt; mark_path()
-</code></pre>
-<p>A line mark connecting data points in order:</p>
-<pre><code class="language-r">n = 100
-t = seq(0, 4 * pi, length.out = n)
-df = data.frame(x = t * cos(t), y = t * sin(t))
-g2(df, y ~ x) |&gt; mark_line()
+<p>The <code>path</code> mark uses the SVG-like <code>d</code> channel, with one path per row; a vector
+of <code>d</code> values draws multiple paths. It does not use x/y coordinates like
+<code>mark_line()</code>.</p>
+<pre><code class="language-r">cx = 200
+cy = 200
+angles = seq(0, 2 * pi, length.out = 7)[-7]
+d = vapply(angles, function(a) {
+  tip = c(cx + 150 * cos(a), cy + 150 * sin(a))
+  c1 = c(cx + 85 * cos(a - 0.4), cy + 85 * sin(a - 0.4))
+  c2 = c(cx + 85 * cos(a + 0.4), cy + 85 * sin(a + 0.4))
+  sprintf(
+    'M %.0f %.0f Q %.0f %.0f %.0f %.0f Q %.0f %.0f %.0f %.0f Z',
+    cx, cy, c1[1], c1[2], tip[1], tip[2], c2[1], c2[2], cx, cy
+  )
+}, character(1))
+df = data.frame(d = d, petal = LETTERS[seq_along(d)])
+g2(df) |&gt;
+  mark_path(d = ~ d, color = ~ petal) |&gt;
+  scale_color(palette = 'category10') |&gt;
+  style_mark(stroke = 'white', lineWidth = 2)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -692,16 +736,25 @@ chart.options({
   "data": {
     "type": "column",
     "value": {
-      "x": [0, 0.125911836472011, 0.245729335705743, 0.353521682205047, 0.44368141953074, 0.511076994992714, 0.551194554488185, 0.56026575298179, 0.535378636228072, 0.474569001104594, 0.376890048417144, 0.242458595230082, 0.0724766047008952, -0.130772689671181, -0.363954251846355, -0.622735945928841, -0.901867576802783, -1.19528284672331, -1.49622230609958, -1.79737491238694, -2.09103539163953, -2.36927423154078, -2.62411683030538, -2.84772808925869, -3.03259857339201, -3.17172827761557, -3.25880402916769, -3.28836662954, -3.25596399164775, -3.15828675756388, -2.99328318518238, -2.76025046346558, -2.45990004887855, -2.09439510239319, -1.6673586381149, -1.18385156126034, -0.650320364241705, -0.0745148537674933, 0.534623112434466, 1.16709830516235, 1.81202607179061, 2.45781886462067, 3.09239216494791, 3.70338617607253, 4.27839927969043, 4.80522894281618, 5.27211553345356, 5.66798435808046, 5.98268117657118, 6.20719648274924, 6.33387396198902, 6.35659875010688, 6.27096141745073, 6.07439398419649, 5.76627473137941, 5.34799909961303, 4.82301455488515, 4.19681793814359, 3.4769144914146, 2.67273845589116, 1.79553585409592, 0.858210785750068, -0.124862727934722, -1.13806063742298, -2.16475714059034, -3.18759739639613, -4.1887902047864, -5.15041572733948, -6.05474295211804, -6.88455132591947, -7.62345079411972, -8.25619440739252, -8.76897767877332, -9.14971900497083, -9.38831570174209, -9.47687054185003, -9.40988412102872, -9.18440890606882, -8.8001614314372, -8.25958979697614, -7.56789436794502, -6.73300037744812, -5.76548196654773, -4.67843805466444, -3.48732129720152, -2.20972224335286, -0.865111639363194, 0.52545538408149, 1.93966876184065, 3.35432143091259, 4.74569001104595, 6.08993198709432, 7.36349275347495, 8.54351559456688, 9.60824750586302, 10.5374337138551, 11.3126938305615, 11.9178727817286, 12.339359974257, 12.5663706143592],
-      "y": [0, 0.0160687645311999, 0.0637579532518741, 0.141528732159712, 0.246857712215365, 0.376298019024888, 0.52556294614999, 0.689630392416191, 0.862865832177074, 1.03916116148217, 1.2120864107544, 1.37505102313841, 1.52147117318212, 1.64493944770686, 1.7393931329623, 1.7992773513396, 1.81969936741873, 1.79657053582447, 1.72673258963269, 1.6080652638224, 1.43957260804599, 1.22144576004507, 0.955100417468133, 0.643187752733129, 0.289578053162408, -0.100683073526379, -0.521445521051193, -0.965551560927387, -1.42495724806993, -1.89087630184983, -2.35394391498323, -2.80439749352982, -3.23227093620203, -3.62759872846844, -3.98062586377545, -4.28201941653824, -4.52307748389643, -4.69593118862811, -4.7937354955412, -4.81084473798116, -4.74296897806139, -4.58730763049077, -4.34265716054927, -4.00949011548197, -3.59000325761738, -3.08813312790779, -2.50953797030312, -1.86154557947442, -1.15306728526621, -0.39447894475522, 0.402529535464512, 1.22513399059535, 2.05958234324829, 2.89142418317533, 3.70575975348935, 4.48750407202172, 5.22166154574396, 5.89360614645972, 6.48936201386499, 6.99587924264055, 7.4012995968941, 7.69520697968455, 7.86885766743089, 7.91538559681875, 7.82997836166993, 7.61002003368836, 7.25519745693687, 6.76756727267299, 6.15158159871058, 5.41407100446144, 4.56418417687889, 3.61328445046303, 2.57480416247303, 1.46405857833605, 0.298021897638075, -0.904931416132527, -2.12531605250947, -3.34285146113846, -4.53679853731028, -5.68631180178165, -6.77080111083116, -7.77029665334712, -8.66581081985921, -9.43969046848468, -10.0759531675018, -10.560601164414, -10.8819071155992, -11.0306660055704, -11.0004081851073, -10.7875690557141, -10.3916116148217, -9.81509884101422, -9.06371372889852, -8.14622566532484, -7.0744027576679, -5.86287066511491, -4.52891942911079, -3.09226073271589, -1.57473892405759, -6.15574621990973e-15]
+      "d": ["M 200 200 Q 278 167 350 200 Q 278 233 200 200 Z", "M 200 200 Q 268 251 275 330 Q 210 284 200 200 Z", "M 200 200 Q 190 284 125 330 Q 132 251 200 200 Z", "M 200 200 Q 122 233 50 200 Q 122 167 200 200 Z", "M 200 200 Q 132 149 125 70 Q 190 116 200 200 Z", "M 200 200 Q 210 116 275 70 Q 268 149 200 200 Z"],
+      "petal": ["A", "B", "C", "D", "E", "F"]
     }
   },
   "children": [
     {
-      "type": "line",
+      "type": "path",
       "encode": {
-        "y": "y",
-        "x": "x"
+        "d": "d",
+        "color": "petal"
+      },
+      "scale": {
+        "color": {
+          "palette": "category10"
+        }
+      },
+      "style": {
+        "stroke": "white",
+        "lineWidth": 2
       }
     }
   ]
@@ -714,8 +767,7 @@ vertex coordinates for each polygon.</p>
 <pre><code class="language-r">df = data.frame(group = c('triangle', 'square'))
 df$x = list(c(0, 1, 0.5), c(2, 3, 3, 2))
 df$y = list(c(0, 0, 1), c(0, 0, 1, 1))
-g2(df, color = ~ group) |&gt;
-  mark_polygon() |&gt; encode(x = ~ x, y = ~ y)
+g2(df, color = ~ group) |&gt; mark_polygon(y ~ x)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -745,8 +797,8 @@ chart.options({
       "type": "polygon",
       "encode": {
         "color": "group",
-        "x": "x",
-        "y": "y"
+        "y": "y",
+        "x": "x"
       }
     }
   ]
@@ -755,12 +807,10 @@ chart.render();
 </script>
 <h2 id="sec:link"><span class="section-number main-number">10</span> Link</h2>
 <pre><code class="language-r">df = data.frame(
-  x = c('A', 'B', 'C'), y = c(1, 3, 2),
-  x1 = c('B', 'C', 'D'), y1 = c(3, 1, 4)
+  x = c(1, 2, 3), y = c(1, 3, 2), xend = c(2, 3, 4), yend = c(3, 2, 4)
 )
-g2(df) |&gt;
-  mark_link() |&gt; encode(x = c('x', 'x1'), y = c('y', 'y1')) |&gt;
-  style_mark(stroke = 'steelblue', lineWidth = 2)
+g2(df, y ~ x) |&gt;
+  mark_link(x = ~ x + xend, y = ~ y + yend)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -774,22 +824,21 @@ chart.options({
   "data": {
     "type": "column",
     "value": {
-      "x": ["A", "B", "C"],
+      "x": [1, 2, 3],
       "y": [1, 3, 2],
-      "x1": ["B", "C", "D"],
-      "y1": [3, 1, 4]
+      "xend": [2, 3, 4],
+      "yend": [3, 2, 4]
     }
   },
   "children": [
     {
       "type": "link",
       "encode": {
-        "x": ["x", "x1"],
-        "y": ["y", "y1"]
+        "y": ["y", "yend"],
+        "x": ["x", "xend"]
       },
       "style": {
-        "stroke": "steelblue",
-        "lineWidth": 2
+        "stroke": "#1783FF"
       }
     }
   ]
@@ -1353,7 +1402,7 @@ chart.render();
   )
 )
 g2(df, y ~ x) |&gt;
-  mark_image() |&gt; encode(src = ~ url) |&gt;
+  mark_image(src = ~ url) |&gt;
   style_mark(width = 30, height = 30)
 </code></pre>
 <div data-gglite-container></div>
@@ -1395,8 +1444,7 @@ chart.render();
   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart', 'Vis', 'Stats'),
   value = c(30, 25, 20, 18, 15, 12, 10, 8)
 )
-g2(df) |&gt;
-  mark_word_cloud() |&gt; encode(text = ~ text, value = ~ value, color = ~ text)
+g2(df) |&gt; mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -1435,7 +1483,7 @@ chart.render();
   value = c(25, 10, 15, 20, 20, 5, 10)
 )
 g2(df) |&gt;
-  mark_sankey() |&gt; encode(source = ~ source, target = ~ target, value = ~ value) |&gt;
+  mark_sankey(source = ~ source, target = ~ target, value = ~ value) |&gt;
   layout_mark(nodeAlign = 'center', nodePadding = 0.03)
 </code></pre>
 <div data-gglite-container></div>
@@ -1478,8 +1526,7 @@ chart.render();
   target = c('B', 'C', 'D', 'C', 'D', 'D'),
   value = c(5, 3, 2, 4, 1, 3)
 )
-g2(df) |&gt; mark_chord() |&gt;
-  encode(source = ~ source, target = ~ target, value = ~ value)
+g2(df) |&gt; mark_chord(source = ~ source, target = ~ target, value = ~ value)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -1530,7 +1577,7 @@ chart.render();
     ))
   )
 )
-g2() |&gt; mark_treemap(data = list(value = tree_data)) |&gt; encode(value = ~ value)
+g2() |&gt; mark_treemap(data = list(value = tree_data), value = ~ value)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -1608,8 +1655,10 @@ chart.render();
 </script>
 <h2 id="sec:pack-circle-packing"><span class="section-number main-number">23</span> Pack (Circle Packing)</h2>
 <pre><code class="language-r">g2() |&gt;
-  mark_pack(data = list(value = tree_data), legend = FALSE) |&gt;
-  encode(value = ~ value, color = ~ depth) |&gt;
+  mark_pack(data = list(value = tree_data), legend = FALSE,
+            value = ~ value, color = ~ depth) |&gt;
+  scale_color(type = 'linear', domain = c(0, 2),
+              range = c('#e5f5f9', '#238b45')) |&gt;
   style_mark(labelText = js(
     '(d) =&gt; d.r &gt;= 10 &amp;&amp; d.height === 0 ? d.data.name : &quot;&quot;'
   ))
@@ -1684,6 +1733,13 @@ chart.options({
       "encode": {
         "value": "value",
         "color": "depth"
+      },
+      "scale": {
+        "color": {
+          "type": "linear",
+          "domain": [0, 2],
+          "range": ["#e5f5f9", "#238b45"]
+        }
       },
       "style": {
         "labelText": (d) => d.r >= 10 && d.height === 0 ? d.data.name : ""
@@ -1990,8 +2046,7 @@ chart.render();
 </script>
 <h2 id="sec:sunburst"><span class="section-number main-number">28</span> Sunburst</h2>
 <pre><code class="language-r">g2() |&gt;
-  mark_sunburst(data = list(value = list(tree_data))) |&gt;
-  encode(value = ~ value) |&gt;
+  mark_sunburst(data = list(value = list(tree_data)), value = ~ value) |&gt;
   style_mark(inset = 0.5)
 </code></pre>
 <div data-gglite-container></div>
@@ -2083,7 +2138,7 @@ chart.render();
 </main>
 <footer><div class="flex-col">
 <p>Developed by Yihui Xie</p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.29</p>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.28">
+<meta name="generator" content="litedown 1.0.29">
 <title>Examples</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
@@ -15,7 +15,7 @@
 <meta name="function-index" content="function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="index.html" class="brand">gglite</a> <small class="version">v0.0.35</small>
+<nav class="site-nav"><p><a href="index.html" class="brand">gglite</a> <small class="version">v0.0.36</small>
 <a href="articles.html">Articles</a>
 <a href="examples.html">Examples</a>
 <a href="manual.html">Manual</a>
@@ -31,7 +31,7 @@
 </header>
 <main>
 <article class="">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yihui/litedown/inst/resources/listing.css?v=1.0.28">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yihui/litedown/inst/resources/listing.css?v=1.0.29">
 <style type="text/css">
 .box pre {
   & > code {
@@ -204,11 +204,11 @@ air_monthly = aggregate(cbind(Temp, Wind) ~ Month, data = airquality, FUN = mean
 air_monthly$Month = month.abb[air_monthly$Month]
 
 g2(air_monthly, ~ Month) |&gt;
-  mark_interval() |&gt; encode(y = ~ Temp) |&gt;
+  mark_interval(y = ~ Temp) |&gt;
   style_mark(fill = '#85C5A6', fillOpacity = 0.7) |&gt;
   scale_y(independent = TRUE) |&gt;
   axis_y(title = 'Temperature (°F)', titleFill = '#85C5A6') |&gt;
-  mark_line() |&gt; encode(y = ~ Wind) |&gt;
+  mark_line(y = ~ Wind) |&gt;
   style_mark(stroke = 'steelblue', lineWidth = 2) |&gt;
   scale_y(independent = TRUE) |&gt;
   axis_y(
@@ -518,23 +518,22 @@ g2(mtcars, hp ~ mpg) |&gt;
 
 ## Mark-Level Data
 
-Supply data directly to a mark and use `encode()` to map its fields. This
+Supply data directly to a mark and use formulas to map its fields. This
 overrides or supplements the chart-level data for that mark only, which is
 useful for annotation layers or overlays that use a different data source.
 
 ```{r}
 p = g2(mtcars, hp ~ mpg) |&gt; mark_point()
 p |&gt;
-  mark_line_y(data = data.frame(y = 150)) |&gt;
-  encode(y = ~ y) |&gt;
+  mark_line_y(data = data.frame(y = 150), y = ~ y) |&gt;
   style_mark(stroke = 'red', lineDash = c(4, 4))
 ```
 
 For a single reference line, `p |&gt; mark_line_y(150)` is a shorter alternative.
 The [mark examples](marks.html#sec:reference-lines) also show shortcuts for
 ranges and connectors. Positional values cannot be combined with mark-level
-`data` or conflicting encodings; named options, including `x` and `y`, are
-passed through to G2.
+`data` or conflicting encodings; named non-formula options, including `x` and
+`y`, are passed through to G2.
 
 Marks can have entirely independent data:
 
@@ -542,8 +541,8 @@ Marks can have entirely independent data:
 df1 = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1))
 df2 = data.frame(x = 1:5, y = c(1, 3, 5, 2, 4))
 g2() |&gt;
-  mark_line(data = df1) |&gt; encode(x = ~ x, y = ~ y) |&gt;
-  mark_point(data = df2) |&gt; encode(x = ~ x, y = ~ y)
+  mark_line(y ~ x, data = df1) |&gt;
+  mark_point(y ~ x, data = df2)
 ```
 
 ## Inline Data
@@ -554,7 +553,7 @@ For hierarchical data, pass the tree as `value` in a G2 data specification.
 tree = list(name = 'root', children = list(
   list(name = 'A', value = 10), list(name = 'B', value = 20)
 ))
-g2() |&gt; mark_treemap(data = list(value = tree)) |&gt; encode(value = ~ value)
+g2() |&gt; mark_treemap(data = list(value = tree), value = ~ value)
 ```
 
 ## Fetching Remote Data
@@ -563,8 +562,7 @@ G2 can fetch data directly from an HTTPS URL passed to a mark.
 
 ```{r}
 url = 'https://gw.alipayobjects.com/os/antvdemo/assets/data/scatter.json'
-g2() |&gt; mark_point(data = url) |&gt;
-  encode(x = ~ weight, y = ~ height, color = ~ gender)
+g2() |&gt; mark_point(height ~ weight, data = url, color = ~ gender)
 ```
 
 ## Column Trimming
@@ -627,8 +625,7 @@ The same applies to mark-level data:
 ```{r}
 df = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1), label = c('a', 'b', 'c', 'd', 'e'))
 # label is referenced in a JS tooltip callback, not in encode
-g2() |&gt; mark_point(data = I(df)) |&gt;
-  encode(x = ~ x, y = ~ y) |&gt;
+g2() |&gt; mark_point(y ~ x, data = I(df)) |&gt;
   tooltip_item(js('(d) =&gt; ({ name: &quot;label&quot;, value: d.label })'))
 ```
 </code></pre>
@@ -978,6 +975,14 @@ df = data.frame(x = 1:10, y = cumsum(rnorm(10)))
 g2(df, y ~ x) |&gt; mark_line()
 ```
 
+```{r}
+# spiral
+n = 100
+t = seq(0, 4 * pi, length.out = n)
+df = data.frame(x = t * cos(t), y = t * sin(t))
+g2(df, y ~ x) |&gt; mark_line()
+```
+
 ### Multi-series line
 
 ```{r}
@@ -1053,26 +1058,33 @@ g2(df, y ~ x, color = ~ value) |&gt; mark_cell()
 df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 g2(df, y ~ x) |&gt;
   mark_interval() |&gt;
-  mark_text() |&gt; encode(text = ~ y)
+  mark_text(text = ~ y)
 ```
 
 ## Path
 
-The `path` mark in G2 uses an SVG-like `d` channel to draw arbitrary
-shapes. It does not use x/y data coordinates like `mark_line()`. Use
-`mark_line()` to connect data points in order.
-
-```{r, eval=FALSE}
-g2(df, y ~ x) |&gt; mark_path()
-```
-
-A line mark connecting data points in order:
+The `path` mark uses the SVG-like `d` channel, with one path per row; a vector
+of `d` values draws multiple paths. It does not use x/y coordinates like
+`mark_line()`.
 
 ```{r}
-n = 100
-t = seq(0, 4 * pi, length.out = n)
-df = data.frame(x = t * cos(t), y = t * sin(t))
-g2(df, y ~ x) |&gt; mark_line()
+cx = 200
+cy = 200
+angles = seq(0, 2 * pi, length.out = 7)[-7]
+d = vapply(angles, function(a) {
+  tip = c(cx + 150 * cos(a), cy + 150 * sin(a))
+  c1 = c(cx + 85 * cos(a - 0.4), cy + 85 * sin(a - 0.4))
+  c2 = c(cx + 85 * cos(a + 0.4), cy + 85 * sin(a + 0.4))
+  sprintf(
+    'M %.0f %.0f Q %.0f %.0f %.0f %.0f Q %.0f %.0f %.0f %.0f Z',
+    cx, cy, c1[1], c1[2], tip[1], tip[2], c2[1], c2[2], cx, cy
+  )
+}, character(1))
+df = data.frame(d = d, petal = LETTERS[seq_along(d)])
+g2(df) |&gt;
+  mark_path(d = ~ d, color = ~ petal) |&gt;
+  scale_color(palette = 'category10') |&gt;
+  style_mark(stroke = 'white', lineWidth = 2)
 ```
 
 ## Polygon
@@ -1084,20 +1096,17 @@ vertex coordinates for each polygon.
 df = data.frame(group = c('triangle', 'square'))
 df$x = list(c(0, 1, 0.5), c(2, 3, 3, 2))
 df$y = list(c(0, 0, 1), c(0, 0, 1, 1))
-g2(df, color = ~ group) |&gt;
-  mark_polygon() |&gt; encode(x = ~ x, y = ~ y)
+g2(df, color = ~ group) |&gt; mark_polygon(y ~ x)
 ```
 
 ## Link
 
 ```{r}
 df = data.frame(
-  x = c('A', 'B', 'C'), y = c(1, 3, 2),
-  x1 = c('B', 'C', 'D'), y1 = c(3, 1, 4)
+  x = c(1, 2, 3), y = c(1, 3, 2), xend = c(2, 3, 4), yend = c(3, 2, 4)
 )
-g2(df) |&gt;
-  mark_link() |&gt; encode(x = c('x', 'x1'), y = c('y', 'y1')) |&gt;
-  style_mark(stroke = 'steelblue', lineWidth = 2)
+g2(df, y ~ x) |&gt;
+  mark_link(x = ~ x + xend, y = ~ y + yend)
 ```
 
 ## Reference Lines
@@ -1213,7 +1222,7 @@ df = data.frame(
   )
 )
 g2(df, y ~ x) |&gt;
-  mark_image() |&gt; encode(src = ~ url) |&gt;
+  mark_image(src = ~ url) |&gt;
   style_mark(width = 30, height = 30)
 ```
 
@@ -1224,8 +1233,7 @@ df = data.frame(
   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart', 'Vis', 'Stats'),
   value = c(30, 25, 20, 18, 15, 12, 10, 8)
 )
-g2(df) |&gt;
-  mark_word_cloud() |&gt; encode(text = ~ text, value = ~ value, color = ~ text)
+g2(df) |&gt; mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 ```
 
 ## Sankey
@@ -1238,7 +1246,7 @@ df = data.frame(
   value = c(25, 10, 15, 20, 20, 5, 10)
 )
 g2(df) |&gt;
-  mark_sankey() |&gt; encode(source = ~ source, target = ~ target, value = ~ value) |&gt;
+  mark_sankey(source = ~ source, target = ~ target, value = ~ value) |&gt;
   layout_mark(nodeAlign = 'center', nodePadding = 0.03)
 ```
 
@@ -1250,8 +1258,7 @@ df = data.frame(
   target = c('B', 'C', 'D', 'C', 'D', 'D'),
   value = c(5, 3, 2, 4, 1, 3)
 )
-g2(df) |&gt; mark_chord() |&gt;
-  encode(source = ~ source, target = ~ target, value = ~ value)
+g2(df) |&gt; mark_chord(source = ~ source, target = ~ target, value = ~ value)
 ```
 
 ## Treemap
@@ -1275,15 +1282,17 @@ tree_data = list(
     ))
   )
 )
-g2() |&gt; mark_treemap(data = list(value = tree_data)) |&gt; encode(value = ~ value)
+g2() |&gt; mark_treemap(data = list(value = tree_data), value = ~ value)
 ```
 
 ## Pack (Circle Packing)
 
 ```{r}
 g2() |&gt;
-  mark_pack(data = list(value = tree_data), legend = FALSE) |&gt;
-  encode(value = ~ value, color = ~ depth) |&gt;
+  mark_pack(data = list(value = tree_data), legend = FALSE,
+            value = ~ value, color = ~ depth) |&gt;
+  scale_color(type = 'linear', domain = c(0, 2),
+              range = c('#e5f5f9', '#238b45')) |&gt;
   style_mark(labelText = js(
     '(d) =&gt; d.r &gt;= 10 &amp;&amp; d.height === 0 ? d.data.name : &quot;&quot;'
   ))
@@ -1344,8 +1353,7 @@ g2(iris, ~ Sepal.Width, color = ~ Species) |&gt; mark_density()
 
 ```{r}
 g2() |&gt;
-  mark_sunburst(data = list(value = list(tree_data))) |&gt;
-  encode(value = ~ value) |&gt;
+  mark_sunburst(data = list(value = list(tree_data)), value = ~ value) |&gt;
   style_mark(inset = 0.5)
 ```
 </code></pre>
@@ -2093,11 +2101,11 @@ the wind speed line shows a value on hover.
 air_tw = aggregate(cbind(Temp, Wind) ~ Month, data = airquality, FUN = mean)
 air_tw$Month = month.abb[air_tw$Month]
 g2(air_tw, ~ Month) |&gt;
-  mark_interval() |&gt; encode(y = ~ Temp) |&gt; tooltip_mark(FALSE) |&gt;
+  mark_interval(y = ~ Temp) |&gt; tooltip_mark(FALSE) |&gt;
   style_mark(fill = '#91caff', fillOpacity = 0.8) |&gt;
   scale_y(independent = TRUE) |&gt;
   axis_y(title = 'Temp (°F)') |&gt;
-  mark_line() |&gt; encode(y = ~ Wind) |&gt;
+  mark_line(y = ~ Wind) |&gt;
   style_mark(stroke = 'tomato', lineWidth = 2) |&gt;
   scale_y(independent = TRUE) |&gt;
   axis_y(position = 'right', title = 'Wind (mph)')
@@ -2242,7 +2250,7 @@ p |&gt;
 </main>
 <footer><div class="flex-col">
 <p>Developed by Yihui Xie</p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.29</p>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.28">
+<meta name="generator" content="litedown 1.0.29">
 <title>Introduction to gglite</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.35</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.36</small>
 <a href="../articles.html">Articles</a>
 <a href="../examples.html">Examples</a>
 <a href="../manual.html">Manual</a>
@@ -631,7 +631,7 @@ chart.render();
 <pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 g2(df, y ~ x) |&gt;
   mark_interval() |&gt;
-  mark_text() |&gt; encode(text = ~ y)
+  mark_text(text = ~ y)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -1047,8 +1047,8 @@ chart.options({
   "data": {
     "type": "column",
     "value": {
-      "date": [1.796256e+12, 1796342400000, 1796428800000, 1796515200000, 1796601600000, 1.796688e+12, 1796774400000, 1796860800000, 1796947200000, 1797033600000],
-      "value": [1.66307307866902, 1.17764277391095, 2.00572226194952, 3.32395531684866, 2.14077394012554, 2.90316347235711, 4.75656955539515, 5.28706323693091, 5.93052945995277, 5.5774455714062]
+      "date": [1796342400000, 1796428800000, 1796515200000, 1796601600000, 1.796688e+12, 1796774400000, 1796860800000, 1796947200000, 1797033600000, 1.79712e+12],
+      "value": [-1.04920239634314, -0.86254766110661, -3.1647655589896, -1.71656531587367, -0.391029300590295, -0.659372008392063, -0.721806523590473, -1.19175441592448, -1.78057074326154, -3.1549240682427]
     }
   },
   "children": [
@@ -2336,7 +2336,7 @@ chart.render();
 </main>
 <footer><div class="flex-col">
 <p>Developed by Yihui Xie</p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.29</p>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>

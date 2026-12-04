@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.28">
+<meta name="generator" content="litedown 1.0.29">
 <title>Data</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.35</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.36</small>
 <a href="../articles.html">Articles</a>
 <a href="../examples.html">Examples</a>
 <a href="../manual.html">Manual</a>
@@ -128,13 +128,12 @@ chart.options({
 chart.render();
 </script>
 <h2 id="sec:mark-level-data"><span class="section-number main-number">2</span> Mark-Level Data</h2>
-<p>Supply data directly to a mark and use <code>encode()</code> to map its fields. This
+<p>Supply data directly to a mark and use formulas to map its fields. This
 overrides or supplements the chart-level data for that mark only, which is
 useful for annotation layers or overlays that use a different data source.</p>
 <pre><code class="language-r">p = g2(mtcars, hp ~ mpg) |&gt; mark_point()
 p |&gt;
-  mark_line_y(data = data.frame(y = 150)) |&gt;
-  encode(y = ~ y) |&gt;
+  mark_line_y(data = data.frame(y = 150), y = ~ y) |&gt;
   style_mark(stroke = 'red', lineDash = c(4, 4))
 </code></pre>
 <div data-gglite-container></div>
@@ -188,14 +187,14 @@ chart.render();
 <p>For a single reference line, <code>p |&gt; mark_line_y(150)</code> is a shorter alternative.
 The <a href="marks.html#sec:reference-lines">mark examples</a> also show shortcuts for
 ranges and connectors. Positional values cannot be combined with mark-level
-<code>data</code> or conflicting encodings; named options, including <code>x</code> and <code>y</code>, are
-passed through to G2.</p>
+<code>data</code> or conflicting encodings; named non-formula options, including <code>x</code> and
+<code>y</code>, are passed through to G2.</p>
 <p>Marks can have entirely independent data:</p>
 <pre><code class="language-r">df1 = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1))
 df2 = data.frame(x = 1:5, y = c(1, 3, 5, 2, 4))
 g2() |&gt;
-  mark_line(data = df1) |&gt; encode(x = ~ x, y = ~ y) |&gt;
-  mark_point(data = df2) |&gt; encode(x = ~ x, y = ~ y)
+  mark_line(y ~ x, data = df1) |&gt;
+  mark_point(y ~ x, data = df2)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -217,15 +216,12 @@ chart.options({
         }
       },
       "encode": {
-        "x": "x",
-        "y": "y"
+        "y": "y",
+        "x": "x"
       }
     },
     {
       "type": "point",
-      "style": {
-        "shape": "point"
-      },
       "data": {
         "type": "column",
         "value": {
@@ -233,9 +229,12 @@ chart.options({
           "y": [1, 3, 5, 2, 4]
         }
       },
+      "style": {
+        "shape": "point"
+      },
       "encode": {
-        "x": "x",
-        "y": "y"
+        "y": "y",
+        "x": "x"
       }
     }
   ]
@@ -247,7 +246,7 @@ chart.render();
 <pre><code class="language-r">tree = list(name = 'root', children = list(
   list(name = 'A', value = 10), list(name = 'B', value = 20)
 ))
-g2() |&gt; mark_treemap(data = list(value = tree)) |&gt; encode(value = ~ value)
+g2() |&gt; mark_treemap(data = list(value = tree), value = ~ value)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -287,8 +286,7 @@ chart.render();
 <h2 id="sec:fetching-remote-data"><span class="section-number main-number">4</span> Fetching Remote Data</h2>
 <p>G2 can fetch data directly from an HTTPS URL passed to a mark.</p>
 <pre><code class="language-r">url = 'https://gw.alipayobjects.com/os/antvdemo/assets/data/scatter.json'
-g2() |&gt; mark_point(data = url) |&gt;
-  encode(x = ~ weight, y = ~ height, color = ~ gender)
+g2() |&gt; mark_point(height ~ weight, data = url, color = ~ gender)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -302,16 +300,16 @@ chart.options({
   "children": [
     {
       "type": "point",
-      "style": {
-        "shape": "point"
-      },
       "data": {
         "type": "fetch",
         "value": "https://gw.alipayobjects.com/os/antvdemo/assets/data/scatter.json"
       },
+      "style": {
+        "shape": "point"
+      },
       "encode": {
-        "x": "weight",
         "y": "height",
+        "x": "weight",
         "color": "gender"
       }
     }
@@ -494,8 +492,7 @@ columns available to JavaScript.</p>
 <p>The same applies to mark-level data:</p>
 <pre><code class="language-r">df = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1), label = c('a', 'b', 'c', 'd', 'e'))
 # label is referenced in a JS tooltip callback, not in encode
-g2() |&gt; mark_point(data = I(df)) |&gt;
-  encode(x = ~ x, y = ~ y) |&gt;
+g2() |&gt; mark_point(y ~ x, data = I(df)) |&gt;
   tooltip_item(js('(d) =&gt; ({ name: &quot;label&quot;, value: d.label })'))
 </code></pre>
 <div data-gglite-container></div>
@@ -510,9 +507,6 @@ chart.options({
   "children": [
     {
       "type": "point",
-      "style": {
-        "shape": "point"
-      },
       "data": {
         "type": "column",
         "value": {
@@ -521,9 +515,12 @@ chart.options({
           "label": ["a", "b", "c", "d", "e"]
         }
       },
+      "style": {
+        "shape": "point"
+      },
       "encode": {
-        "x": "x",
-        "y": "y"
+        "y": "y",
+        "x": "x"
       },
       "tooltip": {
         "items": [
@@ -540,7 +537,7 @@ chart.render();
 </main>
 <footer><div class="flex-col">
 <p>Developed by Yihui Xie</p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.29</p>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>
