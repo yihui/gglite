@@ -22,17 +22,29 @@ automatically-inferred mark when none has been added explicitly. G2 supports
 \code{enter}, \code{update}, and \code{exit} animations. Calls for different phases
 accumulate, and repeated calls for the same phase merge their options.
 }
+\details{
+Built-in animation types for the \code{type} option include:
+\itemize{
+\item \code{fadeIn}, \code{fadeOut}: fade marks in or out.
+\item \code{scaleInX}, \code{scaleInY}, \code{scaleOutX}, \code{scaleOutY}: scale individual marks
+along the x or y direction.
+\item \code{growInX}, \code{growInY}: reveal marks along the x or y direction.
+\item \code{zoomIn}, \code{zoomOut}: zoom marks in or out.
+\item \code{waveIn}: reveal marks with a wave effect.
+\item \code{pathIn}: reveal a path by drawing its stroke.
+\item \code{morphing}: transition between shapes.
+}
+}
 \examples{
+p = g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x)
 # Fade-in animation on bars
-g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x) |>
+p |>
   animate('enter', type = 'fadeIn', duration = 1000) |>
   animate('exit', type = 'fadeOut')
 
 # Wave-in animation
-g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x) |>
-  animate('enter', type = 'waveIn', duration = 800)
+p |> animate('enter', type = 'waveIn', duration = 800)
 
 # Disable animation
-g2(mtcars, hp ~ mpg) |>
-  animate(FALSE)
+p |> animate(FALSE)
 }

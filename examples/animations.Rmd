@@ -30,6 +30,12 @@ p |> animate('enter', type = 'fadeIn', duration = 2000)
 p |> animate('enter', type = 'waveIn', duration = 1600)
 ```
 
+## Grow-in-X Animation
+
+```{r}
+p |> animate('enter', type = 'growInX', duration = 2000)
+```
+
 ## Grow-in-Y Animation
 
 ```{r}
@@ -55,6 +61,71 @@ pm = g2(mtcars, hp ~ mpg)
 pm |> animate('enter', type = 'zoomIn', duration = 1200)
 ```
 
+## Path-in Animation
+
+```{r}
+line_data = data.frame(x = 1:10, y = c(3, 1, 4, 1, 5, 9, 2, 6, 5, 3))
+pl = g2(line_data, y ~ x) |> mark_line()
+pl |> animate('enter', type = 'pathIn', duration = 2000)
+```
+
+## Exit Animations
+
+G2's `timingKeyframe` composition switches between marks in sequence. Here the
+second mark has fewer rows, so the missing bar exits. `key` associates bars
+across the two frames. The animation repeats 100 times, alternating direction.
+
+```{r}
+exit_demo = function(type) {
+  g2() |>
+    mark_interval(y ~ x, data = df, key = ~ x) |>
+    animate('exit', type = type, duration = 1200) |>
+    mark_interval(y ~ x, data = df[-3, ], key = ~ x) |>
+    animate('exit', type = type, duration = 1200) |>
+    canvas(type = 'timingKeyframe', duration = 1200,
+           direction = 'alternate', iterationCount = 100)
+}
+```
+
+### Fade-out
+
+```{r}
+exit_demo('fadeOut')
+```
+
+### Scale-out-X
+
+```{r}
+exit_demo('scaleOutX')
+```
+
+### Scale-out-Y
+
+```{r}
+exit_demo('scaleOutY')
+```
+
+### Zoom-out
+
+```{r}
+exit_demo('zoomOut')
+```
+
+## Morphing Animation
+
+The same keyframe composition can switch between different mark types for the
+same data. Matching `key` values let G2 morph each bar into a point and back.
+
+```{r}
+g2() |>
+  mark_interval(y ~ x, data = df, key = ~ x) |>
+  animate('update', type = 'morphing', duration = 1200) |>
+  mark_point(y ~ x, data = df, key = ~ x) |>
+  animate('update', type = 'morphing', duration = 1200) |>
+  canvas(type = 'timingKeyframe', duration = 1200,
+         direction = 'alternate', iterationCount = 100)
+```
+
 ## Custom Duration and Delay
 
 ```{r}
@@ -65,13 +136,4 @@ p |> animate('enter', type = 'fadeIn', duration = 3000, delay = 1000)
 
 ```{r}
 pm |> animate(FALSE)
-```
-
-## Animation on a line chart
-
-```{r}
-df = data.frame(x = 1:10, y = c(3, 1, 4, 1, 5, 9, 2, 6, 5, 3))
-g2(df, y ~ x) |>
-  mark_line() |>
-  animate('enter', type = 'fadeIn', duration = 2000)
 ```

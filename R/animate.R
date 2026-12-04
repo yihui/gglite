@@ -5,6 +5,17 @@
 #' `enter`, `update`, and `exit` animations. Calls for different phases
 #' accumulate, and repeated calls for the same phase merge their options.
 #'
+#' Built-in animation types for the `type` option include:
+#'
+#' - `fadeIn`, `fadeOut`: fade marks in or out.
+#' - `scaleInX`, `scaleInY`, `scaleOutX`, `scaleOutY`: scale individual marks
+#'   along the x or y direction.
+#' - `growInX`, `growInY`: reveal marks along the x or y direction.
+#' - `zoomIn`, `zoomOut`: zoom marks in or out.
+#' - `waveIn`: reveal marks with a wave effect.
+#' - `pathIn`: reveal a path by drawing its stroke.
+#' - `morphing`: transition between shapes.
+#'
 #' @param chart A `g2` object.
 #' @param ... An animation phase (`'enter'`, `'update'`, or `'exit'`), followed
 #'   by its options; or named lists for the phases. Set to `FALSE` to disable
@@ -12,18 +23,17 @@
 #' @return The modified `g2` object.
 #' @export
 #' @examples
+#' p = g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x)
 #' # Fade-in animation on bars
-#' g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x) |>
+#' p |>
 #'   animate('enter', type = 'fadeIn', duration = 1000) |>
 #'   animate('exit', type = 'fadeOut')
 #'
 #' # Wave-in animation
-#' g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x) |>
-#'   animate('enter', type = 'waveIn', duration = 800)
+#' p |> animate('enter', type = 'waveIn', duration = 800)
 #'
 #' # Disable animation
-#' g2(mtcars, hp ~ mpg) |>
-#'   animate(FALSE)
+#' p |> animate(FALSE)
 animate = function(chart = NULL, ...) {
   mod = check_chart(animate, chart, list(...))
   if (!is.null(mod)) return(mod)
