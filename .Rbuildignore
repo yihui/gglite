@@ -3,6 +3,7 @@
 ^LICENSE\.md$
 ^README\.md$
 ^\.github$
+^AGENTS\.md$
 ^node_modules$
 ^package\.json$
 ^package-lock\.json$
