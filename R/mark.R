@@ -9,21 +9,63 @@
 #'   `transform`, `style`, `animate`, `labels`, `tooltip`, `axis`, `legend`.
 #'   When `data` is a data frame, only columns referenced by the chart or
 #'   mark-level encodings are kept. Wrap it in [I()] to preserve all columns.
+#'   An unnamed formula such as `y ~ x` or `~ x` sets mark-level encodings,
+#'   like [g2()]. Named one-sided formulas such as `color = ~ group` also
+#'   specify encodings; other named values remain mark options. Use `encode`
+#'   or [encode()] for non-formula encodings. Do not specify the same channel
+#'   more than once. Faceting belongs on the chart, not in a mark formula.
 #'   For reference lines, ranges, connectors, and gauges, unnamed arguments
-#'   can specify positions or gauge data directly. Named options, including
-#'   `x` and `y`, are passed to G2. Unnamed values cannot be combined with
-#'   `data`, and unnamed positions cannot be combined with conflicting
-#'   encodings.
+#'   can specify positions or gauge data directly. Named non-formula options,
+#'   including `x` and `y`, are passed to G2. Unnamed values cannot be
+#'   combined with `data`, and unnamed positions cannot be combined with
+#'   conflicting encodings.
 #' @return The modified `g2` object.
 mark_ = function(chart = NULL, type, ...) {
+  if (!missing(type) && inherits(type, 'formula') &&
+      is.character(chart) && length(chart) == 1L)
+    return(g2_mod(mark_, c(list(chart, type), list(...))))
+  if (!missing(type) && !inherits(chart, c('g2', 'g2_mod')) && !is.null(chart))
+    return(g2_mod(mark_, c(list(type, chart), list(...))))
   mod = check_chart(mark_, chart, c(if (!missing(type)) list(type), list(...)))
   if (!is.null(mod)) return(mod)
+  args = mark_mappings(list(...))
   layer = list(type = type)
-  opts = list(...)
-  if (length(opts)) layer = modifyList(layer, opts)
+  if (length(args$options)) layer = modifyList(layer, args$options)
   chart$layers = c(chart$layers, list(layer))
   chart$last_op = 'mark'
+  if (length(args$mappings))
+    chart = do.call(encode, c(list(chart), args$mappings))
   chart
+}
+
+mark_mappings = function(opts) {
+  nms = names(opts)
+  if (is.null(nms)) nms = rep('', length(opts))
+  mappings = list()
+  if (length(opts) && !nzchar(nms[1]) && inherits(opts[[1]], 'formula')) {
+    f = opts[[1]]
+    rhs = f[[length(f)]]
+    if (is.call(rhs) && identical(rhs[[1]], as.name('|')))
+      stop('Faceting is not supported in mark formulas')
+    mappings = parse_formula(f)$aesthetics
+    opts = opts[-1]
+    nms = nms[-1]
+  }
+  formulas = nzchar(nms) & vapply(opts, function(x) {
+    inherits(x, 'formula') && length(x) == 2L
+  }, logical(1))
+  if (any(nms[formulas] %in% c('data', 'encode')))
+    stop('Mark data and encode options cannot be formulas')
+  named = as_vars(opts[formulas])
+  channels = c(names(mappings), names(named))
+  if (anyDuplicated(channels))
+    stop('Cannot specify the same encoding more than once')
+  mappings = c(mappings, named)
+  opts = opts[!formulas]
+  if (length(mappings) && !is.null(opts$encode) && (
+    !is.list(opts$encode) || any(channels %in% names(opts$encode))
+  )) stop('Cannot combine formula mappings with conflicting encodings')
+  list(options = opts, mappings = mappings)
 }
 
 # ---- Basic marks ----
@@ -46,7 +88,7 @@ mark_ = function(chart = NULL, type, ...) {
 #'   mark_interval() |> transform('stackY')
 mark_interval = function(chart = NULL, ...) mark_(chart, 'interval', ...)
 
-#' @details `mark_line()`: Add a line mark (connects points sorted by x).
+#' @details `mark_line()`: Connect x/y points in data order.
 #' @rdname mark_
 #' @export
 #' @examples
@@ -64,8 +106,11 @@ mark_line = function(chart = NULL, ...) mark_(chart, 'line', ...)
 #'
 #' # Scatter plot
 #' g2(mtcars, hp ~ mpg, color = ~ cyl) |> mark_point()
+#' g2(mtcars) + mark_point(hp ~ mpg, color = ~ cyl)
 mark_point = function(chart = NULL, ...) {
-  opts = modifyList(list(style = list(shape = 'point')), list(...))
+  opts = list(...)
+  style = if ('style' %in% names(opts)) opts['style'] else list()
+  opts$style = modifyList(list(style = list(shape = 'point')), style)$style
   do.call(mark_, c(list(chart, 'point'), opts))
 }
 
@@ -110,20 +155,33 @@ mark_cell = function(chart = NULL, ...) mark_(chart, 'cell', ...)
 #' df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 #' g2(df, y ~ x) |>
 #'   mark_interval() |>
-#'   mark_text() |> encode(text = ~ y)
+#'   mark_text(text = ~ y)
 mark_text = function(chart = NULL, ...) mark_(chart, 'text', ...)
 
-#' @details `mark_path()`: Connect points in data order (unlike line, which
-#'   sorts by x).
+#' @details `mark_path()`: Draw SVG-like paths from the `d` aesthetic, one per
+#'   row. Use `mark_line()` to connect x/y points.
 #' @rdname mark_
 #' @export
 #' @examples
 #'
-#' # Spiral path (points connected in data order)
-#' n = 100
-#' t = seq(0, 4 * pi, length.out = n)
-#' df = data.frame(x = t * cos(t), y = t * sin(t))
-#' g2(df, y ~ x) |> mark_path()
+#' # Generate a flower from several SVG paths
+#' cx = 200
+#' cy = 200
+#' angles = seq(0, 2 * pi, length.out = 7)[-7]
+#' d = vapply(angles, function(a) {
+#'   tip = c(cx + 150 * cos(a), cy + 150 * sin(a))
+#'   c1 = c(cx + 85 * cos(a - 0.4), cy + 85 * sin(a - 0.4))
+#'   c2 = c(cx + 85 * cos(a + 0.4), cy + 85 * sin(a + 0.4))
+#'   sprintf(
+#'     'M %.0f %.0f Q %.0f %.0f %.0f %.0f Q %.0f %.0f %.0f %.0f Z',
+#'     cx, cy, c1[1], c1[2], tip[1], tip[2], c2[1], c2[2], cx, cy
+#'   )
+#' }, character(1))
+#' df = data.frame(d = d, petal = LETTERS[seq_along(d)])
+#' g2(df) |>
+#'   mark_path(d = ~ d, color = ~ petal) |>
+#'   scale_color(palette = 'category10') |>
+#'   style_mark(stroke = 'white', lineWidth = 2)
 mark_path = function(chart = NULL, ...) mark_(chart, 'path', ...)
 
 #' @details `mark_polygon()`: Draw filled polygon shapes.
@@ -149,15 +207,18 @@ mark_polygon = function(chart = NULL, ...) mark_(chart, 'polygon', ...)
 #'   style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
 mark_image = function(chart = NULL, ...) mark_(chart, 'image', ...)
 
-#' @details `mark_link()`: Draw links (lines) between pairs of points.
+#' @details `mark_link()`: Draw links (lines) between pairs of points, using the
+#'   default G2 color unless a color encoding or stroke is specified.
 #' @rdname mark_
 #' @export
 #' @examples
 #'
-#' # Link mark connecting pairs of points
-#' df = data.frame(x = c(0, 1), y = c(0, 0), x1 = c(1, 2), y1 = c(1, 1))
-#' g2(df) |>
-#'   mark_link() |> encode(x = c('x', 'x1'), y = c('y', 'y1'))
+#' # Link mark with the same data structure as ggplot2::geom_segment()
+#' df = data.frame(
+#'   x = c(1, 2, 3), y = c(1, 3, 2), xend = c(2, 3, 4), yend = c(3, 2, 4)
+#' )
+#' g2(df, y ~ x) |>
+#'   mark_link(x = ~ x + xend, y = ~ y + yend)
 mark_link = function(chart = NULL, ...) mark_(chart, 'link', ...)
 
 # ---- Reference / annotation marks ----
@@ -220,6 +281,8 @@ mark_inline = function(fn, chart, type, args, convert) {
   if (is.null(nms)) nms = rep('', length(args))
   values = args[!nzchar(nms)]
   opts = args[nzchar(nms)]
+  if (length(values) == 1L && inherits(values[[1]], 'formula'))
+    return(do.call(mark_, c(list(chart, type), values, opts)))
   if (length(values)) {
     if ('data' %in% names(opts))
       stop('Cannot combine unnamed values with mark data')
@@ -298,14 +361,15 @@ mark_boxplot = function(chart = NULL, ...) mark_(chart, 'boxplot', ...)
 #' @export
 #' @examples
 #' p |> mark_beeswarm()
-mark_beeswarm = function(chart, ...) mark_(chart, 'beeswarm', ...)
+mark_beeswarm = function(chart = NULL, ...) mark_(chart, 'beeswarm', ...)
 
 #' @details `mark_density()`: Visualize probability density using kernel
 #'   density estimation (KDE). When the chart has a numeric `x` aesthetic, the
 #'   KDE transform and encodings are configured automatically: the density is
 #'   computed for the `x` column, and if `color` is also mapped, separate
-#'   density curves are drawn for each group. Explicit `data`/`encode` in `...`
-#'   bypass this auto-configuration.
+#'   density curves are drawn for each group. Formula mappings in `...` work
+#'   like [encode()]; explicit `data`/`encode` options bypass this
+#'   auto-configuration.
 #' @rdname mark_
 #' @export
 #' @examples
@@ -315,8 +379,9 @@ mark_beeswarm = function(chart, ...) mark_(chart, 'beeswarm', ...)
 mark_density = function(chart = NULL, ...) {
   mod = check_chart(mark_density, chart, list(...))
   if (!is.null(mod)) return(mod)
-  opts = list(...)
-  chart = mark_(chart, 'density', ...)
+  args = mark_mappings(list(...))
+  opts = args$options
+  chart = do.call(mark_, c(list(chart, 'density'), opts))
   if (is.null(opts$data) && is.null(opts$encode) && is.data.frame(chart$data)) {
     n = length(chart$layers)
     attr(chart$layers[[n]], 'density_auto') =
@@ -329,6 +394,8 @@ mark_density = function(chart = NULL, ...) {
       chart$aesthetics$x = NULL
     }
   }
+  if (length(args$mappings))
+    chart = do.call(encode, c(list(chart), args$mappings))
   chart
 }
 
@@ -415,8 +482,8 @@ mark_edge = function(chart = NULL, ...) mark_(chart, 'edge', ...)
 #'   source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
 #'   value = c(5, 3, 2)
 #' )
-#' g2(df) |> mark_sankey() |>
-#'   encode(source = ~ source, target = ~ target, value = ~ value) |>
+#' g2(df) |>
+#'   mark_sankey(source = ~ source, target = ~ target, value = ~ value) |>
 #'   layout_mark(nodeAlign = 'center')
 mark_sankey = function(chart = NULL, ...) mark_(chart, 'sankey', ...)
 
@@ -425,8 +492,7 @@ mark_sankey = function(chart = NULL, ...) mark_(chart, 'sankey', ...)
 #' @rdname mark_
 #' @export
 #' @examples
-#' g2(df) |> mark_chord() |>
-#'   encode(source = ~ source, target = ~ target, value = ~ value)
+#' g2(df) |> mark_chord(source = ~ source, target = ~ target, value = ~ value)
 mark_chord = function(chart = NULL, ...) mark_(chart, 'chord', ...)
 
 #' @details `mark_treemap()`: Draw a treemap layout. Data should be
@@ -444,7 +510,7 @@ mark_chord = function(chart = NULL, ...) mark_(chart, 'chord', ...)
 #'     list(name = 'C', value = 15)
 #'   )
 #' )
-#' g2() |> mark_treemap(data = list(value = tree_data)) |> encode(value = ~ value)
+#' g2() |> mark_treemap(data = list(value = tree_data), value = ~ value)
 mark_treemap = function(chart = NULL, ...) mark_(chart, 'treemap', ...)
 
 #' @details `mark_pack()`: Draw a circle packing layout. Data format is the
@@ -452,8 +518,8 @@ mark_treemap = function(chart = NULL, ...) mark_(chart, 'treemap', ...)
 #' @rdname mark_
 #' @export
 #' @examples
-#' g2() |> mark_pack(data = list(value = tree_data)) |>
-#'   encode(value = ~ value, color = ~ name)
+#' g2() |>
+#'   mark_pack(data = list(value = tree_data), value = ~ value)
 mark_pack = function(chart = NULL, ...) mark_(chart, 'pack', ...)
 
 #' @details `mark_force_graph()`: Draw a force-directed graph layout.
@@ -476,8 +542,7 @@ mark_tree = function(chart = NULL, ...) mark_(chart, 'tree', ...)
 #'   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart'),
 #'   value = c(30, 25, 20, 15, 10, 5)
 #' )
-#' g2(df) |>
-#'   mark_word_cloud() |> encode(text = ~ text, value = ~ value, color = ~ text)
+#' g2(df) |> mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 mark_word_cloud = function(chart = NULL, ...) mark_(chart, 'wordCloud', ...)
 
 #' @details `mark_gauge()`: Draw a gauge (speedometer) chart. An unnamed
@@ -532,8 +597,7 @@ mark_shape = function(chart = NULL, ...) mark_(chart, 'shape', ...)
 #'   )),
 #'   list(name = 'B', value = 20)
 #' ))
-#' g2() |> mark_sunburst(data = list(value = list(tree))) |>
-#'   encode(value = ~ value)
+#' g2() |> mark_sunburst(data = list(value = list(tree)), value = ~ value)
 mark_sunburst = function(chart = NULL, ...) {
   mod = check_chart(mark_sunburst, chart, list(...))
   if (!is.null(mod)) return(mod)
@@ -543,11 +607,7 @@ mark_sunburst = function(chart = NULL, ...) {
     opts$coordinate = list(type = 'polar')
   if (is.null(opts$axis)) opts$axis = FALSE
   if (is.null(opts$legend)) opts$legend = FALSE
-  layer = list(type = 'partition')
-  if (length(opts)) layer = modifyList(layer, opts)
-  chart$layers = c(chart$layers, list(layer))
-  chart$last_op = 'mark'
-  chart
+  do.call(mark_, c(list(chart, 'partition'), opts))
 }
 
 #' @details `mark_partition()`: A composite mark for hierarchical icicle chart

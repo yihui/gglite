@@ -43,6 +43,8 @@ fields (for parallel coordinates).}
 \item{\code{y ~ x | z1 + z2}}{Facets by \code{z1} (columns) and \code{z2} (rows).}
 \item{\code{color = ~ var}}{Maps the \code{color} channel to \code{var} (one-sided
 formula in a named argument). Works for any aesthetic channel.}
+\item{\code{x = ~ x1 + x2}}{Maps multiple fields to a channel, for example
+the endpoints of a link.}
 }
 }
 

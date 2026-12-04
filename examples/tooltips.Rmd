@@ -252,11 +252,11 @@ the wind speed line shows a value on hover.
 air_tw = aggregate(cbind(Temp, Wind) ~ Month, data = airquality, FUN = mean)
 air_tw$Month = month.abb[air_tw$Month]
 g2(air_tw, ~ Month) |>
-  mark_interval() |> encode(y = ~ Temp) |> tooltip_mark(FALSE) |>
+  mark_interval(y = ~ Temp) |> tooltip_mark(FALSE) |>
   style_mark(fill = '#91caff', fillOpacity = 0.8) |>
   scale_y(independent = TRUE) |>
   axis_y(title = 'Temp (°F)') |>
-  mark_line() |> encode(y = ~ Wind) |>
+  mark_line(y = ~ Wind) |>
   style_mark(stroke = 'tomato', lineWidth = 2) |>
   scale_y(independent = TRUE) |>
   axis_y(position = 'right', title = 'Wind (mph)')

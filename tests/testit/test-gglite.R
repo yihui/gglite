@@ -154,8 +154,16 @@ assert('g2() formula ~ x1 + x2 + x3 sets position encoding', {
   (is.null(chart$aesthetics$x))
 })
 
-assert('as_var() rejects multi-term one-sided formula', {
-  (has_error(g2(mtcars, hp ~ mpg, color = ~ a + b)))
+assert('named aesthetic formulas can map multiple fields', {
+  chart = g2(mtcars, x = ~ mpg + wt, y = ~ hp + qsec) |> mark_link()
+  cfg = build_config(chart)
+  (cfg$children[[1]]$encode$x %==% c('mpg', 'wt'))
+  (cfg$children[[1]]$encode$y %==% c('hp', 'qsec'))
+  (sort(names(cfg$data$value)) %==% c('hp', 'mpg', 'qsec', 'wt'))
+  (is.null(auto_mark(mtcars, chart$aesthetics)))
+  p = g2(mtcars, hp ~ mpg) |> mark_point()
+  ((p |> labels(text = ~ mpg + wt))$layers[[1]]$labels %==%
+     (p |> labels(text = c('mpg', 'wt')))$layers[[1]]$labels)
 })
 
 assert('g2() title argument sets chart title', {
@@ -818,6 +826,15 @@ assert('build_config trims mark-level data frames', {
   cfg = build_config(chart)
   mark_data = cfg$children[[1]]$data$value
   (names(mark_data) %==% c('a', 'b'))
+})
+
+assert('mark formulas retain their fields in chart and mark data', {
+  df = data.frame(a = 1:3, b = 4:6, c = 7:9)
+  inherited = build_config(g2(df) |> mark_point(b ~ a))
+  separate = build_config(g2() |> mark_point(b ~ a, data = df))
+  (sort(names(inherited$data$value)) %==% c('a', 'b'))
+  (sort(names(separate$children[[1]]$data$value)) %==% c('a', 'b'))
+  (inherited$children[[1]]$encode %==% list(y = 'b', x = 'a'))
 })
 
 assert('build_config preserves labels text column in mark-level data', {

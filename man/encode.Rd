@@ -10,7 +10,8 @@ encode(chart = NULL, ...)
 \item{chart}{A \code{g2} object.}
 
 \item{...}{Named mappings as \code{name = ~column} formulas or character strings,
-e.g., \verb{x = ~ col1, color = ~ col2}.}
+e.g., \verb{x = ~ col1, color = ~ col2}. Use \code{x = ~ col1 + col2} to map
+multiple fields to a channel.}
 }
 \value{
 The modified \code{g2} object.

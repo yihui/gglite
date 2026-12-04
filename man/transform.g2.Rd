@@ -67,7 +67,7 @@ g2(mtcars, hp ~ cyl) |>
 
 # Histogram using binX
 g2(mtcars, ~ mpg) |>
-  mark_interval() |> encode(y = ~ count) |>
+  mark_interval(y = ~ count) |>
   transform('binX', thresholds = 15)
 
 # With + operator (first argument must be unnamed)

@@ -40,10 +40,10 @@ g2(mtcars, hp ~ mpg) |>
 air = aggregate(cbind(Temp, Wind) ~ Month, data = airquality, FUN = mean)
 air$Month = month.abb[air$Month]
 g2(air, x = 'Month') |>
-  mark_interval() |> encode(y = ~ Temp) |>
+  mark_interval(y = ~ Temp) |>
   scale_y(independent = TRUE) |>
   axis_y(title = 'Temperature (°F)') |>
-  mark_line() |> encode(y = ~ Wind) |>
+  mark_line(y = ~ Wind) |>
   scale_y(independent = TRUE) |>
   axis_y(position = 'right', grid = FALSE, title = 'Wind Speed (mph)')
 }

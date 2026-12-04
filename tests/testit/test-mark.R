@@ -19,6 +19,82 @@ assert('mark_point() defaults to solid shape and respects user override', {
   (chart3$layers[[1]]$style$opacity %==% 0.5)
 })
 
+assert('mark formulas set layer encodings with pipes and deferred modifiers', {
+  p = g2(mtcars, wt ~ cyl)
+  point = p |> mark_point(hp ~ mpg, data = mtcars,
+                           encode = list(color = 'gear'))
+  layer = point$layers[[1]]
+  (layer$encode %==% list(color = 'gear', y = 'hp', x = 'mpg'))
+  (point$aesthetics %==% p$aesthetics)
+  ((p + mark_point(hp ~ mpg, color = ~ gear))$layers[[1]] %==%
+     (p |> mark_point(hp ~ mpg) |> encode(color = ~ gear))$layers[[1]])
+  ((p |> mark_line(~ mpg))$layers[[1]]$encode %==% list(x = 'mpg'))
+  (has_error(p + mark_line(hp ~ mpg, encode = list(x = 'wt'))))
+  (has_error(p |> mark_point(hp ~ mpg, x = ~ wt)))
+  (has_error(p |> mark_point(data = ~ mpg)))
+  (has_error(p |> mark_point(encode = ~ mpg)))
+  ((p + mark_('point', hp ~ mpg))$layers[[1]]$encode %==%
+     list(y = 'hp', x = 'mpg'))
+  ((p |> mark_line_x(~ mpg, data = mtcars))$layers[[1]]$encode %==%
+     list(x = 'mpg'))
+  ((p + mark_sunburst(hp ~ mpg))$layers[[1]]$encode %==%
+     list(y = 'hp', x = 'mpg'))
+  ((p + mark_beeswarm(hp ~ mpg))$layers[[1]]$encode %==%
+     list(y = 'hp', x = 'mpg'))
+  (has_error(p |> mark_point(hp ~ mpg | cyl)))
+  (has_error(p |> mark_point(hp ~ mpg | 0)))
+})
+
+assert('named formula mappings coexist with ordinary mark options', {
+  p = g2(mtcars)
+  chart = p |> mark_point(x = ~ mpg, color = ~ cyl, y = 10, key = 'points')
+  layer = chart$layers[[1]]
+  (layer$encode %==% list(x = 'mpg', color = 'cyl'))
+  (layer$y %==% 10)
+  (layer$key %==% 'points')
+  (sort(names(build_config(chart)$data$value)) %==% c('cyl', 'mpg'))
+})
+
+assert('link endpoints can use multi-field formulas', {
+  df = data.frame(x = 1:3, x1 = 2:4, y = 3:5, y1 = 4:6, unused = 0)
+  p = g2(df)
+  explicit = p |> mark_link() |>
+    encode(x = c('x', 'x1'), y = c('y', 'y1'))
+  piped = p |> mark_link() |> encode(x = ~ x + x1, y = ~ y + y1)
+  inline = p + mark_link(x = ~ x + x1, y = ~ y + y1)
+  (build_config(piped) %==% build_config(explicit))
+  (build_config(inline) %==% build_config(explicit))
+  (sort(names(build_config(inline)$data$value)) %==% c('x', 'x1', 'y', 'y1'))
+})
+
+assert('link marks get a default stroke unless color is mapped', {
+  df = data.frame(
+    x = 1:3, y = 3:5, xend = 2:4, yend = 4:6, group = c('a', 'b', 'a')
+  )
+  p = g2(df, y ~ x) |> mark_link(x = ~ x + xend, y = ~ y + yend)
+  (build_config(p)$children[[1]]$style$stroke %==% '#1783FF')
+  (build_config(p |> style_mark(lineWidth = 2))$children[[1]]$style$stroke %==%
+    '#1783FF')
+  (build_config(p |> style_mark(stroke = 'red'))$children[[1]]$style$stroke %==%
+    'red')
+  mapped = g2(df, y ~ x, color = ~ group) |>
+    mark_link(x = ~ x + xend, y = ~ y + yend)
+  (is.null(build_config(mapped)$children[[1]]$style$stroke))
+})
+
+assert('density formula mappings behave like encode()', {
+  p = g2(iris)
+  expected = p |> mark_density() |>
+    encode(x = ~ Sepal.Width, color = ~ Species)
+  (build_config(p |> mark_density(~ Sepal.Width, color = ~ Species)) %==%
+     build_config(expected))
+  (build_config(p + mark_density(x = ~ Sepal.Width, color = ~ Species)) %==%
+     build_config(expected))
+  p = g2(iris, ~ Sepal.Length)
+  (build_config(p |> mark_density(~ Sepal.Width)) %==%
+     build_config(p |> mark_density() |> encode(x = ~ Sepal.Width)))
+})
+
 assert('reference positions work with pipes and deferred modifiers', {
   p = g2(mtcars, hp ~ mpg) |> mark_point()
   line = p |> mark_line_y(150, y = 10, width = 300)

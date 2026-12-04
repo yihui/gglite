@@ -81,7 +81,7 @@ mark_box(chart = NULL, ...)
 
 mark_boxplot(chart = NULL, ...)
 
-mark_beeswarm(chart, ...)
+mark_beeswarm(chart = NULL, ...)
 
 mark_density(chart = NULL, ...)
 
@@ -126,11 +126,16 @@ mark_partition(chart = NULL, ...)
 \code{transform}, \code{style}, \code{animate}, \code{labels}, \code{tooltip}, \code{axis}, \code{legend}.
 When \code{data} is a data frame, only columns referenced by the chart or
 mark-level encodings are kept. Wrap it in \code{\link[=I]{I()}} to preserve all columns.
+An unnamed formula such as \code{y ~ x} or \code{~ x} sets mark-level encodings,
+like \code{\link[=g2]{g2()}}. Named one-sided formulas such as \code{color = ~ group} also
+specify encodings; other named values remain mark options. Use \code{encode}
+or \code{\link[=encode]{encode()}} for non-formula encodings. Do not specify the same channel
+more than once. Faceting belongs on the chart, not in a mark formula.
 For reference lines, ranges, connectors, and gauges, unnamed arguments
-can specify positions or gauge data directly. Named options, including
-\code{x} and \code{y}, are passed to G2. Unnamed values cannot be combined with
-\code{data}, and unnamed positions cannot be combined with conflicting
-encodings.}
+can specify positions or gauge data directly. Named non-formula options,
+including \code{x} and \code{y}, are passed to G2. Unnamed values cannot be
+combined with \code{data}, and unnamed positions cannot be combined with
+conflicting encodings.}
 }
 \value{
 The modified \code{g2} object.
@@ -142,7 +147,7 @@ specific \verb{mark_*()} wrappers for convenience.
 \details{
 \code{mark_interval()}: Add an interval mark for bar and column charts.
 
-\code{mark_line()}: Add a line mark (connects points sorted by x).
+\code{mark_line()}: Connect x/y points in data order.
 
 \code{mark_point()}: Add a point mark (scatter plot).
 
@@ -156,15 +161,16 @@ and calendar charts.
 
 \code{mark_text()}: Place text labels at data coordinates.
 
-\code{mark_path()}: Connect points in data order (unlike line, which
-sorts by x).
+\code{mark_path()}: Draw SVG-like paths from the \code{d} aesthetic, one per
+row. Use \code{mark_line()} to connect x/y points.
 
 \code{mark_polygon()}: Draw filled polygon shapes.
 
 \code{mark_image()}: Place images at data coordinates. Requires an
 \code{src} encoding for image URLs.
 
-\code{mark_link()}: Draw links (lines) between pairs of points.
+\code{mark_link()}: Draw links (lines) between pairs of points, using the
+default G2 color unless a color encoding or stroke is specified.
 
 \code{mark_line_x()}: Draw a vertical reference line at a given x
 position. An unnamed argument specifies the position directly.
@@ -199,8 +205,9 @@ distributions within categories.
 density estimation (KDE). When the chart has a numeric \code{x} aesthetic, the
 KDE transform and encodings are configured automatically: the density is
 computed for the \code{x} column, and if \code{color} is also mapped, separate
-density curves are drawn for each group. Explicit \code{data}/\code{encode} in \code{...}
-bypass this auto-configuration.
+density curves are drawn for each group. Formula mappings in \code{...} work
+like \code{\link[=encode]{encode()}}; explicit \code{data}/\code{encode} options bypass this
+auto-configuration.
 
 \code{mark_heatmap()}: A composite mark for rendering heatmaps from
 point data.
@@ -273,6 +280,7 @@ p |> mark_line()
 
 # Scatter plot
 g2(mtcars, hp ~ mpg, color = ~ cyl) |> mark_point()
+g2(mtcars) + mark_point(hp ~ mpg, color = ~ cyl)
 
 # Area chart
 p |> mark_area()
@@ -290,13 +298,26 @@ g2(df, y ~ x, color = ~ value) |> mark_cell()
 df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 g2(df, y ~ x) |>
   mark_interval() |>
-  mark_text() |> encode(text = ~ y)
+  mark_text(text = ~ y)
 
-# Spiral path (points connected in data order)
-n = 100
-t = seq(0, 4 * pi, length.out = n)
-df = data.frame(x = t * cos(t), y = t * sin(t))
-g2(df, y ~ x) |> mark_path()
+# Generate a flower from several SVG paths
+cx = 200
+cy = 200
+angles = seq(0, 2 * pi, length.out = 7)[-7]
+d = vapply(angles, function(a) {
+  tip = c(cx + 150 * cos(a), cy + 150 * sin(a))
+  c1 = c(cx + 85 * cos(a - 0.4), cy + 85 * sin(a - 0.4))
+  c2 = c(cx + 85 * cos(a + 0.4), cy + 85 * sin(a + 0.4))
+  sprintf(
+    'M \%.0f \%.0f Q \%.0f \%.0f \%.0f \%.0f Q \%.0f \%.0f \%.0f \%.0f Z',
+    cx, cy, c1[1], c1[2], tip[1], tip[2], c2[1], c2[2], cx, cy
+  )
+}, character(1))
+df = data.frame(d = d, petal = LETTERS[seq_along(d)])
+g2(df) |>
+  mark_path(d = ~ d, color = ~ petal) |>
+  scale_color(palette = 'category10') |>
+  style_mark(stroke = 'white', lineWidth = 2)
 
 # Triangle polygon
 df = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
@@ -308,10 +329,12 @@ g2(df, y ~ x) |>
   mark_image() |>
   style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
 
-# Link mark connecting pairs of points
-df = data.frame(x = c(0, 1), y = c(0, 0), x1 = c(1, 2), y1 = c(1, 1))
-g2(df) |>
-  mark_link() |> encode(x = c('x', 'x1'), y = c('y', 'y1'))
+# Link mark with the same data structure as ggplot2::geom_segment()
+df = data.frame(
+  x = c(1, 2, 3), y = c(1, 3, 2), xend = c(2, 3, 4), yend = c(3, 2, 4)
+)
+g2(df, y ~ x) |>
+  mark_link(x = ~ x + xend, y = ~ y + yend)
 
 # Scatter plot with reference lines and shaded regions
 p = g2(mtcars, hp ~ mpg) |> mark_point()
@@ -349,11 +372,10 @@ df = data.frame(
   source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
   value = c(5, 3, 2)
 )
-g2(df) |> mark_sankey() |>
-  encode(source = ~ source, target = ~ target, value = ~ value) |>
+g2(df) |>
+  mark_sankey(source = ~ source, target = ~ target, value = ~ value) |>
   layout_mark(nodeAlign = 'center')
-g2(df) |> mark_chord() |>
-  encode(source = ~ source, target = ~ target, value = ~ value)
+g2(df) |> mark_chord(source = ~ source, target = ~ target, value = ~ value)
 
 # Treemap and circle packing
 tree_data = list(
@@ -363,17 +385,16 @@ tree_data = list(
     list(name = 'C', value = 15)
   )
 )
-g2() |> mark_treemap(data = list(value = tree_data)) |> encode(value = ~ value)
-g2() |> mark_pack(data = list(value = tree_data)) |>
-  encode(value = ~ value, color = ~ name)
+g2() |> mark_treemap(data = list(value = tree_data), value = ~ value)
+g2() |>
+  mark_pack(data = list(value = tree_data), value = ~ value)
 
 # Word cloud
 df = data.frame(
   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart'),
   value = c(30, 25, 20, 15, 10, 5)
 )
-g2(df) |>
-  mark_word_cloud() |> encode(text = ~ text, value = ~ value, color = ~ text)
+g2(df) |> mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 g2() |> mark_gauge(0.6)
 g2() |> mark_gauge(list(target = 120, total = 400, name = 'score'))
 
@@ -387,6 +408,5 @@ tree = list(name = 'root', children = list(
   )),
   list(name = 'B', value = 20)
 ))
-g2() |> mark_sunburst(data = list(value = list(tree))) |>
-  encode(value = ~ value)
+g2() |> mark_sunburst(data = list(value = list(tree)), value = ~ value)
 }

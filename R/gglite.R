@@ -126,6 +126,8 @@ check_chart = function(fn, chart, args) {
 #'   \item{`y ~ x | z1 + z2`}{Facets by `z1` (columns) and `z2` (rows).}
 #'   \item{`color = ~ var`}{Maps the `color` channel to `var` (one-sided
 #'     formula in a named argument). Works for any aesthetic channel.}
+#'   \item{`x = ~ x1 + x2`}{Maps multiple fields to a channel, for example
+#'     the endpoints of a link.}
 #' }
 #'
 #' @param data A data frame, a `ts`/`mts` time series object, or `NULL`. Time
@@ -279,7 +281,8 @@ canvas = function(
 #'
 #' @param chart A `g2` object.
 #' @param ... Named mappings as `name = ~column` formulas or character strings,
-#'   e.g., `x = ~ col1, color = ~ col2`.
+#'   e.g., `x = ~ col1, color = ~ col2`. Use `x = ~ col1 + col2` to map
+#'   multiple fields to a channel.
 #' @return The modified `g2` object.
 #' @export
 #' @examples
