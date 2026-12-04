@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.36</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.37</small>
 <a href="../articles.html">Articles</a>
 <a href="../examples.html">Examples</a>
 <a href="../manual.html">Manual</a>
@@ -36,6 +36,7 @@
 <li><a href="#sec:description">Description</a></li>
 <li><a href="#sec:usage">Usage</a></li>
 <li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:details">Details</a></li>
 <li><a href="#sec:value">Value</a></li>
 <li><a href="#sec:examples">Examples</a></li>
 </ul>
@@ -61,12 +62,39 @@ by its options; or named lists for the phases. Set to <code>FALSE</code> to disa
 animation entirely.</p>
 </td></tr>
 </table>
+<h2 id="sec:details" class="unnumbered">Details</h2>
+<p>Built-in animation types for the <code>type</code> option include:
+</p>
+<ul>
+<li> <p><code>fadeIn</code>, <code>fadeOut</code>: fade marks in or out.
+</p>
+</li>
+<li> <p><code>scaleInX</code>, <code>scaleInY</code>, <code>scaleOutX</code>, <code>scaleOutY</code>: scale individual marks
+along the x or y direction.
+</p>
+</li>
+<li> <p><code>growInX</code>, <code>growInY</code>: reveal marks along the x or y direction.
+</p>
+</li>
+<li> <p><code>zoomIn</code>, <code>zoomOut</code>: zoom marks in or out.
+</p>
+</li>
+<li> <p><code>waveIn</code>: reveal marks with a wave effect.
+</p>
+</li>
+<li> <p><code>pathIn</code>: reveal a path by drawing its stroke.
+</p>
+</li>
+<li> <p><code>morphing</code>: transition between shapes.
+</p>
+</li></ul>
 <h2 id="sec:value" class="unnumbered">Value</h2>
 <p>The modified <code>g2</code> object.
 </p>
 <h2 id="sec:examples" class="unnumbered">Examples</h2>
-<pre><code class="language-r"># Fade-in animation on bars
-g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x) |&gt;
+<pre><code class="language-r">p = g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x)
+# Fade-in animation on bars
+p |&gt;
   animate('enter', type = 'fadeIn', duration = 1000) |&gt;
   animate('exit', type = 'fadeOut')
 </code></pre>
@@ -110,8 +138,7 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Wave-in animation
-g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x) |&gt;
-  animate('enter', type = 'waveIn', duration = 800)
+p |&gt; animate('enter', type = 'waveIn', duration = 800)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -148,8 +175,7 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Disable animation
-g2(mtcars, hp ~ mpg) |&gt;
-  animate(FALSE)
+p |&gt; animate(FALSE)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -163,19 +189,16 @@ chart.options({
   "data": {
     "type": "column",
     "value": {
-      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
-      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+      "x": ["A", "B", "C"],
+      "y": [3, 7, 2]
     }
   },
   "children": [
     {
-      "type": "point",
+      "type": "interval",
       "encode": {
-        "y": "hp",
-        "x": "mpg"
-      },
-      "style": {
-        "shape": "point"
+        "y": "y",
+        "x": "x"
       },
       "animate": false
     }

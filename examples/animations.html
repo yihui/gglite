@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.36</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.37</small>
 <a href="../articles.html">Articles</a>
 <a href="../examples.html">Examples</a>
 <a href="../manual.html">Manual</a>
@@ -36,13 +36,23 @@
 <ul class="numbered">
 <li><a href="#sec:fade-in-animation"><span class="section-number main-number">1</span> Fade-in Animation</a></li>
 <li><a href="#sec:wave-in-animation"><span class="section-number main-number">2</span> Wave-in Animation</a></li>
-<li><a href="#sec:grow-in-y-animation"><span class="section-number main-number">3</span> Grow-in-Y Animation</a></li>
-<li><a href="#sec:scale-in-x-animation"><span class="section-number main-number">4</span> Scale-in-X Animation</a></li>
-<li><a href="#sec:scale-in-y-animation"><span class="section-number main-number">5</span> Scale-in-Y Animation</a></li>
-<li><a href="#sec:zoom-in-animation"><span class="section-number main-number">6</span> Zoom-in Animation</a></li>
-<li><a href="#sec:custom-duration-and-delay"><span class="section-number main-number">7</span> Custom Duration and Delay</a></li>
-<li><a href="#sec:disable-animation"><span class="section-number main-number">8</span> Disable Animation</a></li>
-<li><a href="#sec:animation-on-a-line-chart"><span class="section-number main-number">9</span> Animation on a line chart</a></li>
+<li><a href="#sec:grow-in-x-animation"><span class="section-number main-number">3</span> Grow-in-X Animation</a></li>
+<li><a href="#sec:grow-in-y-animation"><span class="section-number main-number">4</span> Grow-in-Y Animation</a></li>
+<li><a href="#sec:scale-in-x-animation"><span class="section-number main-number">5</span> Scale-in-X Animation</a></li>
+<li><a href="#sec:scale-in-y-animation"><span class="section-number main-number">6</span> Scale-in-Y Animation</a></li>
+<li><a href="#sec:zoom-in-animation"><span class="section-number main-number">7</span> Zoom-in Animation</a></li>
+<li><a href="#sec:path-in-animation"><span class="section-number main-number">8</span> Path-in Animation</a></li>
+<li><a href="#sec:exit-animations"><span class="section-number main-number">9</span> Exit Animations</a>
+<ul>
+<li><a href="#sec:fade-out"><span class="section-number">9.1</span> Fade-out</a></li>
+<li><a href="#sec:scale-out-x"><span class="section-number">9.2</span> Scale-out-X</a></li>
+<li><a href="#sec:scale-out-y"><span class="section-number">9.3</span> Scale-out-Y</a></li>
+<li><a href="#sec:zoom-out"><span class="section-number">9.4</span> Zoom-out</a></li>
+</ul>
+</li>
+<li><a href="#sec:morphing-animation"><span class="section-number main-number">10</span> Morphing Animation</a></li>
+<li><a href="#sec:custom-duration-and-delay"><span class="section-number main-number">11</span> Custom Duration and Delay</a></li>
+<li><a href="#sec:disable-animation"><span class="section-number main-number">12</span> Disable Animation</a></li>
 </ul>
 </nav>
 <pre><code class="language-r">library(gglite)
@@ -145,7 +155,50 @@ new IntersectionObserver((entries, obs) => {
   }
 }, { threshold: 0.5 }).observe(el);
 </script>
-<h2 id="sec:grow-in-y-animation"><span class="section-number main-number">3</span> Grow-in-Y Animation</h2>
+<h2 id="sec:grow-in-x-animation"><span class="section-number main-number">3</span> Grow-in-X Animation</h2>
+<pre><code class="language-r">p |&gt; animate('enter', type = 'growInX', duration = 2000)
+</code></pre>
+<div data-gglite-container style="min-height:480px;"></div>
+<script type="module">
+const spec = {
+  "data": {
+    "type": "column",
+    "value": {
+      "x": ["A", "B", "C"],
+      "y": [3, 7, 2]
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      },
+      "animate": {
+        "enter": {
+          "type": "growInX",
+          "duration": 2000
+        }
+      }
+    }
+  ]
+};
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options(spec);
+new IntersectionObserver((entries, obs) => {
+  if (entries[0].isIntersecting) {
+    chart.render();
+    obs.disconnect();
+  }
+}, { threshold: 0.5 }).observe(el);
+</script>
+<h2 id="sec:grow-in-y-animation"><span class="section-number main-number">4</span> Grow-in-Y Animation</h2>
 <pre><code class="language-r">p |&gt; animate('enter', type = 'growInY', duration = 2000)
 </code></pre>
 <div data-gglite-container style="min-height:480px;"></div>
@@ -188,7 +241,7 @@ new IntersectionObserver((entries, obs) => {
   }
 }, { threshold: 0.5 }).observe(el);
 </script>
-<h2 id="sec:scale-in-x-animation"><span class="section-number main-number">4</span> Scale-in-X Animation</h2>
+<h2 id="sec:scale-in-x-animation"><span class="section-number main-number">5</span> Scale-in-X Animation</h2>
 <pre><code class="language-r">p |&gt; animate('enter', type = 'scaleInX', duration = 1600)
 </code></pre>
 <div data-gglite-container style="min-height:480px;"></div>
@@ -231,7 +284,7 @@ new IntersectionObserver((entries, obs) => {
   }
 }, { threshold: 0.5 }).observe(el);
 </script>
-<h2 id="sec:scale-in-y-animation"><span class="section-number main-number">5</span> Scale-in-Y Animation</h2>
+<h2 id="sec:scale-in-y-animation"><span class="section-number main-number">6</span> Scale-in-Y Animation</h2>
 <pre><code class="language-r">p |&gt; animate('enter', type = 'scaleInY', duration = 1600)
 </code></pre>
 <div data-gglite-container style="min-height:480px;"></div>
@@ -274,7 +327,7 @@ new IntersectionObserver((entries, obs) => {
   }
 }, { threshold: 0.5 }).observe(el);
 </script>
-<h2 id="sec:zoom-in-animation"><span class="section-number main-number">6</span> Zoom-in Animation</h2>
+<h2 id="sec:zoom-in-animation"><span class="section-number main-number">7</span> Zoom-in Animation</h2>
 <pre><code class="language-r">pm = g2(mtcars, hp ~ mpg)
 pm |&gt; animate('enter', type = 'zoomIn', duration = 1200)
 </code></pre>
@@ -321,7 +374,427 @@ new IntersectionObserver((entries, obs) => {
   }
 }, { threshold: 0.5 }).observe(el);
 </script>
-<h2 id="sec:custom-duration-and-delay"><span class="section-number main-number">7</span> Custom Duration and Delay</h2>
+<h2 id="sec:path-in-animation"><span class="section-number main-number">8</span> Path-in Animation</h2>
+<pre><code class="language-r">line_data = data.frame(x = 1:10, y = c(3, 1, 4, 1, 5, 9, 2, 6, 5, 3))
+pl = g2(line_data, y ~ x) |&gt; mark_line()
+pl |&gt; animate('enter', type = 'pathIn', duration = 2000)
+</code></pre>
+<div data-gglite-container style="min-height:480px;"></div>
+<script type="module">
+const spec = {
+  "data": {
+    "type": "column",
+    "value": {
+      "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "y": [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]
+    }
+  },
+  "children": [
+    {
+      "type": "line",
+      "encode": {
+        "y": "y",
+        "x": "x"
+      },
+      "animate": {
+        "enter": {
+          "type": "pathIn",
+          "duration": 2000
+        }
+      }
+    }
+  ]
+};
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options(spec);
+new IntersectionObserver((entries, obs) => {
+  if (entries[0].isIntersecting) {
+    chart.render();
+    obs.disconnect();
+  }
+}, { threshold: 0.5 }).observe(el);
+</script>
+<h2 id="sec:exit-animations"><span class="section-number main-number">9</span> Exit Animations</h2>
+<p>G2’s <code>timingKeyframe</code> composition switches between marks in sequence. Here the
+second mark has fewer rows, so the missing bar exits. <code>key</code> associates bars
+across the two frames. The animation repeats 100 times, alternating direction.</p>
+<pre><code class="language-r">exit_demo = function(type) {
+  g2() |&gt;
+    mark_interval(y ~ x, data = df, key = ~ x) |&gt;
+    animate('exit', type = type, duration = 1200) |&gt;
+    mark_interval(y ~ x, data = df[-3, ], key = ~ x) |&gt;
+    animate('exit', type = type, duration = 1200) |&gt;
+    canvas(type = 'timingKeyframe', duration = 1200,
+           direction = 'alternate', iterationCount = 100)
+}
+</code></pre>
+<h3 id="sec:fade-out"><span class="section-number">9.1</span> Fade-out</h3>
+<pre><code class="language-r">exit_demo('fadeOut')
+</code></pre>
+<div data-gglite-container style="min-height:480px;"></div>
+<script type="module">
+const spec = {
+  "children": [
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B", "C"],
+          "y": [3, 7, 2]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "exit": {
+          "type": "fadeOut",
+          "duration": 1200
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B"],
+          "y": [3, 7]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "exit": {
+          "type": "fadeOut",
+          "duration": 1200
+        }
+      }
+    }
+  ],
+  "type": "timingKeyframe",
+  "duration": 1200,
+  "direction": "alternate",
+  "iterationCount": 100
+};
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "height": 480,
+  "autoFit": true,
+  "container": el
+});
+chart.options(spec);
+new IntersectionObserver((entries, obs) => {
+  if (entries[0].isIntersecting) {
+    chart.render();
+    obs.disconnect();
+  }
+}, { threshold: 0.5 }).observe(el);
+</script>
+<h3 id="sec:scale-out-x"><span class="section-number">9.2</span> Scale-out-X</h3>
+<pre><code class="language-r">exit_demo('scaleOutX')
+</code></pre>
+<div data-gglite-container style="min-height:480px;"></div>
+<script type="module">
+const spec = {
+  "children": [
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B", "C"],
+          "y": [3, 7, 2]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "exit": {
+          "type": "scaleOutX",
+          "duration": 1200
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B"],
+          "y": [3, 7]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "exit": {
+          "type": "scaleOutX",
+          "duration": 1200
+        }
+      }
+    }
+  ],
+  "type": "timingKeyframe",
+  "duration": 1200,
+  "direction": "alternate",
+  "iterationCount": 100
+};
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "height": 480,
+  "autoFit": true,
+  "container": el
+});
+chart.options(spec);
+new IntersectionObserver((entries, obs) => {
+  if (entries[0].isIntersecting) {
+    chart.render();
+    obs.disconnect();
+  }
+}, { threshold: 0.5 }).observe(el);
+</script>
+<h3 id="sec:scale-out-y"><span class="section-number">9.3</span> Scale-out-Y</h3>
+<pre><code class="language-r">exit_demo('scaleOutY')
+</code></pre>
+<div data-gglite-container style="min-height:480px;"></div>
+<script type="module">
+const spec = {
+  "children": [
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B", "C"],
+          "y": [3, 7, 2]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "exit": {
+          "type": "scaleOutY",
+          "duration": 1200
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B"],
+          "y": [3, 7]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "exit": {
+          "type": "scaleOutY",
+          "duration": 1200
+        }
+      }
+    }
+  ],
+  "type": "timingKeyframe",
+  "duration": 1200,
+  "direction": "alternate",
+  "iterationCount": 100
+};
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "height": 480,
+  "autoFit": true,
+  "container": el
+});
+chart.options(spec);
+new IntersectionObserver((entries, obs) => {
+  if (entries[0].isIntersecting) {
+    chart.render();
+    obs.disconnect();
+  }
+}, { threshold: 0.5 }).observe(el);
+</script>
+<h3 id="sec:zoom-out"><span class="section-number">9.4</span> Zoom-out</h3>
+<pre><code class="language-r">exit_demo('zoomOut')
+</code></pre>
+<div data-gglite-container style="min-height:480px;"></div>
+<script type="module">
+const spec = {
+  "children": [
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B", "C"],
+          "y": [3, 7, 2]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "exit": {
+          "type": "zoomOut",
+          "duration": 1200
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B"],
+          "y": [3, 7]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "exit": {
+          "type": "zoomOut",
+          "duration": 1200
+        }
+      }
+    }
+  ],
+  "type": "timingKeyframe",
+  "duration": 1200,
+  "direction": "alternate",
+  "iterationCount": 100
+};
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "height": 480,
+  "autoFit": true,
+  "container": el
+});
+chart.options(spec);
+new IntersectionObserver((entries, obs) => {
+  if (entries[0].isIntersecting) {
+    chart.render();
+    obs.disconnect();
+  }
+}, { threshold: 0.5 }).observe(el);
+</script>
+<h2 id="sec:morphing-animation"><span class="section-number main-number">10</span> Morphing Animation</h2>
+<p>The same keyframe composition can switch between different mark types for the
+same data. Matching <code>key</code> values let G2 morph each bar into a point and back.</p>
+<pre><code class="language-r">g2() |&gt;
+  mark_interval(y ~ x, data = df, key = ~ x) |&gt;
+  animate('update', type = 'morphing', duration = 1200) |&gt;
+  mark_point(y ~ x, data = df, key = ~ x) |&gt;
+  animate('update', type = 'morphing', duration = 1200) |&gt;
+  canvas(type = 'timingKeyframe', duration = 1200,
+         direction = 'alternate', iterationCount = 100)
+</code></pre>
+<div data-gglite-container style="min-height:480px;"></div>
+<script type="module">
+const spec = {
+  "children": [
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B", "C"],
+          "y": [3, 7, 2]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "update": {
+          "type": "morphing",
+          "duration": 1200
+        }
+      }
+    },
+    {
+      "type": "point",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B", "C"],
+          "y": [3, 7, 2]
+        }
+      },
+      "style": {
+        "shape": "point"
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      },
+      "animate": {
+        "update": {
+          "type": "morphing",
+          "duration": 1200
+        }
+      }
+    }
+  ],
+  "type": "timingKeyframe",
+  "duration": 1200,
+  "direction": "alternate",
+  "iterationCount": 100
+};
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "height": 480,
+  "autoFit": true,
+  "container": el
+});
+chart.options(spec);
+new IntersectionObserver((entries, obs) => {
+  if (entries[0].isIntersecting) {
+    chart.render();
+    obs.disconnect();
+  }
+}, { threshold: 0.5 }).observe(el);
+</script>
+<h2 id="sec:custom-duration-and-delay"><span class="section-number main-number">11</span> Custom Duration and Delay</h2>
 <pre><code class="language-r">p |&gt; animate('enter', type = 'fadeIn', duration = 3000, delay = 1000)
 </code></pre>
 <div data-gglite-container style="min-height:480px;"></div>
@@ -365,7 +838,7 @@ new IntersectionObserver((entries, obs) => {
   }
 }, { threshold: 0.5 }).observe(el);
 </script>
-<h2 id="sec:disable-animation"><span class="section-number main-number">8</span> Disable Animation</h2>
+<h2 id="sec:disable-animation"><span class="section-number main-number">12</span> Disable Animation</h2>
 <pre><code class="language-r">pm |&gt; animate(FALSE)
 </code></pre>
 <div data-gglite-container style="min-height:480px;"></div>
@@ -389,52 +862,6 @@ const spec = {
         "shape": "point"
       },
       "animate": false
-    }
-  ]
-};
-const el = document.querySelector("[data-gglite-container]");
-el.removeAttribute("data-gglite-container");
-const chart = new G2.Chart({
-  "autoFit": true,
-  "container": el
-});
-chart.options(spec);
-new IntersectionObserver((entries, obs) => {
-  if (entries[0].isIntersecting) {
-    chart.render();
-    obs.disconnect();
-  }
-}, { threshold: 0.5 }).observe(el);
-</script>
-<h2 id="sec:animation-on-a-line-chart"><span class="section-number main-number">9</span> Animation on a line chart</h2>
-<pre><code class="language-r">df = data.frame(x = 1:10, y = c(3, 1, 4, 1, 5, 9, 2, 6, 5, 3))
-g2(df, y ~ x) |&gt;
-  mark_line() |&gt;
-  animate('enter', type = 'fadeIn', duration = 2000)
-</code></pre>
-<div data-gglite-container style="min-height:480px;"></div>
-<script type="module">
-const spec = {
-  "data": {
-    "type": "column",
-    "value": {
-      "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-      "y": [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]
-    }
-  },
-  "children": [
-    {
-      "type": "line",
-      "encode": {
-        "y": "y",
-        "x": "x"
-      },
-      "animate": {
-        "enter": {
-          "type": "fadeIn",
-          "duration": 2000
-        }
-      }
     }
   ]
 };
