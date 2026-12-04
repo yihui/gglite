@@ -273,11 +273,10 @@ df = data.frame(
 g2(df, y ~ x, color = ~ color) |>
   mark_interval() |> transform('stackY')
 
-# Spiral from x/y coordinates
-n = 100
-t = seq(0, 4 * pi, length.out = n)
-df = data.frame(x = t * cos(t), y = t * sin(t))
-g2(df, y ~ x) |> mark_line()
+# Line and area chart
+df = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
+p = g2(df, y ~ x)
+p |> mark_line()
 
 # Scatter plot
 g2(mtcars, hp ~ mpg, color = ~ cyl) |> mark_point()

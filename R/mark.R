@@ -93,11 +93,10 @@ mark_interval = function(chart = NULL, ...) mark_(chart, 'interval', ...)
 #' @export
 #' @examples
 #'
-#' # Spiral from x/y coordinates
-#' n = 100
-#' t = seq(0, 4 * pi, length.out = n)
-#' df = data.frame(x = t * cos(t), y = t * sin(t))
-#' g2(df, y ~ x) |> mark_line()
+#' # Line and area chart
+#' df = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
+#' p = g2(df, y ~ x)
+#' p |> mark_line()
 mark_line = function(chart = NULL, ...) mark_(chart, 'line', ...)
 
 #' @details `mark_point()`: Add a point mark (scatter plot).
