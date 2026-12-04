@@ -129,7 +129,7 @@ g2(df, y ~ x, color = ~ value) |> mark_cell()
 df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 g2(df, y ~ x) |>
   mark_interval() |>
-  mark_text() |> encode(text = ~ y)
+  mark_text(text = ~ y)
 ```
 
 ## Path
@@ -160,8 +160,7 @@ vertex coordinates for each polygon.
 df = data.frame(group = c('triangle', 'square'))
 df$x = list(c(0, 1, 0.5), c(2, 3, 3, 2))
 df$y = list(c(0, 0, 1), c(0, 0, 1, 1))
-g2(df, color = ~ group) |>
-  mark_polygon() |> encode(x = ~ x, y = ~ y)
+g2(df, color = ~ group) |> mark_polygon(y ~ x)
 ```
 
 ## Link
@@ -172,7 +171,7 @@ df = data.frame(
   x1 = c('B', 'C', 'D'), y1 = c(3, 1, 4)
 )
 g2(df) |>
-  mark_link() |> encode(x = c('x', 'x1'), y = c('y', 'y1')) |>
+  mark_link(encode = list(x = c('x', 'x1'), y = c('y', 'y1'))) |>
   style_mark(stroke = 'steelblue', lineWidth = 2)
 ```
 
@@ -289,7 +288,7 @@ df = data.frame(
   )
 )
 g2(df, y ~ x) |>
-  mark_image() |> encode(src = ~ url) |>
+  mark_image(src = ~ url) |>
   style_mark(width = 30, height = 30)
 ```
 
@@ -300,8 +299,7 @@ df = data.frame(
   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart', 'Vis', 'Stats'),
   value = c(30, 25, 20, 18, 15, 12, 10, 8)
 )
-g2(df) |>
-  mark_word_cloud() |> encode(text = ~ text, value = ~ value, color = ~ text)
+g2(df) |> mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 ```
 
 ## Sankey
@@ -314,7 +312,7 @@ df = data.frame(
   value = c(25, 10, 15, 20, 20, 5, 10)
 )
 g2(df) |>
-  mark_sankey() |> encode(source = ~ source, target = ~ target, value = ~ value) |>
+  mark_sankey(source = ~ source, target = ~ target, value = ~ value) |>
   layout_mark(nodeAlign = 'center', nodePadding = 0.03)
 ```
 
@@ -326,8 +324,7 @@ df = data.frame(
   target = c('B', 'C', 'D', 'C', 'D', 'D'),
   value = c(5, 3, 2, 4, 1, 3)
 )
-g2(df) |> mark_chord() |>
-  encode(source = ~ source, target = ~ target, value = ~ value)
+g2(df) |> mark_chord(source = ~ source, target = ~ target, value = ~ value)
 ```
 
 ## Treemap
@@ -351,15 +348,15 @@ tree_data = list(
     ))
   )
 )
-g2() |> mark_treemap(data = list(value = tree_data)) |> encode(value = ~ value)
+g2() |> mark_treemap(data = list(value = tree_data), value = ~ value)
 ```
 
 ## Pack (Circle Packing)
 
 ```{r}
 g2() |>
-  mark_pack(data = list(value = tree_data), legend = FALSE) |>
-  encode(value = ~ value, color = ~ depth) |>
+  mark_pack(data = list(value = tree_data), legend = FALSE,
+            value = ~ value, color = ~ depth) |>
   style_mark(labelText = js(
     '(d) => d.r >= 10 && d.height === 0 ? d.data.name : ""'
   ))
@@ -420,7 +417,6 @@ g2(iris, ~ Sepal.Width, color = ~ Species) |> mark_density()
 
 ```{r}
 g2() |>
-  mark_sunburst(data = list(value = list(tree_data))) |>
-  encode(value = ~ value) |>
+  mark_sunburst(data = list(value = list(tree_data)), value = ~ value) |>
   style_mark(inset = 0.5)
 ```

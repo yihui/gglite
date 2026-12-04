@@ -15,10 +15,10 @@
 #'   or [encode()] for non-formula encodings. Do not specify the same channel
 #'   more than once. Faceting belongs on the chart, not in a mark formula.
 #'   For reference lines, ranges, connectors, and gauges, unnamed arguments
-#'   can specify positions or gauge data directly. Named options, including
-#'   `x` and `y`, are passed to G2. Unnamed values cannot be combined with
-#'   `data`, and unnamed positions cannot be combined with conflicting
-#'   encodings.
+#'   can specify positions or gauge data directly. Named non-formula options,
+#'   including `x` and `y`, are passed to G2. Unnamed values cannot be
+#'   combined with `data`, and unnamed positions cannot be combined with
+#'   conflicting encodings.
 #' @return The modified `g2` object.
 mark_ = function(chart = NULL, type, ...) {
   if (!missing(type) && inherits(type, 'formula') &&
@@ -155,7 +155,7 @@ mark_cell = function(chart = NULL, ...) mark_(chart, 'cell', ...)
 #' df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 #' g2(df, y ~ x) |>
 #'   mark_interval() |>
-#'   mark_text() |> encode(text = ~ y)
+#'   mark_text(text = ~ y)
 mark_text = function(chart = NULL, ...) mark_(chart, 'text', ...)
 
 #' @details `mark_path()`: Connect points in data order (unlike line, which
@@ -201,8 +201,7 @@ mark_image = function(chart = NULL, ...) mark_(chart, 'image', ...)
 #'
 #' # Link mark connecting pairs of points
 #' df = data.frame(x = c(0, 1), y = c(0, 0), x1 = c(1, 2), y1 = c(1, 1))
-#' g2(df) |>
-#'   mark_link() |> encode(x = c('x', 'x1'), y = c('y', 'y1'))
+#' g2(df) |> mark_link(encode = list(x = c('x', 'x1'), y = c('y', 'y1')))
 mark_link = function(chart = NULL, ...) mark_(chart, 'link', ...)
 
 # ---- Reference / annotation marks ----
@@ -466,8 +465,8 @@ mark_edge = function(chart = NULL, ...) mark_(chart, 'edge', ...)
 #'   source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
 #'   value = c(5, 3, 2)
 #' )
-#' g2(df) |> mark_sankey() |>
-#'   encode(source = ~ source, target = ~ target, value = ~ value) |>
+#' g2(df) |>
+#'   mark_sankey(source = ~ source, target = ~ target, value = ~ value) |>
 #'   layout_mark(nodeAlign = 'center')
 mark_sankey = function(chart = NULL, ...) mark_(chart, 'sankey', ...)
 
@@ -476,8 +475,7 @@ mark_sankey = function(chart = NULL, ...) mark_(chart, 'sankey', ...)
 #' @rdname mark_
 #' @export
 #' @examples
-#' g2(df) |> mark_chord() |>
-#'   encode(source = ~ source, target = ~ target, value = ~ value)
+#' g2(df) |> mark_chord(source = ~ source, target = ~ target, value = ~ value)
 mark_chord = function(chart = NULL, ...) mark_(chart, 'chord', ...)
 
 #' @details `mark_treemap()`: Draw a treemap layout. Data should be
@@ -495,7 +493,7 @@ mark_chord = function(chart = NULL, ...) mark_(chart, 'chord', ...)
 #'     list(name = 'C', value = 15)
 #'   )
 #' )
-#' g2() |> mark_treemap(data = list(value = tree_data)) |> encode(value = ~ value)
+#' g2() |> mark_treemap(data = list(value = tree_data), value = ~ value)
 mark_treemap = function(chart = NULL, ...) mark_(chart, 'treemap', ...)
 
 #' @details `mark_pack()`: Draw a circle packing layout. Data format is the
@@ -503,8 +501,8 @@ mark_treemap = function(chart = NULL, ...) mark_(chart, 'treemap', ...)
 #' @rdname mark_
 #' @export
 #' @examples
-#' g2() |> mark_pack(data = list(value = tree_data)) |>
-#'   encode(value = ~ value, color = ~ name)
+#' g2() |>
+#'   mark_pack(data = list(value = tree_data), value = ~ value, color = ~ name)
 mark_pack = function(chart = NULL, ...) mark_(chart, 'pack', ...)
 
 #' @details `mark_force_graph()`: Draw a force-directed graph layout.
@@ -527,8 +525,7 @@ mark_tree = function(chart = NULL, ...) mark_(chart, 'tree', ...)
 #'   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart'),
 #'   value = c(30, 25, 20, 15, 10, 5)
 #' )
-#' g2(df) |>
-#'   mark_word_cloud() |> encode(text = ~ text, value = ~ value, color = ~ text)
+#' g2(df) |> mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 mark_word_cloud = function(chart = NULL, ...) mark_(chart, 'wordCloud', ...)
 
 #' @details `mark_gauge()`: Draw a gauge (speedometer) chart. An unnamed
@@ -583,8 +580,7 @@ mark_shape = function(chart = NULL, ...) mark_(chart, 'shape', ...)
 #'   )),
 #'   list(name = 'B', value = 20)
 #' ))
-#' g2() |> mark_sunburst(data = list(value = list(tree))) |>
-#'   encode(value = ~ value)
+#' g2() |> mark_sunburst(data = list(value = list(tree)), value = ~ value)
 mark_sunburst = function(chart = NULL, ...) {
   mod = check_chart(mark_sunburst, chart, list(...))
   if (!is.null(mod)) return(mod)

@@ -132,10 +132,10 @@ specify encodings; other named values remain mark options. Use \code{encode}
 or \code{\link[=encode]{encode()}} for non-formula encodings. Do not specify the same channel
 more than once. Faceting belongs on the chart, not in a mark formula.
 For reference lines, ranges, connectors, and gauges, unnamed arguments
-can specify positions or gauge data directly. Named options, including
-\code{x} and \code{y}, are passed to G2. Unnamed values cannot be combined with
-\code{data}, and unnamed positions cannot be combined with conflicting
-encodings.}
+can specify positions or gauge data directly. Named non-formula options,
+including \code{x} and \code{y}, are passed to G2. Unnamed values cannot be
+combined with \code{data}, and unnamed positions cannot be combined with
+conflicting encodings.}
 }
 \value{
 The modified \code{g2} object.
@@ -297,7 +297,7 @@ g2(df, y ~ x, color = ~ value) |> mark_cell()
 df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
 g2(df, y ~ x) |>
   mark_interval() |>
-  mark_text() |> encode(text = ~ y)
+  mark_text(text = ~ y)
 
 # Spiral path (points connected in data order)
 n = 100
@@ -317,8 +317,7 @@ g2(df, y ~ x) |>
 
 # Link mark connecting pairs of points
 df = data.frame(x = c(0, 1), y = c(0, 0), x1 = c(1, 2), y1 = c(1, 1))
-g2(df) |>
-  mark_link() |> encode(x = c('x', 'x1'), y = c('y', 'y1'))
+g2(df) |> mark_link(encode = list(x = c('x', 'x1'), y = c('y', 'y1')))
 
 # Scatter plot with reference lines and shaded regions
 p = g2(mtcars, hp ~ mpg) |> mark_point()
@@ -356,11 +355,10 @@ df = data.frame(
   source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
   value = c(5, 3, 2)
 )
-g2(df) |> mark_sankey() |>
-  encode(source = ~ source, target = ~ target, value = ~ value) |>
+g2(df) |>
+  mark_sankey(source = ~ source, target = ~ target, value = ~ value) |>
   layout_mark(nodeAlign = 'center')
-g2(df) |> mark_chord() |>
-  encode(source = ~ source, target = ~ target, value = ~ value)
+g2(df) |> mark_chord(source = ~ source, target = ~ target, value = ~ value)
 
 # Treemap and circle packing
 tree_data = list(
@@ -370,17 +368,16 @@ tree_data = list(
     list(name = 'C', value = 15)
   )
 )
-g2() |> mark_treemap(data = list(value = tree_data)) |> encode(value = ~ value)
-g2() |> mark_pack(data = list(value = tree_data)) |>
-  encode(value = ~ value, color = ~ name)
+g2() |> mark_treemap(data = list(value = tree_data), value = ~ value)
+g2() |>
+  mark_pack(data = list(value = tree_data), value = ~ value, color = ~ name)
 
 # Word cloud
 df = data.frame(
   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart'),
   value = c(30, 25, 20, 15, 10, 5)
 )
-g2(df) |>
-  mark_word_cloud() |> encode(text = ~ text, value = ~ value, color = ~ text)
+g2(df) |> mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 g2() |> mark_gauge(0.6)
 g2() |> mark_gauge(list(target = 120, total = 400, name = 'score'))
 
@@ -394,6 +391,5 @@ tree = list(name = 'root', children = list(
   )),
   list(name = 'B', value = 20)
 ))
-g2() |> mark_sunburst(data = list(value = list(tree))) |>
-  encode(value = ~ value)
+g2() |> mark_sunburst(data = list(value = list(tree)), value = ~ value)
 }
