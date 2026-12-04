@@ -32,6 +32,8 @@
 <nav id="TOC" class="side side-left">
 <ul class="numbered">
 <li><a href="#sec:install"><span class="section-number main-number">1</span> Install</a></li>
+<li><a href="#sec:quick-start"><span class="section-number main-number">2</span> Quick start</a></li>
+<li><a href="#sec:what-you-can-build"><span class="section-number main-number">3</span> What you can build</a></li>
 <li><a href="#sec:citation">Citation</a></li>
 </ul>
 </nav>
@@ -62,25 +64,36 @@
 <a href="https://github.com/yihui/gglite/actions/workflows/litedown-site.yml"><img src="https://github.com/yihui/gglite/actions/workflows/litedown-site.yml/badge.svg" alt="Build site" /></a></p>
 <!-- badges: end -->
 </div>
-<blockquote>
-<p><strong>Experimental</strong> — this package is still under active development. The API may
-change and it has been hurting my brain badly. Feedback welcome!</p>
-</blockquote>
-<p>An R package for interactive data visualization using the <a href="https://g2.antv.antgroup.com/">AntV
-G2</a> JavaScript library, with a <a href="https://www.springer.com/gp/book/9780387245447">Grammar of
-Graphics</a>-style API inspired by
-ggplot2. The goal is to have Grammar of Graphics <em>and</em> interactivity <em>and</em> keep
-everything lightweight ({gglite} has only one R package dependency).</p>
+<p><strong>gglite</strong> is a lightweight R interface to the <a href="https://g2.antv.antgroup.com/">AntV
+G2</a> JavaScript visualization library. It brings
+a <a href="https://www.springer.com/gp/book/9780387245447">Grammar of Graphics</a>-style
+API, inspired by <strong>ggplot2</strong>, to interactive browser-based charts, with only
+one required R package dependency.</p>
 <h2 id="sec:install"><span class="section-number main-number">1</span> Install</h2>
-<p>Not on CRAN yet, but r-universe.dev is an awesome service in many ways:</p>
+<p>Install the latest development version from r-universe:</p>
 <pre><code class="language-r">install.packages('gglite', repos = 'https://yihui.r-universe.dev')
 </code></pre>
-<p>You can also try the package without installing in the package playground:
-<a href="https://pkg.yihui.org/gglite/playground/">https://pkg.yihui.org/gglite/playground/</a> (it also works on your mobile
-devices, thanks to webR). See the package site (<a href="https://pkg.yihui.org/gglite/">https://pkg.yihui.org/gglite/</a>)
-for examples and documentation.</p>
-<p>R Markdown, <a href="https://github.com/yihui/litedown">litedown</a>, Quarto, Jupyter,
-Shiny, and standalone HTML previews (in the browser) are all supported.</p>
+<h2 id="sec:quick-start"><span class="section-number main-number">2</span> Quick start</h2>
+<p>A scatterplot of penguin bill length vs depth, colored by species and faceted by
+island:</p>
+<pre><code class="language-r">library(gglite)
+
+g2(penguins, bill_len ~ bill_dep, color = ~ species) |&gt;
+  facet_rect(~ island)
+</code></pre>
+<h2 id="sec:what-you-can-build"><span class="section-number main-number">3</span> What you can build</h2>
+<p><strong>gglite</strong> includes 35+ mark types, from points, lines, and bars to heatmaps,
+Sankey diagrams, and treemaps. Customize scales, coordinate systems, themes,
+transforms, facets, and animations; add axes, legends, titles, labels, and
+tooltips. Built-in interactions include highlighting, selection, brushing, and
+filtering.</p>
+<p>Charts render in R Markdown, <a href="https://github.com/yihui/litedown"><strong>litedown</strong></a>,
+Quarto, Jupyter with the R kernel, and Shiny, or as standalone HTML for a
+browser preview.</p>
+<p>Explore examples and documentation on the
+<a href="https://pkg.yihui.org/gglite/">package site</a>, or try <strong>gglite</strong> in the
+<a href="https://pkg.yihui.org/gglite/playground/">webR playground</a> without installing
+it.</p>
 <h2 id="sec:citation" class="unnumbered">Citation</h2>
 <p>To cite the package <strong>gglite</strong> in publications, please use:</p>
 <p>Xie Y (2026). <em>gglite: Lightweight Data Visualization via the Grammar

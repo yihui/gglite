@@ -383,6 +383,29 @@ p |&gt; scale_y(domain = c(80, 220)) |&gt; canvas(clip = FALSE)
 p |&gt; scale_y(domain = c(80, 220)) |&gt; canvas(clip = TRUE)
 ```
 
+### Keyframe Animations
+
+Set `type = 'timingKeyframe'` to transition between marks in sequence. Each mark
+is a frame; matching `key` values let G2 associate elements between frames and
+animate their updates. `duration` sets the transition time for each frame,
+`direction` controls the playback order, and `iterationCount` sets how many
+times to play the sequence (use `'infinite'` to repeat indefinitely). The
+`easing` option controls the transition easing.
+
+```{r}
+key_data = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2() |&gt;
+  mark_interval(y ~ x, data = key_data, key = ~ x) |&gt;
+  mark_point(y ~ x, data = key_data, key = ~ x) |&gt;
+  canvas(type = 'timingKeyframe', duration = 1200,
+         direction = 'alternate', iterationCount = 100,
+         easing = 'ease-in-out-sine')
+```
+
+`direction` can be `'normal'`, `'reverse'`, `'alternate'`, or
+`'reverse-alternate'`. The default direction is `'normal'`, duration is
+`1000` milliseconds, and iteration count is `1`.
+
 ## WebGL for Large Datasets
 
 WebGL is GPU-accelerated and can render far more data points than Canvas or SVG

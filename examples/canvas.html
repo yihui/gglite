@@ -41,7 +41,11 @@
 <li><a href="#sec:caveat-multi-chart-documents"><span class="section-number">3.1</span> Caveat: multi-chart documents</a></li>
 </ul>
 </li>
-<li><a href="#sec:extra-options"><span class="section-number main-number">4</span> Extra Options</a></li>
+<li><a href="#sec:extra-options"><span class="section-number main-number">4</span> Extra Options</a>
+<ul>
+<li><a href="#sec:keyframe-animations"><span class="section-number">4.1</span> Keyframe Animations</a></li>
+</ul>
+</li>
 <li><a href="#sec:webgl-for-large-datasets"><span class="section-number main-number">5</span> WebGL for Large Datasets</a></li>
 </ul>
 </nav>
@@ -408,6 +412,78 @@ chart.options({
 });
 chart.render();
 </script>
+<h3 id="sec:keyframe-animations"><span class="section-number">4.1</span> Keyframe Animations</h3>
+<p>Set <code>type = 'timingKeyframe'</code> to transition between marks in sequence. Each mark
+is a frame; matching <code>key</code> values let G2 associate elements between frames and
+animate their updates. <code>duration</code> sets the transition time for each frame,
+<code>direction</code> controls the playback order, and <code>iterationCount</code> sets how many
+times to play the sequence (use <code>'infinite'</code> to repeat indefinitely). The
+<code>easing</code> option controls the transition easing.</p>
+<pre><code class="language-r">key_data = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2() |&gt;
+  mark_interval(y ~ x, data = key_data, key = ~ x) |&gt;
+  mark_point(y ~ x, data = key_data, key = ~ x) |&gt;
+  canvas(type = 'timingKeyframe', duration = 1200,
+         direction = 'alternate', iterationCount = 100,
+         easing = 'ease-in-out-sine')
+</code></pre>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "height": 480,
+  "autoFit": true,
+  "renderer": new window.G.SVG.Renderer(),
+  "container": el
+});
+chart.options({
+  "children": [
+    {
+      "type": "interval",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B", "C"],
+          "y": [3, 7, 2]
+        }
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      }
+    },
+    {
+      "type": "point",
+      "data": {
+        "type": "column",
+        "value": {
+          "x": ["A", "B", "C"],
+          "y": [3, 7, 2]
+        }
+      },
+      "style": {
+        "shape": "point"
+      },
+      "encode": {
+        "y": "y",
+        "x": "x",
+        "key": "x"
+      }
+    }
+  ],
+  "type": "timingKeyframe",
+  "duration": 1200,
+  "direction": "alternate",
+  "iterationCount": 100,
+  "easing": "ease-in-out-sine"
+});
+chart.render();
+</script>
+<p><code>direction</code> can be <code>'normal'</code>, <code>'reverse'</code>, <code>'alternate'</code>, or
+<code>'reverse-alternate'</code>. The default direction is <code>'normal'</code>, duration is
+<code>1000</code> milliseconds, and iteration count is <code>1</code>.</p>
 <h2 id="sec:webgl-for-large-datasets"><span class="section-number main-number">5</span> WebGL for Large Datasets</h2>
 <p>WebGL is GPU-accelerated and can render far more data points than Canvas or SVG
 before frame time degrades. The example below uses 200,000 flight records
