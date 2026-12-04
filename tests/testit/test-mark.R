@@ -24,13 +24,15 @@ assert('mark formulas set layer encodings with pipes and deferred modifiers', {
   point = p |> mark_point(hp ~ mpg, data = mtcars,
                            encode = list(color = 'gear'))
   layer = point$layers[[1]]
-  (layer$encode %==% list(y = 'hp', x = 'mpg', color = 'gear'))
+  (layer$encode %==% list(color = 'gear', y = 'hp', x = 'mpg'))
   (point$aesthetics %==% p$aesthetics)
-  ((p + mark_point(hp ~ mpg))$layers[[1]] %==%
-     (p |> mark_point(hp ~ mpg))$layers[[1]])
+  ((p + mark_point(hp ~ mpg, color = ~ gear))$layers[[1]] %==%
+     (p |> mark_point(hp ~ mpg) |> encode(color = ~ gear))$layers[[1]])
   ((p |> mark_line(~ mpg))$layers[[1]]$encode %==% list(x = 'mpg'))
-  ((p + mark_line(hp ~ mpg, encode = list(x = 'wt')))$layers[[1]]$encode %==%
-     list(y = 'hp', x = 'wt'))
+  (has_error(p + mark_line(hp ~ mpg, encode = list(x = 'wt'))))
+  (has_error(p |> mark_point(hp ~ mpg, x = ~ wt)))
+  (has_error(p |> mark_point(data = ~ mpg)))
+  (has_error(p |> mark_point(encode = ~ mpg)))
   ((p + mark_('point', hp ~ mpg))$layers[[1]]$encode %==%
      list(y = 'hp', x = 'mpg'))
   ((p |> mark_line_x(~ mpg, data = mtcars))$layers[[1]]$encode %==%
@@ -39,9 +41,31 @@ assert('mark formulas set layer encodings with pipes and deferred modifiers', {
      list(y = 'hp', x = 'mpg'))
   ((p + mark_beeswarm(hp ~ mpg))$layers[[1]]$encode %==%
      list(y = 'hp', x = 'mpg'))
-  ((p |> mark_density(~ mpg))$layers[[1]]$encode %==% list(x = 'mpg'))
   (has_error(p |> mark_point(hp ~ mpg | cyl)))
   (has_error(p |> mark_point(hp ~ mpg | 0)))
+})
+
+assert('named formula mappings coexist with ordinary mark options', {
+  p = g2(mtcars)
+  chart = p |> mark_point(x = ~ mpg, color = ~ cyl, y = 10, key = 'points')
+  layer = chart$layers[[1]]
+  (layer$encode %==% list(x = 'mpg', color = 'cyl'))
+  (layer$y %==% 10)
+  (layer$key %==% 'points')
+  (sort(names(build_config(chart)$data$value)) %==% c('cyl', 'mpg'))
+})
+
+assert('density formula mappings behave like encode()', {
+  p = g2(iris)
+  expected = p |> mark_density() |>
+    encode(x = ~ Sepal.Width, color = ~ Species)
+  (build_config(p |> mark_density(~ Sepal.Width, color = ~ Species)) %==%
+     build_config(expected))
+  (build_config(p + mark_density(x = ~ Sepal.Width, color = ~ Species)) %==%
+     build_config(expected))
+  p = g2(iris, ~ Sepal.Length)
+  (build_config(p |> mark_density(~ Sepal.Width)) %==%
+     build_config(p |> mark_density() |> encode(x = ~ Sepal.Width)))
 })
 
 assert('reference positions work with pipes and deferred modifiers', {

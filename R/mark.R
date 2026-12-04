@@ -10,9 +10,10 @@
 #'   When `data` is a data frame, only columns referenced by the chart or
 #'   mark-level encodings are kept. Wrap it in [I()] to preserve all columns.
 #'   An unnamed formula such as `y ~ x` or `~ x` sets mark-level encodings,
-#'   like [g2()]. Additional encodings can be supplied in `encode`; these
-#'   override mappings from the formula. Faceting belongs on the chart, not
-#'   in a mark formula.
+#'   like [g2()]. Named one-sided formulas such as `color = ~ group` also
+#'   specify encodings; other named values remain mark options. Use `encode`
+#'   or [encode()] for non-formula encodings. Do not specify the same channel
+#'   more than once. Faceting belongs on the chart, not in a mark formula.
 #'   For reference lines, ranges, connectors, and gauges, unnamed arguments
 #'   can specify positions or gauge data directly. Named options, including
 #'   `x` and `y`, are passed to G2. Unnamed values cannot be combined with
@@ -27,22 +28,44 @@ mark_ = function(chart = NULL, type, ...) {
     return(g2_mod(mark_, c(list(type, chart), list(...))))
   mod = check_chart(mark_, chart, c(if (!missing(type)) list(type), list(...)))
   if (!is.null(mod)) return(mod)
+  args = mark_mappings(list(...))
   layer = list(type = type)
-  opts = list(...)
-  nms = names(opts)
-  if (length(opts) && (is.null(nms) || !nzchar(nms[1])) &&
-      inherits(opts[[1]], 'formula')) {
-    parsed = parse_formula(opts[[1]])
-    rhs = opts[[1]][[length(opts[[1]])]]
-    if (is.call(rhs) && identical(rhs[[1]], as.name('|')))
-      stop('Faceting is not supported in mark formulas')
-    opts = opts[-1]
-    opts$encode = modifyList(parsed$aesthetics, opts$encode %||% list())
-  }
-  if (length(opts)) layer = modifyList(layer, opts)
+  if (length(args$options)) layer = modifyList(layer, args$options)
   chart$layers = c(chart$layers, list(layer))
   chart$last_op = 'mark'
+  if (length(args$mappings))
+    chart = do.call(encode, c(list(chart), args$mappings))
   chart
+}
+
+mark_mappings = function(opts) {
+  nms = names(opts)
+  if (is.null(nms)) nms = rep('', length(opts))
+  mappings = list()
+  if (length(opts) && !nzchar(nms[1]) && inherits(opts[[1]], 'formula')) {
+    f = opts[[1]]
+    rhs = f[[length(f)]]
+    if (is.call(rhs) && identical(rhs[[1]], as.name('|')))
+      stop('Faceting is not supported in mark formulas')
+    mappings = parse_formula(f)$aesthetics
+    opts = opts[-1]
+    nms = nms[-1]
+  }
+  formulas = nzchar(nms) & vapply(opts, function(x) {
+    inherits(x, 'formula') && length(x) == 2L
+  }, logical(1))
+  if (any(nms[formulas] %in% c('data', 'encode')))
+    stop('Mark data and encode options cannot be formulas')
+  named = as_vars(opts[formulas])
+  channels = c(names(mappings), names(named))
+  if (anyDuplicated(channels))
+    stop('Cannot specify the same encoding more than once')
+  mappings = c(mappings, named)
+  opts = opts[!formulas]
+  if (length(mappings) && !is.null(opts$encode) && (
+    !is.list(opts$encode) || any(channels %in% names(opts$encode))
+  )) stop('Cannot combine formula mappings with conflicting encodings')
+  list(options = opts, mappings = mappings)
 }
 
 # ---- Basic marks ----
@@ -83,7 +106,7 @@ mark_line = function(chart = NULL, ...) mark_(chart, 'line', ...)
 #'
 #' # Scatter plot
 #' g2(mtcars, hp ~ mpg, color = ~ cyl) |> mark_point()
-#' g2(mtcars) + mark_point(hp ~ mpg)
+#' g2(mtcars) + mark_point(hp ~ mpg, color = ~ cyl)
 mark_point = function(chart = NULL, ...) {
   opts = list(...)
   style = if ('style' %in% names(opts)) opts['style'] else list()
@@ -328,8 +351,9 @@ mark_beeswarm = function(chart = NULL, ...) mark_(chart, 'beeswarm', ...)
 #'   density estimation (KDE). When the chart has a numeric `x` aesthetic, the
 #'   KDE transform and encodings are configured automatically: the density is
 #'   computed for the `x` column, and if `color` is also mapped, separate
-#'   density curves are drawn for each group. Explicit `data`/`encode` in `...`
-#'   bypass this auto-configuration.
+#'   density curves are drawn for each group. Formula mappings in `...` work
+#'   like [encode()]; explicit `data`/`encode` options bypass this
+#'   auto-configuration.
 #' @rdname mark_
 #' @export
 #' @examples
@@ -339,10 +363,10 @@ mark_beeswarm = function(chart = NULL, ...) mark_(chart, 'beeswarm', ...)
 mark_density = function(chart = NULL, ...) {
   mod = check_chart(mark_density, chart, list(...))
   if (!is.null(mod)) return(mod)
-  opts = list(...)
-  chart = mark_(chart, 'density', ...)
-  if (is.null(opts$data) && is.null(chart$layers[[length(chart$layers)]]$encode) &&
-      is.data.frame(chart$data)) {
+  args = mark_mappings(list(...))
+  opts = args$options
+  chart = do.call(mark_, c(list(chart, 'density'), opts))
+  if (is.null(opts$data) && is.null(opts$encode) && is.data.frame(chart$data)) {
     n = length(chart$layers)
     attr(chart$layers[[n]], 'density_auto') =
       list(field = NULL, color = chart$aesthetics$color)
@@ -354,6 +378,8 @@ mark_density = function(chart = NULL, ...) {
       chart$aesthetics$x = NULL
     }
   }
+  if (length(args$mappings))
+    chart = do.call(encode, c(list(chart), args$mappings))
   chart
 }
 

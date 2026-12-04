@@ -127,9 +127,10 @@ mark_partition(chart = NULL, ...)
 When \code{data} is a data frame, only columns referenced by the chart or
 mark-level encodings are kept. Wrap it in \code{\link[=I]{I()}} to preserve all columns.
 An unnamed formula such as \code{y ~ x} or \code{~ x} sets mark-level encodings,
-like \code{\link[=g2]{g2()}}. Additional encodings can be supplied in \code{encode}; these
-override mappings from the formula. Faceting belongs on the chart, not
-in a mark formula.
+like \code{\link[=g2]{g2()}}. Named one-sided formulas such as \code{color = ~ group} also
+specify encodings; other named values remain mark options. Use \code{encode}
+or \code{\link[=encode]{encode()}} for non-formula encodings. Do not specify the same channel
+more than once. Faceting belongs on the chart, not in a mark formula.
 For reference lines, ranges, connectors, and gauges, unnamed arguments
 can specify positions or gauge data directly. Named options, including
 \code{x} and \code{y}, are passed to G2. Unnamed values cannot be combined with
@@ -203,8 +204,9 @@ distributions within categories.
 density estimation (KDE). When the chart has a numeric \code{x} aesthetic, the
 KDE transform and encodings are configured automatically: the density is
 computed for the \code{x} column, and if \code{color} is also mapped, separate
-density curves are drawn for each group. Explicit \code{data}/\code{encode} in \code{...}
-bypass this auto-configuration.
+density curves are drawn for each group. Formula mappings in \code{...} work
+like \code{\link[=encode]{encode()}}; explicit \code{data}/\code{encode} options bypass this
+auto-configuration.
 
 \code{mark_heatmap()}: A composite mark for rendering heatmaps from
 point data.
@@ -277,7 +279,7 @@ p |> mark_line()
 
 # Scatter plot
 g2(mtcars, hp ~ mpg, color = ~ cyl) |> mark_point()
-g2(mtcars) + mark_point(hp ~ mpg)
+g2(mtcars) + mark_point(hp ~ mpg, color = ~ cyl)
 
 # Area chart
 p |> mark_area()
