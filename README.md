@@ -9,27 +9,45 @@ r-universe](https://yihui.r-universe.dev/badges/gglite)](https://yihui.r-univers
 
 <!-- badges: end -->
 
-> **Experimental** — this package is still under active development. The API may
-> change and it has been hurting my brain badly. Feedback welcome!
-
-An R package for interactive data visualization using the [AntV
-G2](https://g2.antv.antgroup.com/) JavaScript library, with a [Grammar of
-Graphics](https://www.springer.com/gp/book/9780387245447)-style API inspired by
-ggplot2. The goal is to have Grammar of Graphics *and* interactivity *and* keep
-everything lightweight ({gglite} has only one R package dependency).
+**gglite** is a lightweight R interface to the [AntV
+G2](https://g2.antv.antgroup.com/) JavaScript visualization library. It brings
+a [Grammar of Graphics](https://www.springer.com/gp/book/9780387245447)-style
+API, inspired by **ggplot2**, to interactive browser-based charts, with only
+one required R package dependency.
 
 ## Install
 
-Not on CRAN yet, but r-universe.dev is an awesome service in many ways:
+Install the latest development version from r-universe:
 
 ``` r
 install.packages('gglite', repos = 'https://yihui.r-universe.dev')
 ```
 
-You can also try the package without installing in the package playground:
-<https://pkg.yihui.org/gglite/playground/> (it also works on your mobile
-devices, thanks to webR). See the package site (<https://pkg.yihui.org/gglite/>)
-for examples and documentation.
+## Quick start
 
-R Markdown, [litedown](https://github.com/yihui/litedown), Quarto, Jupyter,
-Shiny, and standalone HTML previews (in the browser) are all supported.
+A scatterplot of penguin bill length vs depth, colored by species and faceted by
+island:
+
+``` r
+library(gglite)
+
+g2(penguins, bill_len ~ bill_dep, color = ~ species) |>
+  facet_rect(~ island)
+```
+
+## What you can build
+
+**gglite** includes 35+ mark types, from points, lines, and bars to heatmaps,
+Sankey diagrams, and treemaps. Customize scales, coordinate systems, themes,
+transforms, facets, and animations; add axes, legends, titles, labels, and
+tooltips. Built-in interactions include highlighting, selection, brushing, and
+filtering.
+
+Charts render in R Markdown, [**litedown**](https://github.com/yihui/litedown),
+Quarto, Jupyter with the R kernel, and Shiny, or as standalone HTML for a
+browser preview.
+
+Explore examples and documentation on the
+[package site](https://pkg.yihui.org/gglite/), or try **gglite** in the
+[webR playground](https://pkg.yihui.org/gglite/playground/) without installing
+it.
