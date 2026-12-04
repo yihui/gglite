@@ -200,21 +200,15 @@ extract_terms = function(expr) {
 #' Convert a One-Sided Formula to a Variable Name
 #'
 #' Converts a one-sided formula of the form `~ var` to the character string
-#' `"var"`. All other values are returned unchanged. This allows users to write
-#' aesthetic mappings as `color = ~ species` instead of `color = 'species'`.
+#' `"var"` and `~ a + b` to `c('a', 'b')`. All other values are returned
+#' unchanged.
 #'
 #' @param x A value (formula or otherwise).
-#' @return A character string if `x` is a one-sided single-term formula;
-#'   otherwise `x` unchanged.
+#' @return A character vector for a one-sided formula; otherwise `x` unchanged.
 #' @noRd
 as_var = function(x) {
   if (!inherits(x, 'formula') || length(x) != 2) return(x)
-  terms = extract_terms(x[[2]])
-  if (length(terms) != 1) stop(
-    "Formula '", deparse(x), "' must contain exactly one variable name ",
-    "(e.g., `~ var`)"
-  )
-  terms
+  extract_terms(x[[2]])
 }
 
 #' Apply as_var() to Each Element of a List

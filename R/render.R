@@ -19,6 +19,7 @@ auto_mark = function(data, aesthetics, ts = FALSE) {
 
   x_col = aesthetics$x
   y_col = aesthetics$y
+  if (length(x_col) > 1 || length(y_col) > 1) return()
   x = if (!is.null(x_col) && x_col %in% names(data)) data[[x_col]]
   y = if (!is.null(y_col) && y_col %in% names(data)) data[[y_col]]
   xt = var_type(x)
@@ -120,6 +121,10 @@ build_config = function(chart) {
   # Data (column-major; annotate_df wraps it)
   if (!is.null(chart$data)) config$data = trim_data(chart$data, all_vars)
 
+  default_link_stroke = modifyList(
+    as.list(getOption('gglite.theme')), as.list(chart$theme)
+  )$color %||% '#1783FF'
+
   # Build marks (layers)
   marks = lapply(chart$layers, function(layer) {
     m = list(type = layer$type)
@@ -129,6 +134,9 @@ build_config = function(chart) {
     # Layer-specific properties (may override encode, add style, transform, etc.)
     extra = layer[setdiff(names(layer), 'type')]
     if (length(extra)) m = modifyList(m, extra)
+    if (identical(m$type, 'link') && is.null(m$style$stroke) &&
+        is.null(m$encode$color))
+      m$style = c(list(stroke = default_link_stroke), m$style)
     # Trim mark-level data frames (merge chart aesthetics + layer encode +
     # labels text for vars)
     if (is.data.frame(m$data)) {
@@ -186,7 +194,7 @@ build_config = function(chart) {
   # Auto-detect time scale for Date/POSIXt columns
   if (is.data.frame(chart$data)) for (ch in c('x', 'y')) {
     col = chart$aesthetics[[ch]]
-    if (!is.null(col) && col %in% names(chart$data) &&
+    if (length(col) == 1 && col %in% names(chart$data) &&
         (inherits(chart$data[[col]], 'Date') ||
          inherits(chart$data[[col]], 'POSIXt')) &&
         is.null(config$scale[[ch]]$type))

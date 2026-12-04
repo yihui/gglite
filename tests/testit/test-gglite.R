@@ -154,8 +154,16 @@ assert('g2() formula ~ x1 + x2 + x3 sets position encoding', {
   (is.null(chart$aesthetics$x))
 })
 
-assert('as_var() rejects multi-term one-sided formula', {
-  (has_error(g2(mtcars, hp ~ mpg, color = ~ a + b)))
+assert('named aesthetic formulas can map multiple fields', {
+  chart = g2(mtcars, x = ~ mpg + wt, y = ~ hp + qsec) |> mark_link()
+  cfg = build_config(chart)
+  (cfg$children[[1]]$encode$x %==% c('mpg', 'wt'))
+  (cfg$children[[1]]$encode$y %==% c('hp', 'qsec'))
+  (sort(names(cfg$data$value)) %==% c('hp', 'mpg', 'qsec', 'wt'))
+  (is.null(auto_mark(mtcars, chart$aesthetics)))
+  p = g2(mtcars, hp ~ mpg) |> mark_point()
+  ((p |> labels(text = ~ mpg + wt))$layers[[1]]$labels %==%
+     (p |> labels(text = c('mpg', 'wt')))$layers[[1]]$labels)
 })
 
 assert('g2() title argument sets chart title', {

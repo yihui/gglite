@@ -147,7 +147,7 @@ specific \verb{mark_*()} wrappers for convenience.
 \details{
 \code{mark_interval()}: Add an interval mark for bar and column charts.
 
-\code{mark_line()}: Add a line mark (connects points sorted by x).
+\code{mark_line()}: Connect x/y points in data order.
 
 \code{mark_point()}: Add a point mark (scatter plot).
 
@@ -161,15 +161,16 @@ and calendar charts.
 
 \code{mark_text()}: Place text labels at data coordinates.
 
-\code{mark_path()}: Connect points in data order (unlike line, which
-sorts by x).
+\code{mark_path()}: Draw SVG-like paths from the \code{d} aesthetic, one per
+row. Use \code{mark_line()} to connect x/y points.
 
 \code{mark_polygon()}: Draw filled polygon shapes.
 
 \code{mark_image()}: Place images at data coordinates. Requires an
 \code{src} encoding for image URLs.
 
-\code{mark_link()}: Draw links (lines) between pairs of points.
+\code{mark_link()}: Draw links (lines) between pairs of points, using the
+default G2 color unless a color encoding or stroke is specified.
 
 \code{mark_line_x()}: Draw a vertical reference line at a given x
 position. An unnamed argument specifies the position directly.
@@ -272,10 +273,11 @@ df = data.frame(
 g2(df, y ~ x, color = ~ color) |>
   mark_interval() |> transform('stackY')
 
-# Line and area chart
-df = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
-p = g2(df, y ~ x)
-p |> mark_line()
+# Spiral from x/y coordinates
+n = 100
+t = seq(0, 4 * pi, length.out = n)
+df = data.frame(x = t * cos(t), y = t * sin(t))
+g2(df, y ~ x) |> mark_line()
 
 # Scatter plot
 g2(mtcars, hp ~ mpg, color = ~ cyl) |> mark_point()
@@ -299,11 +301,24 @@ g2(df, y ~ x) |>
   mark_interval() |>
   mark_text(text = ~ y)
 
-# Spiral path (points connected in data order)
-n = 100
-t = seq(0, 4 * pi, length.out = n)
-df = data.frame(x = t * cos(t), y = t * sin(t))
-g2(df, y ~ x) |> mark_path()
+# Generate a flower from several SVG paths
+cx = 200
+cy = 200
+angles = seq(0, 2 * pi, length.out = 7)[-7]
+d = vapply(angles, function(a) {
+  tip = c(cx + 150 * cos(a), cy + 150 * sin(a))
+  c1 = c(cx + 85 * cos(a - 0.4), cy + 85 * sin(a - 0.4))
+  c2 = c(cx + 85 * cos(a + 0.4), cy + 85 * sin(a + 0.4))
+  sprintf(
+    'M \%.0f \%.0f Q \%.0f \%.0f \%.0f \%.0f Q \%.0f \%.0f \%.0f \%.0f Z',
+    cx, cy, c1[1], c1[2], tip[1], tip[2], c2[1], c2[2], cx, cy
+  )
+}, character(1))
+df = data.frame(d = d, petal = LETTERS[seq_along(d)])
+g2(df) |>
+  mark_path(d = ~ d, color = ~ petal) |>
+  scale_color(palette = 'category10') |>
+  style_mark(stroke = 'white', lineWidth = 2)
 
 # Triangle polygon
 df = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
@@ -315,9 +330,12 @@ g2(df, y ~ x) |>
   mark_image() |>
   style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
 
-# Link mark connecting pairs of points
-df = data.frame(x = c(0, 1), y = c(0, 0), x1 = c(1, 2), y1 = c(1, 1))
-g2(df) |> mark_link(encode = list(x = c('x', 'x1'), y = c('y', 'y1')))
+# Link mark with the same data structure as ggplot2::geom_segment()
+df = data.frame(
+  x = c(1, 2, 3), y = c(1, 3, 2), xend = c(2, 3, 4), yend = c(3, 2, 4)
+)
+g2(df, y ~ x) |>
+  mark_link(x = ~ x + xend, y = ~ y + yend)
 
 # Scatter plot with reference lines and shaded regions
 p = g2(mtcars, hp ~ mpg) |> mark_point()
@@ -370,7 +388,7 @@ tree_data = list(
 )
 g2() |> mark_treemap(data = list(value = tree_data), value = ~ value)
 g2() |>
-  mark_pack(data = list(value = tree_data), value = ~ value, color = ~ name)
+  mark_pack(data = list(value = tree_data), value = ~ value)
 
 # Word cloud
 df = data.frame(
