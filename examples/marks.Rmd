@@ -305,6 +305,23 @@ g2(df, y ~ x) |>
   style_mark(width = 30, height = 30)
 ```
 
+Let's take a look at some real-world data:
+
+```{r}
+d = data.frame(
+  sock = c('A', 'B', 'C'), dirtiness = c(20, 70, 100),
+  photo = sprintf('https://db.yihui.org/images/sock-%d.jpg', 1:3)
+)
+g2(d, dirtiness ~ sock) |>
+  mark_image(src = ~ photo) |>
+  style_mark(width = 100, height = 200) |> 
+  mark_line() |>
+  mark_point() |> tooltip_mark(FALSE) |>
+  scale_y(domain = c(-20, 140)) |>
+  axis_x(title = "Son's socks") |>
+  axis_y(title = "Mom's adrenaline")
+```
+
 ## Word Cloud
 
 ```{r}
