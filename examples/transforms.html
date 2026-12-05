@@ -59,11 +59,11 @@
 <code>stat_*()</code> and <code>position_*()</code> functions. Use <code>transform()</code> to add them.</p>
 <h2 id="sec:stacky-position-stack"><span class="section-number main-number">1</span> stackY (position_stack)</h2>
 <p>Stack bars vertically.</p>
-<pre><code class="language-r">df = data.frame(
+<pre><code class="language-r">d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2), y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('a', 'b'), 3)
 )
-p = g2(df, y ~ x, color = ~ color) |&gt; mark_interval()
+p = g2(d, y ~ x, color = ~ color) |&gt; mark_interval()
 p |&gt; transform('stackY')
 </code></pre>
 <script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
@@ -104,11 +104,11 @@ chart.options({
 chart.render();
 </script>
 <h3 id="sec:stacked-area-chart"><span class="section-number">1.1</span> Stacked area chart</h3>
-<pre><code class="language-r">df = data.frame(
+<pre><code class="language-r">d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-g2(df, y ~ x, color = ~ group) |&gt;
+g2(d, y ~ x, color = ~ group) |&gt;
   mark_area() |&gt;
   transform('stackY')
 </code></pre>
@@ -397,11 +397,11 @@ chart.render();
 </script>
 <h2 id="sec:symmetryy-mirror"><span class="section-number main-number">7</span> symmetryY (mirror)</h2>
 <p>Create a symmetric / butterfly chart.</p>
-<pre><code class="language-r">df = data.frame(
+<pre><code class="language-r">d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2), y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('Male', 'Female'), 3)
 )
-g2(df, y ~ x, color = ~ color) |&gt;
+g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt;
   transform('stackY') |&gt;
   transform('symmetryY')
@@ -446,8 +446,8 @@ chart.render();
 </script>
 <h2 id="sec:sortx-sorty"><span class="section-number main-number">8</span> sortX / sortY</h2>
 <p>Sort data before rendering.</p>
-<pre><code class="language-r">df = data.frame(x = c('C', 'A', 'B'), y = c(2, 5, 3))
-g2(df, y ~ x) |&gt;
+<pre><code class="language-r">d = data.frame(x = c('C', 'A', 'B'), y = c(2, 5, 3))
+g2(d, y ~ x) |&gt;
   transform('sortX', reverse = TRUE)
 </code></pre>
 <div data-gglite-container></div>

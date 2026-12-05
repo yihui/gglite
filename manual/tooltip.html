@@ -70,8 +70,8 @@ default (<code>crosshairsY = TRUE</code>); pass <code>crosshairs = FALSE</code> 
 </p>
 <h2 id="sec:examples" class="unnumbered">Examples</h2>
 <pre><code class="language-r"># Enable crosshairs (works best with line/area marks which use series tooltip)
-df = data.frame(x = 1:6, y = c(3, 1, 4, 1, 5, 2))
-g2(df, y ~ x) |&gt;
+d = data.frame(x = 1:6, y = c(3, 1, 4, 1, 5, 2))
+g2(d, y ~ x) |&gt;
   mark_line() |&gt;
   tooltip(crosshairs = TRUE)
 </code></pre>

@@ -17,9 +17,9 @@ The default coordinate system. Typically you don't need to specify it
 explicitly, but you can do so for clarity.
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-p  = g2(df, y ~ x)
-pc = g2(df, y ~ x, color = ~ x)
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+p  = g2(d, y ~ x)
+pc = g2(d, y ~ x, color = ~ x)
 p |> coord_('cartesian')
 ```
 

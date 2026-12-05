@@ -80,8 +80,8 @@ may want to use shorter durations and omit `options(gglite.defer_render = TRUE)`
 ## Fade-in Animation
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-p = g2(df, y ~ x)
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p = g2(d, y ~ x)
 p |&gt; animate('enter', type = 'fadeIn', duration = 2000)
 ```
 
@@ -139,9 +139,9 @@ across the two frames. The animation repeats 100 times, alternating direction.
 ```{r}
 exit_demo = function(type) {
   g2() |&gt;
-    mark_interval(y ~ x, data = df, key = ~ x) |&gt;
+    mark_interval(y ~ x, data = d, key = ~ x) |&gt;
     animate('exit', type = type, duration = 1200) |&gt;
-    mark_interval(y ~ x, data = df[-3, ], key = ~ x) |&gt;
+    mark_interval(y ~ x, data = d[-3, ], key = ~ x) |&gt;
     animate('exit', type = type, duration = 1200) |&gt;
     canvas(type = 'timingKeyframe', duration = 1200,
            direction = 'alternate', iterationCount = 100)
@@ -179,9 +179,9 @@ same data. Matching `key` values let G2 morph each bar into a point and back.
 
 ```{r}
 g2() |&gt;
-  mark_interval(y ~ x, data = df, key = ~ x) |&gt;
+  mark_interval(y ~ x, data = d, key = ~ x) |&gt;
   animate('update', type = 'morphing', duration = 1200) |&gt;
-  mark_point(y ~ x, data = df, key = ~ x) |&gt;
+  mark_point(y ~ x, data = d, key = ~ x) |&gt;
   animate('update', type = 'morphing', duration = 1200) |&gt;
   canvas(type = 'timingKeyframe', duration = 1200,
          direction = 'alternate', iterationCount = 100)
@@ -447,9 +447,9 @@ The default coordinate system. Typically you don't need to specify it
 explicitly, but you can do so for clarity.
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-p  = g2(df, y ~ x)
-pc = g2(df, y ~ x, color = ~ x)
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+p  = g2(d, y ~ x)
+pc = g2(d, y ~ x, color = ~ x)
 p |&gt; coord_('cartesian')
 ```
 
@@ -676,12 +676,12 @@ Trimming also applies to labels: the `text` column referenced by `labels()`
 is automatically preserved.
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = c('A', 'B', 'C'), y = c(3, 7, 2),
   label = c('low', 'high', 'mid'), extra = 1:3
 )
 # label is kept (used by label()); extra is trimmed
-g2(df, y ~ x) |&gt;
+g2(d, y ~ x) |&gt;
   mark_interval() |&gt;
   labels(text = ~ label, position = 'inside')
 ```
@@ -708,9 +708,9 @@ columns available to JavaScript.
 The same applies to mark-level data:
 
 ```{r}
-df = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1), label = c('a', 'b', 'c', 'd', 'e'))
+d = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1), label = c('a', 'b', 'c', 'd', 'e'))
 # label is referenced in a JS tooltip callback, not in encode
-g2() |&gt; mark_point(y ~ x, data = I(df)) |&gt;
+g2() |&gt; mark_point(y ~ x, data = I(d)) |&gt;
   tooltip_item(js('(d) =&gt; ({ name: &quot;label&quot;, value: d.label })'))
 ```
 </code></pre>
@@ -747,12 +747,12 @@ g2(iris, Sepal.Length ~ Sepal.Width) |&gt;
 ## Rectangular Facet (by x and y)
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rnorm(200), y = rnorm(200),
   a = sample(c('A', 'B'), 200, replace = TRUE),
   b = sample(c('X', 'Y'), 200, replace = TRUE)
 )
-g2(df, y ~ x) |&gt;
+g2(d, y ~ x) |&gt;
   facet_rect(b ~ a)
 ```
 
@@ -807,11 +807,11 @@ pc |&gt; interact('elementHighlight')
 Highlight all elements sharing the same x value.
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2), y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('a', 'b'), 3)
 )
-pd = g2(df, y ~ x, color = ~ color) |&gt;
+pd = g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt;
   transform('dodgeX')
 pd |&gt; interact('elementHighlightByX')
@@ -902,8 +902,8 @@ title: Labels
 
 ```{r}
 library(gglite)
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-p  = g2(df, y ~ x)
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p  = g2(d, y ~ x)
 ```
 
 Labels add text annotations to marks. Use `labels()` to configure them.
@@ -1056,68 +1056,68 @@ g2(mtcars, hp ~ mpg, size = 10) |&gt;
 ## Line
 
 ```{r}
-df = data.frame(x = 1:10, y = cumsum(rnorm(10)))
-g2(df, y ~ x) |&gt; mark_line()
+d = data.frame(x = 1:10, y = cumsum(rnorm(10)))
+g2(d, y ~ x) |&gt; mark_line()
 ```
 
 ```{r}
 # spiral
 n = 100
 t = seq(0, 4 * pi, length.out = n)
-df = data.frame(x = t * cos(t), y = t * sin(t))
-g2(df, y ~ x) |&gt; mark_line()
+d = data.frame(x = t * cos(t), y = t * sin(t))
+g2(d, y ~ x) |&gt; mark_line()
 ```
 
 ### Multi-series line
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-g2(df, y ~ x, color = ~ group) |&gt; mark_line()
+g2(d, y ~ x, color = ~ group) |&gt; mark_line()
 ```
 
 ## Interval (Bar Chart)
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x) |&gt; mark_interval()
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x) |&gt; mark_interval()
 ```
 
 ### Stacked bar
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2), y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('a', 'b'), 3)
 )
-g2(df, y ~ x, color = ~ color) |&gt;
+g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt; transform('stackY')
 ```
 
 ### Grouped (dodged) bar
 
 ```{r}
-g2(df, y ~ x, color = ~ color) |&gt;
+g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt; transform('dodgeX')
 ```
 
 ## Area
 
 ```{r}
-df = data.frame(x = 1:10, y = c(3, 1, 4, 1, 5, 9, 2, 6, 5, 3))
-g2(df, y ~ x) |&gt; mark_area()
+d = data.frame(x = 1:10, y = c(3, 1, 4, 1, 5, 9, 2, 6, 5, 3))
+g2(d, y ~ x) |&gt; mark_area()
 ```
 
 ### Stacked area
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-g2(df, y ~ x, color = ~ group) |&gt;
+g2(d, y ~ x, color = ~ group) |&gt;
   mark_area() |&gt; transform('stackY')
 ```
 
@@ -1132,16 +1132,16 @@ g2(mtcars, hp ~ mpg) |&gt;
 ## Cell
 
 ```{r}
-df = expand.grid(x = LETTERS[1:5], y = LETTERS[1:5])
-df$value = seq_len(nrow(df))
-g2(df, y ~ x, color = ~ value) |&gt; mark_cell()
+d = expand.grid(x = LETTERS[1:5], y = LETTERS[1:5])
+d$value = seq_len(nrow(d))
+g2(d, y ~ x, color = ~ value) |&gt; mark_cell()
 ```
 
 ## Text
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |&gt;
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |&gt;
   mark_interval() |&gt;
   mark_text(text = ~ y)
 ```
@@ -1165,8 +1165,8 @@ d = vapply(angles, function(a) {
     cx, cy, c1[1], c1[2], tip[1], tip[2], c2[1], c2[2], cx, cy
   )
 }, character(1))
-df = data.frame(d = d, petal = LETTERS[seq_along(d)])
-g2(df) |&gt;
+d = data.frame(d = d, petal = LETTERS[seq_along(d)])
+g2(d) |&gt;
   mark_path(d = ~ d, color = ~ petal) |&gt;
   scale_color(palette = 'category10') |&gt;
   style_mark(stroke = 'white', lineWidth = 2)
@@ -1178,19 +1178,19 @@ The `polygon` mark draws filled polygons. Use list columns to store
 vertex coordinates for each polygon.
 
 ```{r}
-df = data.frame(group = c('triangle', 'square'))
-df$x = list(c(0, 1, 0.5), c(2, 3, 3, 2))
-df$y = list(c(0, 0, 1), c(0, 0, 1, 1))
-g2(df, color = ~ group) |&gt; mark_polygon(y ~ x)
+d = data.frame(group = c('triangle', 'square'))
+d$x = list(c(0, 1, 0.5), c(2, 3, 3, 2))
+d$y = list(c(0, 0, 1), c(0, 0, 1, 1))
+g2(d, color = ~ group) |&gt; mark_polygon(y ~ x)
 ```
 
 ## Link
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = c(1, 2, 3), y = c(1, 3, 2), xend = c(2, 3, 4), yend = c(3, 2, 4)
 )
-g2(df, y ~ x) |&gt;
+g2(d, y ~ x) |&gt;
   mark_link(x = ~ x + xend, y = ~ y + yend)
 ```
 
@@ -1242,8 +1242,8 @@ p |&gt;
 ## Connector
 
 ```{r}
-df = data.frame(x = c('A', 'B'), y = c(3, 7))
-g2(df, y ~ x) |&gt;
+d = data.frame(x = c('A', 'B'), y = c(3, 7))
+g2(d, y ~ x) |&gt;
   mark_interval() |&gt; style_mark(fill = '#ddd') |&gt;
   mark_connector(c('A', 'B'), c(3, 7)) |&gt;
   style_mark(strokeOpacity = 1) |&gt;
@@ -1300,37 +1300,54 @@ g2(iris, Sepal.Length ~ Sepal.Width, color = ~ Petal.Length) |&gt;
 The `image` mark places images at data coordinates.
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = c(1, 2, 3), y = c(3, 5, 2),
   url = rep(
     'https://cdn.jsdelivr.net/npm/@browser-logos/chrome/chrome_64x64.png', 3
   )
 )
-g2(df, y ~ x) |&gt;
+g2(d, y ~ x) |&gt;
   mark_image(src = ~ url) |&gt;
   style_mark(width = 30, height = 30)
+```
+
+Let's take a look at some real-world data:
+
+```{r}
+d = data.frame(
+  sock = c('A', 'B', 'C'), dirtiness = c(20, 70, 100),
+  photo = sprintf('https://db.yihui.org/images/sock-%d.jpg', 1:3)
+)
+g2(d, dirtiness ~ sock) |&gt;
+  mark_image(src = ~ photo) |&gt;
+  style_mark(width = 100, height = 200) |&gt; 
+  mark_line() |&gt;
+  mark_point() |&gt; tooltip_mark(FALSE) |&gt;
+  scale_y(domain = c(-20, 140)) |&gt;
+  axis_x(title = &quot;Son's socks&quot;) |&gt;
+  axis_y(title = &quot;Mom's adrenaline&quot;)
 ```
 
 ## Word Cloud
 
 ```{r}
-df = data.frame(
+d = data.frame(
   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart', 'Vis', 'Stats'),
   value = c(30, 25, 20, 18, 15, 12, 10, 8)
 )
-g2(df) |&gt; mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
+g2(d) |&gt; mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 ```
 
 ## Sankey
 
 ```{r}
-df = data.frame(
+d = data.frame(
   source = c('Coal', 'Coal', 'Oil', 'Oil', 'Gas', 'Gas', 'Solar'),
   target = c('Electricity', 'Heat', 'Electricity', 'Transport',
     'Electricity', 'Heat', 'Electricity'),
   value = c(25, 10, 15, 20, 20, 5, 10)
 )
-g2(df) |&gt;
+g2(d) |&gt;
   mark_sankey(source = ~ source, target = ~ target, value = ~ value) |&gt;
   layout_mark(nodeAlign = 'center', nodePadding = 0.03)
 ```
@@ -1338,12 +1355,12 @@ g2(df) |&gt;
 ## Chord
 
 ```{r}
-df = data.frame(
+d = data.frame(
   source = c('A', 'A', 'A', 'B', 'B', 'C'),
   target = c('B', 'C', 'D', 'C', 'D', 'D'),
   value = c(5, 3, 2, 4, 1, 3)
 )
-g2(df) |&gt; mark_chord(source = ~ source, target = ~ target, value = ~ value)
+g2(d) |&gt; mark_chord(source = ~ source, target = ~ target, value = ~ value)
 ```
 
 ## Treemap
@@ -1491,8 +1508,8 @@ point marks. (The `'ordinal'` scale is meant for non-positional channels
 such as color or shape.)
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-p_cat = g2(df, y ~ x)
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+p_cat = g2(d, y ~ x)
 p_cat |&gt;
   mark_point() |&gt;
   scale_x(type = 'point')
@@ -1507,11 +1524,11 @@ p_cat |&gt; scale_x(type = 'band')
 ## Time Scale
 
 ```{r}
-df = data.frame(
+d = data.frame(
   date = seq(as.Date('2024-01-01'), by = 'month', length.out = 6),
   value = c(10, 20, 15, 30, 25, 35)
 )
-g2(df, value ~ date) |&gt;
+g2(d, value ~ date) |&gt;
   scale_x(type = 'time')
 ```
 
@@ -1553,8 +1570,8 @@ p_iris |&gt; scale_color(range = c('#e41a1c', '#377eb8', '#4daf4a'))
 ## Identity Scale
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2), col = c('red', 'green', 'blue'))
-g2(df, y ~ x, color = ~ col) |&gt;
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2), col = c('red', 'green', 'blue'))
+g2(d, y ~ x, color = ~ col) |&gt;
   scale_color(type = 'identity')
 ```
 
@@ -1579,8 +1596,8 @@ title: Scrollbars
 
 ```{r}
 library(gglite)
-df = data.frame(x = 1:100, y = cumsum(rnorm(100)))
-p  = g2(df, y ~ x) |&gt; mark_line()
+d = data.frame(x = 1:100, y = cumsum(rnorm(100)))
+p  = g2(d, y ~ x) |&gt; mark_line()
 ```
 
 Scrollbars allow users to scroll through data that extends beyond the visible
@@ -1706,8 +1723,8 @@ title: Sliders
 
 ```{r}
 library(gglite)
-df = data.frame(x = 1:100, y = cumsum(rnorm(100)))
-p  = g2(df, y ~ x) |&gt; mark_line()
+d = data.frame(x = 1:100, y = cumsum(rnorm(100)))
+p  = g2(d, y ~ x) |&gt; mark_line()
 ```
 
 Sliders allow users to zoom and pan through data by dragging a handle.
@@ -1748,8 +1765,8 @@ title: Styles
 
 ```{r}
 library(gglite)
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-p  = g2(df, y ~ x)
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p  = g2(d, y ~ x)
 ```
 
 Use `style_mark()` to set visual properties on the most recently added mark.
@@ -1863,19 +1880,19 @@ p |&gt; theme_academy()
 ## Theme on a bar chart
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x, color = ~ x) |&gt;
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x, color = ~ x) |&gt;
   theme_dark()
 ```
 
 ## Theme on a multi-series line chart
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-g2(df, y ~ x, color = ~ group) |&gt;
+g2(d, y ~ x, color = ~ group) |&gt;
   mark_line() |&gt;
   theme_classic_dark()
 ```
@@ -1922,8 +1939,8 @@ p |&gt; titles('Right-aligned Title', align = 'right')
 ## Title on a Bar Chart
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x) |&gt;
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x) |&gt;
   titles('Simple Bar Chart', subtitle = 'Categories A-D')
 ```
 </code></pre>
@@ -2081,11 +2098,11 @@ p |&gt; tooltip(enterable = TRUE)
 position. Useful for comparing multiple series.
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-p2 = g2(df, y ~ x, color = ~ group) |&gt; mark_line()
+p2 = g2(d, y ~ x, color = ~ group) |&gt; mark_line()
 p2 |&gt; tooltip(shared = TRUE)
 ```
 
@@ -2217,22 +2234,22 @@ Transforms are data manipulations applied to marks, similar to ggplot2's
 Stack bars vertically.
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2), y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('a', 'b'), 3)
 )
-p = g2(df, y ~ x, color = ~ color) |&gt; mark_interval()
+p = g2(d, y ~ x, color = ~ color) |&gt; mark_interval()
 p |&gt; transform('stackY')
 ```
 
 ### Stacked area chart
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-g2(df, y ~ x, color = ~ group) |&gt;
+g2(d, y ~ x, color = ~ group) |&gt;
   mark_area() |&gt;
   transform('stackY')
 ```
@@ -2297,11 +2314,11 @@ g2(mtcars, hp ~ mpg) |&gt;
 Create a symmetric / butterfly chart.
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2), y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('Male', 'Female'), 3)
 )
-g2(df, y ~ x, color = ~ color) |&gt;
+g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt;
   transform('stackY') |&gt;
   transform('symmetryY')
@@ -2312,8 +2329,8 @@ g2(df, y ~ x, color = ~ color) |&gt;
 Sort data before rendering.
 
 ```{r}
-df = data.frame(x = c('C', 'A', 'B'), y = c(2, 5, 3))
-g2(df, y ~ x) |&gt;
+d = data.frame(x = c('C', 'A', 'B'), y = c(2, 5, 3))
+g2(d, y ~ x) |&gt;
   transform('sortX', reverse = TRUE)
 ```
 

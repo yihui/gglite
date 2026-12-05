@@ -87,8 +87,8 @@ API.
 <code>g2</code>).
 </p>
 <h2 id="sec:examples" class="unnumbered">Examples</h2>
-<pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |&gt;
+<pre><code class="language-r">d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |&gt;
   labels(text = ~ y, position = 'inside')
 </code></pre>
 <script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
@@ -128,7 +128,7 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># With + operator (first argument must be unnamed)
-g2(df, y ~ x) + labels(~ y)
+g2(d, y ~ x) + labels(~ y)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -163,7 +163,7 @@ chart.options({
 });
 chart.render();
 </script>
-<pre><code class="language-r">g2(df, y ~ x) + labels('y', position = 'inside')
+<pre><code class="language-r">g2(d, y ~ x) + labels('y', position = 'inside')
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">

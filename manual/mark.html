@@ -269,8 +269,8 @@ e.g., <code>data = list(value = list(tree))</code>.
 </p>
 <h2 id="sec:examples" class="unnumbered">Examples</h2>
 <pre><code class="language-r"># Bar chart
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |&gt; mark_interval()
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |&gt; mark_interval()
 </code></pre>
 <script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@v1.14.35/js/g2-patches.min.js" defer></script>
@@ -303,11 +303,11 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Stacked bar chart
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B'), each = 2), y = c(3, 2, 5, 4),
   color = rep(c('a', 'b'), 2)
 )
-g2(df, y ~ x, color = ~ color) |&gt;
+g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt; transform('stackY')
 </code></pre>
 <div data-gglite-container></div>
@@ -346,8 +346,8 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Line and area chart
-df = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
-p = g2(df, y ~ x)
+d = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
+p = g2(d, y ~ x)
 p |&gt; mark_line()
 </code></pre>
 <div data-gglite-container></div>
@@ -520,9 +520,9 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Heatmap cells
-df = expand.grid(x = LETTERS[1:4], y = LETTERS[1:4])
-df$value = seq_len(nrow(df))
-g2(df, y ~ x, color = ~ value) |&gt; mark_cell()
+d = expand.grid(x = LETTERS[1:4], y = LETTERS[1:4])
+d$value = seq_len(nrow(d))
+g2(d, y ~ x, color = ~ value) |&gt; mark_cell()
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -555,8 +555,8 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Bar chart with text labels
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |&gt;
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |&gt;
   mark_interval() |&gt;
   mark_text(text = ~ y)
 </code></pre>
@@ -609,8 +609,8 @@ d = vapply(angles, function(a) {
     cx, cy, c1[1], c1[2], tip[1], tip[2], c2[1], c2[2], cx, cy
   )
 }, character(1))
-df = data.frame(d = d, petal = LETTERS[seq_along(d)])
-g2(df) |&gt;
+d = data.frame(d = d, petal = LETTERS[seq_along(d)])
+g2(d) |&gt;
   mark_path(d = ~ d, color = ~ petal) |&gt;
   scale_color(palette = 'category10') |&gt;
   style_mark(stroke = 'white', lineWidth = 2)
@@ -653,8 +653,8 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Triangle polygon
-df = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
-g2(df, y ~ x) |&gt; mark_polygon()
+d = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
+g2(d, y ~ x) |&gt; mark_polygon()
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -685,8 +685,8 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Image mark at two data points
-df = data.frame(x = 1:2, y = 1:2)
-g2(df, y ~ x) |&gt;
+d = data.frame(x = 1:2, y = 1:2)
+g2(d, y ~ x) |&gt;
   mark_image() |&gt;
   style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
 </code></pre>
@@ -722,10 +722,10 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Link mark with the same data structure as ggplot2::geom_segment()
-df = data.frame(
+d = data.frame(
   x = c(1, 2, 3), y = c(1, 3, 2), xend = c(2, 3, 4), yend = c(3, 2, 4)
 )
-g2(df, y ~ x) |&gt;
+g2(d, y ~ x) |&gt;
   mark_link(x = ~ x + xend, y = ~ y + yend)
 </code></pre>
 <div data-gglite-container></div>
@@ -1028,8 +1028,8 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Bar chart with connector annotation
-df = data.frame(x = c('A', 'B'), y = c(3, 7))
-g2(df, y ~ x) |&gt;
+d = data.frame(x = c('A', 'B'), y = c(3, 7))
+g2(d, y ~ x) |&gt;
   mark_interval() |&gt; style_mark(fill = '#ddd') |&gt;
   mark_connector(c('A', 'B'), c(3, 7)) |&gt;
   style_mark(strokeOpacity = 1) |&gt;
@@ -1247,11 +1247,11 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Sankey and chord diagrams
-df = data.frame(
+d = data.frame(
   source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
   value = c(5, 3, 2)
 )
-g2(df) |&gt;
+g2(d) |&gt;
   mark_sankey(source = ~ source, target = ~ target, value = ~ value) |&gt;
   layout_mark(nodeAlign = 'center')
 </code></pre>
@@ -1288,7 +1288,7 @@ chart.options({
 });
 chart.render();
 </script>
-<pre><code class="language-r">g2(df) |&gt; mark_chord(source = ~ source, target = ~ target, value = ~ value)
+<pre><code class="language-r">g2(d) |&gt; mark_chord(source = ~ source, target = ~ target, value = ~ value)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -1412,11 +1412,11 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Word cloud
-df = data.frame(
+d = data.frame(
   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart'),
   value = c(30, 25, 20, 15, 10, 5)
 )
-g2(df) |&gt; mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
+g2(d) |&gt; mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">

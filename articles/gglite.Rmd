@@ -127,25 +127,25 @@ g2(iris, Sepal.Length ~ Sepal.Width, color = ~ Species) |>
 ### Lines
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-g2(df, y ~ x, color = ~ group) |> mark_line()
+g2(d, y ~ x, color = ~ group) |> mark_line()
 ```
 
 ### Bars (intervals)
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x) |> mark_interval()
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x) |> mark_interval()
 ```
 
 ### Areas
 
 ```{r}
-df = data.frame(x = 1:10, y = c(3, 1, 4, 1, 5, 9, 2, 6, 5, 3))
-g2(df, y ~ x) |> mark_area()
+d = data.frame(x = 1:10, y = c(3, 1, 4, 1, 5, 9, 2, 6, 5, 3))
+g2(d, y ~ x) |> mark_area()
 ```
 
 ### Box plots
@@ -159,8 +159,8 @@ g2(iris, Sepal.Width ~ Species) |> mark_boxplot()
 Multiple marks can be layered on the same chart:
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |>
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |>
   mark_interval() |>
   mark_text(text = ~ y)
 ```
@@ -205,8 +205,8 @@ g2(penguins, bill_len ~ bill_dep, color = ~ species)
 When each category appears once, a bar chart is drawn:
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x)
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x)
 ```
 
 ### Beeswarm plot (categorical × numeric, repeated categories)
@@ -243,8 +243,8 @@ g2(penguins, island ~ species)
 ### Line chart (Date × numeric)
 
 ```{r}
-df = data.frame(date = Sys.Date() + 0:9, value = cumsum(rnorm(10)))
-g2(df, value ~ date)
+d = data.frame(date = Sys.Date() + 0:9, value = cumsum(rnorm(10)))
+g2(d, value ~ date)
 ```
 
 ### Histogram (numeric only)
@@ -320,8 +320,8 @@ supports Cartesian (default), polar, theta, and radial coordinates.
 ### Polar coordinates (rose chart)
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x, color = ~ x) |>
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x, color = ~ x) |>
   mark_interval() |>
   coord_polar()
 ```
@@ -329,7 +329,7 @@ g2(df, y ~ x, color = ~ x) |>
 ### Theta coordinates (pie chart)
 
 ```{r}
-g2(df, y ~ x, color = ~ x) |>
+g2(d, y ~ x, color = ~ x) |>
   mark_interval() |>
   transform('stackY') |>
   coord_theta(innerRadius = 0.5)
@@ -340,7 +340,7 @@ g2(df, y ~ x, color = ~ x) |>
 `coord_transpose()` swaps x and y (similar to ggplot2's `coord_flip()`):
 
 ```{r}
-g2(df, y ~ x) |>
+g2(d, y ~ x) |>
   mark_interval() |>
   coord_transpose()
 ```
@@ -354,11 +354,11 @@ unnamed; see `?transform.g2` for details.
 ### Stacked bars
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2), y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('a', 'b'), 3)
 )
-g2(df, y ~ x, color = ~ color) |>
+g2(d, y ~ x, color = ~ color) |>
   mark_interval() |>
   transform('stackY')
 ```
@@ -366,7 +366,7 @@ g2(df, y ~ x, color = ~ color) |>
 ### Dodged bars
 
 ```{r}
-g2(df, y ~ x, color = ~ color) |>
+g2(d, y ~ x, color = ~ color) |>
   mark_interval() |>
   transform('dodgeX')
 ```
@@ -374,11 +374,11 @@ g2(df, y ~ x, color = ~ color) |>
 ### Stacked area chart
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-g2(df, y ~ x, color = ~ group) |>
+g2(d, y ~ x, color = ~ group) |>
   mark_area() |>
   transform('stackY')
 ```
@@ -445,8 +445,8 @@ Use `labels()` to add text annotations. When using `+`, the first argument
 must be unnamed; see `?labels.g2` for details.
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x) |>
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x) |>
   mark_interval() |>
   labels(text = ~ y)
 ```
@@ -467,12 +467,12 @@ g2(iris, Sepal.Length ~ Sepal.Width, color = ~ Species) |>
 Here is a more complete example combining several grammar layers:
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(c('Q1', 'Q2', 'Q3', 'Q4'), each = 2),
   y = c(120, 80, 150, 90, 180, 110, 200, 130),
   product = rep(c('Widget', 'Gadget'), 4)
 )
-g2(df, y ~ x, color = ~ product) |>
+g2(d, y ~ x, color = ~ product) |>
   mark_interval() |>
   transform('dodgeX') |>
   scale_color(range = c('#5470c6', '#91cc75')) |>
@@ -505,8 +505,8 @@ You can mix modifiers freely---marks, scales, coordinates, themes, facets,
 transforms, and components all work with `+`:
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x, color = ~ x) +
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x, color = ~ x) +
   mark_interval() +
   coord_polar() +
   titles('Polar Bar Chart') +

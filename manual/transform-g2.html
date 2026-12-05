@@ -88,11 +88,11 @@ unnamed. Use <code>p + transform('stackY')</code> (not
 </p>
 <h2 id="sec:examples" class="unnumbered">Examples</h2>
 <pre><code class="language-r"># Stacked bar chart
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B'), each = 2), y = c(3, 2, 5, 4),
   color = rep(c('a', 'b'), 2)
 )
-g2(df, y ~ x, color = ~ color) |&gt;
+g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt;
   transform('stackY')
 </code></pre>
@@ -134,7 +134,7 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Grouped (dodged) bar chart
-g2(df, y ~ x, color = ~ color) |&gt;
+g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt;
   transform('dodgeX')
 </code></pre>
@@ -174,7 +174,7 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Percent stacked bar (normalizeY + stackY)
-g2(df, y ~ x, color = ~ color) |&gt;
+g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt;
   transform('stackY') |&gt;
   transform('normalizeY')
@@ -296,7 +296,7 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># With + operator (first argument must be unnamed)
-g2(df, y ~ x, color = ~ color) |&gt; mark_interval() + transform('stackY')
+g2(d, y ~ x, color = ~ color) |&gt; mark_interval() + transform('stackY')
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">

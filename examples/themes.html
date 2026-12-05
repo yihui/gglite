@@ -265,8 +265,8 @@ chart.options({
 chart.render();
 </script>
 <h2 id="sec:theme-on-a-bar-chart"><span class="section-number main-number">6</span> Theme on a bar chart</h2>
-<pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x, color = ~ x) |&gt;
+<pre><code class="language-r">d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x, color = ~ x) |&gt;
   theme_dark()
 </code></pre>
 <div data-gglite-container style="background-color:#141414;"></div>
@@ -305,11 +305,11 @@ chart.options({
 chart.render();
 </script>
 <h2 id="sec:theme-on-a-multi-series-line-chart"><span class="section-number main-number">7</span> Theme on a multi-series line chart</h2>
-<pre><code class="language-r">df = data.frame(
+<pre><code class="language-r">d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-g2(df, y ~ x, color = ~ group) |&gt;
+g2(d, y ~ x, color = ~ group) |&gt;
   mark_line() |&gt;
   theme_classic_dark()
 </code></pre>

@@ -58,8 +58,8 @@
 </p>
 <h2 id="sec:examples" class="unnumbered">Examples</h2>
 <pre><code class="language-r"># Horizontal bar chart (coord_flip equivalent)
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |&gt;
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |&gt;
   coord_transpose()
 </code></pre>
 <script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>

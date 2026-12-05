@@ -4,8 +4,8 @@ title: Labels
 
 ```{r}
 library(gglite)
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-p  = g2(df, y ~ x)
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p  = g2(d, y ~ x)
 ```
 
 Labels add text annotations to marks. Use `labels()` to configure them.

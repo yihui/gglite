@@ -215,36 +215,36 @@ g2(iris, x = 'Sepal.Width', y = 'Sepal.Length',
 <h2 id="sec:bar-chart"><span class="section-number main-number">5</span> Bar chart</h2>
 <div class="flex-col">
 <pre><code class="language-r"># ggplot2
-df = data.frame(x = c('A', 'B', 'C', 'D'),
+d = data.frame(x = c('A', 'B', 'C', 'D'),
                 y = c(3, 7, 2, 5))
-ggplot(df, aes(x, y)) +
+ggplot(d, aes(x, y)) +
   geom_col()
 </code></pre>
 <pre><code class="language-r"># gglite
-df = data.frame(x = c('A', 'B', 'C', 'D'),
+d = data.frame(x = c('A', 'B', 'C', 'D'),
                 y = c(3, 7, 2, 5))
-g2(df, x = 'x', y = 'y') |&gt;
+g2(d, x = 'x', y = 'y') |&gt;
   mark_interval()
 </code></pre>
 </div>
 <h2 id="sec:line-chart-with-groups"><span class="section-number main-number">6</span> Line chart with groups</h2>
 <div class="flex-col">
 <pre><code class="language-r"># ggplot2
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2),
   y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   g = rep(c('A', 'B'), each = 5)
 )
-ggplot(df, aes(x, y, color = g)) +
+ggplot(d, aes(x, y, color = g)) +
   geom_line()
 </code></pre>
 <pre><code class="language-r"># gglite
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2),
   y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   g = rep(c('A', 'B'), each = 5)
 )
-g2(df, x = 'x', y = 'y', color = 'g') |&gt;
+g2(d, x = 'x', y = 'y', color = 'g') |&gt;
   mark_line()
 </code></pre>
 </div>
@@ -253,16 +253,16 @@ g2(df, x = 'x', y = 'y', color = 'g') |&gt;
 geom. In gglite, stacking and dodging are data <strong>transforms</strong>:</p>
 <div class="flex-col">
 <pre><code class="language-r"># ggplot2
-ggplot(df, aes(x, y, fill = color)) +
+ggplot(d, aes(x, y, fill = color)) +
   geom_col(position = &quot;stack&quot;)
 </code></pre>
 <pre><code class="language-r"># gglite
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2),
   y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('a', 'b'), 3)
 )
-g2(df, x = 'x', y = 'y', color = 'color') |&gt;
+g2(d, x = 'x', y = 'y', color = 'color') |&gt;
   mark_interval() |&gt;
   transform('stackY')
 </code></pre>
@@ -293,21 +293,21 @@ g2(iris, x = 'Sepal.Width', y = 'Sepal.Length',
 <h2 id="sec:coordinates"><span class="section-number main-number">9</span> Coordinates</h2>
 <div class="flex-col">
 <pre><code class="language-r"># ggplot2
-ggplot(df, aes(x, y)) +
+ggplot(d, aes(x, y)) +
   geom_col() +
   coord_flip()
 </code></pre>
 <pre><code class="language-r"># gglite
-df = data.frame(x = c('A', 'B', 'C', 'D'),
+d = data.frame(x = c('A', 'B', 'C', 'D'),
                 y = c(3, 7, 2, 5))
-g2(df, x = 'x', y = 'y') |&gt;
+g2(d, x = 'x', y = 'y') |&gt;
   mark_interval() |&gt;
   coord_transpose()
 </code></pre>
 </div>
 <p>Polar coordinates create rose or pie charts:</p>
 <pre><code class="language-r"># gglite
-g2(df, x = 'x', y = 'y', color = 'x') |&gt;
+g2(d, x = 'x', y = 'y', color = 'x') |&gt;
   mark_interval() |&gt;
   transform('stackY') |&gt;
   coord_theta(innerRadius = 0.5)

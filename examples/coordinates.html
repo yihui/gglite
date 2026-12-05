@@ -70,9 +70,9 @@ coordinate system.</p>
 <h2 id="sec:cartesian-default"><span class="section-number main-number">1</span> Cartesian (default)</h2>
 <p>The default coordinate system. Typically you don’t need to specify it
 explicitly, but you can do so for clarity.</p>
-<pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-p  = g2(df, y ~ x)
-pc = g2(df, y ~ x, color = ~ x)
+<pre><code class="language-r">d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+p  = g2(d, y ~ x)
+pc = g2(d, y ~ x, color = ~ x)
 p |&gt; coord_('cartesian')
 </code></pre>
 <script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>

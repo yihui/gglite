@@ -26,12 +26,12 @@ g2(iris, Sepal.Length ~ Sepal.Width) |>
 ## Rectangular Facet (by x and y)
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rnorm(200), y = rnorm(200),
   a = sample(c('A', 'B'), 200, replace = TRUE),
   b = sample(c('X', 'Y'), 200, replace = TRUE)
 )
-g2(df, y ~ x) |>
+g2(d, y ~ x) |>
   facet_rect(b ~ a)
 ```
 

@@ -140,11 +140,11 @@ chart.render();
 </script>
 <h2 id="sec:element-highlight-by-x"><span class="section-number main-number">3</span> Element Highlight by X</h2>
 <p>Highlight all elements sharing the same x value.</p>
-<pre><code class="language-r">df = data.frame(
+<pre><code class="language-r">d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2), y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('a', 'b'), 3)
 )
-pd = g2(df, y ~ x, color = ~ color) |&gt;
+pd = g2(d, y ~ x, color = ~ color) |&gt;
   mark_interval() |&gt;
   transform('dodgeX')
 pd |&gt; interact('elementHighlightByX')

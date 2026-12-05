@@ -4,8 +4,8 @@ title: Scrollbars
 
 ```{r}
 library(gglite)
-df = data.frame(x = 1:100, y = cumsum(rnorm(100)))
-p  = g2(df, y ~ x) |> mark_line()
+d = data.frame(x = 1:100, y = cumsum(rnorm(100)))
+p  = g2(d, y ~ x) |> mark_line()
 ```
 
 Scrollbars allow users to scroll through data that extends beyond the visible

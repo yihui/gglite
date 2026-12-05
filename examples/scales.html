@@ -221,8 +221,8 @@ chart.render();
 <p>The <code>'point'</code> scale positions discrete values with even spacing suitable for
 point marks. (The <code>'ordinal'</code> scale is meant for non-positional channels
 such as color or shape.)</p>
-<pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-p_cat = g2(df, y ~ x)
+<pre><code class="language-r">d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+p_cat = g2(d, y ~ x)
 p_cat |&gt;
   mark_point() |&gt;
   scale_x(type = 'point')
@@ -300,11 +300,11 @@ chart.options({
 chart.render();
 </script>
 <h2 id="sec:time-scale"><span class="section-number main-number">7</span> Time Scale</h2>
-<pre><code class="language-r">df = data.frame(
+<pre><code class="language-r">d = data.frame(
   date = seq(as.Date('2024-01-01'), by = 'month', length.out = 6),
   value = c(10, 20, 15, 30, 25, 35)
 )
-g2(df, value ~ date) |&gt;
+g2(d, value ~ date) |&gt;
   scale_x(type = 'time')
 </code></pre>
 <div data-gglite-container></div>
@@ -551,8 +551,8 @@ chart.options({
 chart.render();
 </script>
 <h2 id="sec:identity-scale"><span class="section-number main-number">12</span> Identity Scale</h2>
-<pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2), col = c('red', 'green', 'blue'))
-g2(df, y ~ x, color = ~ col) |&gt;
+<pre><code class="language-r">d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2), col = c('red', 'green', 'blue'))
+g2(d, y ~ x, color = ~ col) |&gt;
   scale_color(type = 'identity')
 </code></pre>
 <div data-gglite-container></div>

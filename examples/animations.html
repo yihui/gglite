@@ -66,8 +66,8 @@ plays when you first see it. The durations are also set longer than you would
 typically use, so the animations are easier to see. In your own plots you
 may want to use shorter durations and omit <code>options(gglite.defer_render = TRUE)</code>.</p>
 <h2 id="sec:fade-in-animation"><span class="section-number main-number">1</span> Fade-in Animation</h2>
-<pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-p = g2(df, y ~ x)
+<pre><code class="language-r">d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p = g2(d, y ~ x)
 p |&gt; animate('enter', type = 'fadeIn', duration = 2000)
 </code></pre>
 <script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
@@ -425,9 +425,9 @@ second mark has fewer rows, so the missing bar exits. <code>key</code> associate
 across the two frames. The animation repeats 100 times, alternating direction.</p>
 <pre><code class="language-r">exit_demo = function(type) {
   g2() |&gt;
-    mark_interval(y ~ x, data = df, key = ~ x) |&gt;
+    mark_interval(y ~ x, data = d, key = ~ x) |&gt;
     animate('exit', type = type, duration = 1200) |&gt;
-    mark_interval(y ~ x, data = df[-3, ], key = ~ x) |&gt;
+    mark_interval(y ~ x, data = d[-3, ], key = ~ x) |&gt;
     animate('exit', type = type, duration = 1200) |&gt;
     canvas(type = 'timingKeyframe', duration = 1200,
            direction = 'alternate', iterationCount = 100)
@@ -717,9 +717,9 @@ new IntersectionObserver((entries, obs) => {
 <p>The same keyframe composition can switch between different mark types for the
 same data. Matching <code>key</code> values let G2 morph each bar into a point and back.</p>
 <pre><code class="language-r">g2() |&gt;
-  mark_interval(y ~ x, data = df, key = ~ x) |&gt;
+  mark_interval(y ~ x, data = d, key = ~ x) |&gt;
   animate('update', type = 'morphing', duration = 1200) |&gt;
-  mark_point(y ~ x, data = df, key = ~ x) |&gt;
+  mark_point(y ~ x, data = d, key = ~ x) |&gt;
   animate('update', type = 'morphing', duration = 1200) |&gt;
   canvas(type = 'timingKeyframe', duration = 1200,
          direction = 'alternate', iterationCount = 100)

@@ -19,8 +19,8 @@ may want to use shorter durations and omit `options(gglite.defer_render = TRUE)`
 ## Fade-in Animation
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-p = g2(df, y ~ x)
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p = g2(d, y ~ x)
 p |> animate('enter', type = 'fadeIn', duration = 2000)
 ```
 
@@ -78,9 +78,9 @@ across the two frames. The animation repeats 100 times, alternating direction.
 ```{r}
 exit_demo = function(type) {
   g2() |>
-    mark_interval(y ~ x, data = df, key = ~ x) |>
+    mark_interval(y ~ x, data = d, key = ~ x) |>
     animate('exit', type = type, duration = 1200) |>
-    mark_interval(y ~ x, data = df[-3, ], key = ~ x) |>
+    mark_interval(y ~ x, data = d[-3, ], key = ~ x) |>
     animate('exit', type = type, duration = 1200) |>
     canvas(type = 'timingKeyframe', duration = 1200,
            direction = 'alternate', iterationCount = 100)
@@ -118,9 +118,9 @@ same data. Matching `key` values let G2 morph each bar into a point and back.
 
 ```{r}
 g2() |>
-  mark_interval(y ~ x, data = df, key = ~ x) |>
+  mark_interval(y ~ x, data = d, key = ~ x) |>
   animate('update', type = 'morphing', duration = 1200) |>
-  mark_point(y ~ x, data = df, key = ~ x) |>
+  mark_point(y ~ x, data = d, key = ~ x) |>
   animate('update', type = 'morphing', duration = 1200) |>
   canvas(type = 'timingKeyframe', duration = 1200,
          direction = 'alternate', iterationCount = 100)

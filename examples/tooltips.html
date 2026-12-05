@@ -736,11 +736,11 @@ chart.render();
 <h3 id="sec:shared-tooltip"><span class="section-number">1.11</span> Shared Tooltip</h3>
 <p><code>shared = TRUE</code> shows a single tooltip listing all mark values at the same x
 position. Useful for comparing multiple series.</p>
-<pre><code class="language-r">df = data.frame(
+<pre><code class="language-r">d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-p2 = g2(df, y ~ x, color = ~ group) |&gt; mark_line()
+p2 = g2(d, y ~ x, color = ~ group) |&gt; mark_line()
 p2 |&gt; tooltip(shared = TRUE)
 </code></pre>
 <div data-gglite-container></div>

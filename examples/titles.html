@@ -197,8 +197,8 @@ chart.options({
 chart.render();
 </script>
 <h2 id="sec:title-on-a-bar-chart"><span class="section-number main-number">5</span> Title on a Bar Chart</h2>
-<pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x) |&gt;
+<pre><code class="language-r">d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x) |&gt;
   titles('Simple Bar Chart', subtitle = 'Categories A-D')
 </code></pre>
 <div data-gglite-container></div>

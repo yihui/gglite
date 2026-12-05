@@ -4,8 +4,8 @@ title: Styles
 
 ```{r}
 library(gglite)
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-p  = g2(df, y ~ x)
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p  = g2(d, y ~ x)
 ```
 
 Use `style_mark()` to set visual properties on the most recently added mark.

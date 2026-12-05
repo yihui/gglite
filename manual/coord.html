@@ -103,10 +103,10 @@ with <code>position</code> encoding for parallel coordinate plots.
 <p>The modified <code>g2</code> object.
 </p>
 <h2 id="sec:examples" class="unnumbered">Examples</h2>
-<pre><code class="language-r">df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-p = g2(df, y ~ x, color = ~ x)
+<pre><code class="language-r">d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p = g2(d, y ~ x, color = ~ x)
 # Polar coordinate (rose chart)
-g2(df, y ~ x) |&gt; coord_polar()
+g2(d, y ~ x) |&gt; coord_polar()
 </code></pre>
 <script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@v1.14.35/js/g2-patches.min.js" defer></script>
