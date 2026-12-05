@@ -76,15 +76,15 @@ mark_mappings = function(opts) {
 #' @examples
 #'
 #' # Bar chart
-#' df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-#' g2(df, y ~ x) |> mark_interval()
+#' d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+#' g2(d, y ~ x) |> mark_interval()
 #'
 #' # Stacked bar chart
-#' df = data.frame(
+#' d = data.frame(
 #'   x = rep(c('A', 'B'), each = 2), y = c(3, 2, 5, 4),
 #'   color = rep(c('a', 'b'), 2)
 #' )
-#' g2(df, y ~ x, color = ~ color) |>
+#' g2(d, y ~ x, color = ~ color) |>
 #'   mark_interval() |> transform('stackY')
 mark_interval = function(chart = NULL, ...) mark_(chart, 'interval', ...)
 
@@ -94,8 +94,8 @@ mark_interval = function(chart = NULL, ...) mark_(chart, 'interval', ...)
 #' @examples
 #'
 #' # Line and area chart
-#' df = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
-#' p = g2(df, y ~ x)
+#' d = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
+#' p = g2(d, y ~ x)
 #' p |> mark_line()
 mark_line = function(chart = NULL, ...) mark_(chart, 'line', ...)
 
@@ -141,9 +141,9 @@ mark_rect = function(chart = NULL, ...) mark_(chart, 'rect', ...)
 #' @examples
 #'
 #' # Heatmap cells
-#' df = expand.grid(x = LETTERS[1:4], y = LETTERS[1:4])
-#' df$value = seq_len(nrow(df))
-#' g2(df, y ~ x, color = ~ value) |> mark_cell()
+#' d = expand.grid(x = LETTERS[1:4], y = LETTERS[1:4])
+#' d$value = seq_len(nrow(d))
+#' g2(d, y ~ x, color = ~ value) |> mark_cell()
 mark_cell = function(chart = NULL, ...) mark_(chart, 'cell', ...)
 
 #' @details `mark_text()`: Place text labels at data coordinates.
@@ -152,8 +152,8 @@ mark_cell = function(chart = NULL, ...) mark_(chart, 'cell', ...)
 #' @examples
 #'
 #' # Bar chart with text labels
-#' df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-#' g2(df, y ~ x) |>
+#' d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+#' g2(d, y ~ x) |>
 #'   mark_interval() |>
 #'   mark_text(text = ~ y)
 mark_text = function(chart = NULL, ...) mark_(chart, 'text', ...)
@@ -177,8 +177,8 @@ mark_text = function(chart = NULL, ...) mark_(chart, 'text', ...)
 #'     cx, cy, c1[1], c1[2], tip[1], tip[2], c2[1], c2[2], cx, cy
 #'   )
 #' }, character(1))
-#' df = data.frame(d = d, petal = LETTERS[seq_along(d)])
-#' g2(df) |>
+#' d = data.frame(d = d, petal = LETTERS[seq_along(d)])
+#' g2(d) |>
 #'   mark_path(d = ~ d, color = ~ petal) |>
 #'   scale_color(palette = 'category10') |>
 #'   style_mark(stroke = 'white', lineWidth = 2)
@@ -190,8 +190,8 @@ mark_path = function(chart = NULL, ...) mark_(chart, 'path', ...)
 #' @examples
 #'
 #' # Triangle polygon
-#' df = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
-#' g2(df, y ~ x) |> mark_polygon()
+#' d = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
+#' g2(d, y ~ x) |> mark_polygon()
 mark_polygon = function(chart = NULL, ...) mark_(chart, 'polygon', ...)
 
 #' @details `mark_image()`: Place images at data coordinates. Requires an
@@ -201,8 +201,8 @@ mark_polygon = function(chart = NULL, ...) mark_(chart, 'polygon', ...)
 #' @examples
 #'
 #' # Image mark at two data points
-#' df = data.frame(x = 1:2, y = 1:2)
-#' g2(df, y ~ x) |>
+#' d = data.frame(x = 1:2, y = 1:2)
+#' g2(d, y ~ x) |>
 #'   mark_image() |>
 #'   style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
 mark_image = function(chart = NULL, ...) mark_(chart, 'image', ...)
@@ -214,10 +214,10 @@ mark_image = function(chart = NULL, ...) mark_(chart, 'image', ...)
 #' @examples
 #'
 #' # Link mark with the same data structure as ggplot2::geom_segment()
-#' df = data.frame(
+#' d = data.frame(
 #'   x = c(1, 2, 3), y = c(1, 3, 2), xend = c(2, 3, 4), yend = c(3, 2, 4)
 #' )
-#' g2(df, y ~ x) |>
+#' g2(d, y ~ x) |>
 #'   mark_link(x = ~ x + xend, y = ~ y + yend)
 mark_link = function(chart = NULL, ...) mark_(chart, 'link', ...)
 
@@ -323,8 +323,8 @@ mark_reference = function(
 #' @examples
 #'
 #' # Bar chart with connector annotation
-#' df = data.frame(x = c('A', 'B'), y = c(3, 7))
-#' g2(df, y ~ x) |>
+#' d = data.frame(x = c('A', 'B'), y = c(3, 7))
+#' g2(d, y ~ x) |>
 #'   mark_interval() |> style_mark(fill = '#ddd') |>
 #'   mark_connector(c('A', 'B'), c(3, 7)) |>
 #'   style_mark(strokeOpacity = 1) |>
@@ -478,11 +478,11 @@ mark_edge = function(chart = NULL, ...) mark_(chart, 'edge', ...)
 #' @examples
 #'
 #' # Sankey and chord diagrams
-#' df = data.frame(
+#' d = data.frame(
 #'   source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
 #'   value = c(5, 3, 2)
 #' )
-#' g2(df) |>
+#' g2(d) |>
 #'   mark_sankey(source = ~ source, target = ~ target, value = ~ value) |>
 #'   layout_mark(nodeAlign = 'center')
 mark_sankey = function(chart = NULL, ...) mark_(chart, 'sankey', ...)
@@ -492,7 +492,7 @@ mark_sankey = function(chart = NULL, ...) mark_(chart, 'sankey', ...)
 #' @rdname mark_
 #' @export
 #' @examples
-#' g2(df) |> mark_chord(source = ~ source, target = ~ target, value = ~ value)
+#' g2(d) |> mark_chord(source = ~ source, target = ~ target, value = ~ value)
 mark_chord = function(chart = NULL, ...) mark_(chart, 'chord', ...)
 
 #' @details `mark_treemap()`: Draw a treemap layout. Data should be
@@ -538,11 +538,11 @@ mark_tree = function(chart = NULL, ...) mark_(chart, 'tree', ...)
 #' @examples
 #'
 #' # Word cloud
-#' df = data.frame(
+#' d = data.frame(
 #'   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart'),
 #'   value = c(30, 25, 20, 15, 10, 5)
 #' )
-#' g2(df) |> mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
+#' g2(d) |> mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 mark_word_cloud = function(chart = NULL, ...) mark_(chart, 'wordCloud', ...)
 
 #' @details `mark_gauge()`: Draw a gauge (speedometer) chart. An unnamed

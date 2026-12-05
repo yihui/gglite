@@ -17,10 +17,10 @@
 #' @return The modified `g2` object.
 #' @export
 #' @examples
-#' df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-#' p = g2(df, y ~ x, color = ~ x)
+#' d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+#' p = g2(d, y ~ x, color = ~ x)
 #' # Polar coordinate (rose chart)
-#' g2(df, y ~ x) |> coord_polar()
+#' g2(d, y ~ x) |> coord_polar()
 #'
 #' # Theta coordinate (pie / donut chart)
 #' p |> transform('stackY') |> coord_theta()
@@ -66,8 +66,8 @@ coord_ = function(chart = NULL, type, ...) {
 #' @export
 #' @examples
 #' # Horizontal bar chart (coord_flip equivalent)
-#' df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-#' g2(df, y ~ x) |>
+#' d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+#' g2(d, y ~ x) |>
 #'   coord_transpose()
 coord_transpose = function(chart = NULL) {
   mod = check_chart(coord_transpose, chart, list())

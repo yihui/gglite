@@ -1,8 +1,8 @@
 library(testit)
 
 assert('build_config() produces correct spec', {
-  df = data.frame(x = c('A', 'B'), y = c(3, 7))
-  chart = g2(df, x = 'x', y = 'y') |>
+  d = data.frame(x = c('A', 'B'), y = c(3, 7))
+  chart = g2(d, x = 'x', y = 'y') |>
     mark_interval() |>
     scale_('y', nice = TRUE)
   config = build_config(chart)
@@ -178,8 +178,8 @@ assert('auto_mark: numeric x + numeric y -> point', {
 })
 
 assert('auto_mark: categorical x + numeric y, unique -> interval', {
-  df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-  res = auto_mark(df, list(x = 'x', y = 'y'))
+  d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+  res = auto_mark(d, list(x = 'x', y = 'y'))
   (length(res$marks) %==% 1L)
   (res$marks[[1]]$type %==% 'interval')
 })
@@ -191,8 +191,8 @@ assert('auto_mark: categorical x + numeric y, repeated -> beeswarm', {
 })
 
 assert('auto_mark: categorical x + numeric y, large groups -> beeswarm + density', {
-  df = data.frame(x = rep(c('A', 'B'), each = 30), y = rnorm(60))
-  res = auto_mark(df, list(x = 'x', y = 'y'))
+  d = data.frame(x = rep(c('A', 'B'), each = 30), y = rnorm(60))
+  res = auto_mark(d, list(x = 'x', y = 'y'))
   (length(res$marks) %==% 2L)
   (res$marks[[1]]$type %==% 'beeswarm')
   (res$marks[[2]]$type %==% 'density')
@@ -206,24 +206,24 @@ assert('auto_mark: numeric x + categorical y -> transpose', {
 })
 
 assert('auto_mark: categorical x + categorical y -> cell with group count', {
-  df = data.frame(a = c('x', 'y'), b = c('m', 'n'))
-  res = auto_mark(df, list(x = 'a', y = 'b'))
+  d = data.frame(a = c('x', 'y'), b = c('m', 'n'))
+  res = auto_mark(d, list(x = 'a', y = 'b'))
   (res$marks[[1]]$type %==% 'cell')
   (res$marks[[1]]$encode$color %==% 'count')
   (res$marks[[1]]$transform[[1]]$type %==% 'group')
 })
 
 assert('auto_mark: cat x + cat y with existing color -> plain cell', {
-  df = data.frame(a = c('x', 'y'), b = c('m', 'n'))
-  res = auto_mark(df, list(x = 'a', y = 'b', color = 'a'))
+  d = data.frame(a = c('x', 'y'), b = c('m', 'n'))
+  res = auto_mark(d, list(x = 'a', y = 'b', color = 'a'))
   (res$marks[[1]]$type %==% 'cell')
   (is.null(res$marks[[1]]$encode))
   (is.null(res$marks[[1]]$transform))
 })
 
 assert('auto_mark: date x + numeric y -> line', {
-  df = data.frame(d = Sys.Date() + 1:5, v = 1:5)
-  res = auto_mark(df, list(x = 'd', y = 'v'))
+  d = data.frame(d = Sys.Date() + 1:5, v = 1:5)
+  res = auto_mark(d, list(x = 'd', y = 'v'))
   (res$marks[[1]]$type %==% 'line')
 })
 
@@ -271,15 +271,15 @@ assert('build_config auto mark adds transpose for numeric x + cat y', {
 })
 
 assert('auto_mark: ts numeric x + numeric y -> line', {
-  df = data.frame(time = 1:10, value = rnorm(10))
-  res = auto_mark(df, list(x = 'time', y = 'value'), ts = TRUE)
+  d = data.frame(time = 1:10, value = rnorm(10))
+  res = auto_mark(d, list(x = 'time', y = 'value'), ts = TRUE)
   (res$marks[[1]]$type %==% 'line')
   (is.null(res$coord))
 })
 
 assert('auto_mark: ts = FALSE still gives point for numeric + numeric', {
-  df = data.frame(time = 1:10, value = rnorm(10))
-  res = auto_mark(df, list(x = 'time', y = 'value'), ts = FALSE)
+  d = data.frame(time = 1:10, value = rnorm(10))
+  res = auto_mark(d, list(x = 'time', y = 'value'), ts = FALSE)
   (res$marks[[1]]$type %==% 'point')
 })
 

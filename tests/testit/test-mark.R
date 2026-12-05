@@ -56,8 +56,8 @@ assert('named formula mappings coexist with ordinary mark options', {
 })
 
 assert('link endpoints can use multi-field formulas', {
-  df = data.frame(x = 1:3, x1 = 2:4, y = 3:5, y1 = 4:6, unused = 0)
-  p = g2(df)
+  d = data.frame(x = 1:3, x1 = 2:4, y = 3:5, y1 = 4:6, unused = 0)
+  p = g2(d)
   explicit = p |> mark_link() |>
     encode(x = c('x', 'x1'), y = c('y', 'y1'))
   piped = p |> mark_link() |> encode(x = ~ x + x1, y = ~ y + y1)
@@ -68,16 +68,16 @@ assert('link endpoints can use multi-field formulas', {
 })
 
 assert('link marks get a default stroke unless color is mapped', {
-  df = data.frame(
+  d = data.frame(
     x = 1:3, y = 3:5, xend = 2:4, yend = 4:6, group = c('a', 'b', 'a')
   )
-  p = g2(df, y ~ x) |> mark_link(x = ~ x + xend, y = ~ y + yend)
+  p = g2(d, y ~ x) |> mark_link(x = ~ x + xend, y = ~ y + yend)
   (build_config(p)$children[[1]]$style$stroke %==% '#1783FF')
   (build_config(p |> style_mark(lineWidth = 2))$children[[1]]$style$stroke %==%
     '#1783FF')
   (build_config(p |> style_mark(stroke = 'red'))$children[[1]]$style$stroke %==%
     'red')
-  mapped = g2(df, y ~ x, color = ~ group) |>
+  mapped = g2(d, y ~ x, color = ~ group) |>
     mark_link(x = ~ x + xend, y = ~ y + yend)
   (is.null(build_config(mapped)$children[[1]]$style$stroke))
 })

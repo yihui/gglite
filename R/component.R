@@ -149,13 +149,13 @@ titles = function(chart = NULL, main, ...) {
 #'   `g2`).
 #' @export
 #' @examples
-#' df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-#' g2(df, y ~ x) |>
+#' d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+#' g2(d, y ~ x) |>
 #'   labels(text = ~ y, position = 'inside')
 #'
 #' # With + operator (first argument must be unnamed)
-#' g2(df, y ~ x) + labels(~ y)
-#' g2(df, y ~ x) + labels('y', position = 'inside')
+#' g2(d, y ~ x) + labels(~ y)
+#' g2(d, y ~ x) + labels('y', position = 'inside')
 labels.g2 = function(object, text, ...) {
   was_empty = !length(object$layers)
   if (was_empty) object = ensure_mark(object)
@@ -199,8 +199,8 @@ labels.formula = function(object, ...) {
 #' @export
 #' @examples
 #' # Enable crosshairs (works best with line/area marks which use series tooltip)
-#' df = data.frame(x = 1:6, y = c(3, 1, 4, 1, 5, 2))
-#' g2(df, y ~ x) |>
+#' d = data.frame(x = 1:6, y = c(3, 1, 4, 1, 5, 2))
+#' g2(d, y ~ x) |>
 #'   mark_line() |>
 #'   tooltip(crosshairs = TRUE)
 #'
@@ -239,8 +239,8 @@ tooltip = function(chart = NULL, ...) {
 #'   pass `FALSE` to disable the tooltip for the mark.
 #' @return The modified `g2` object.
 #' @examples
-#' df = data.frame(x = c('A', 'B'), y = c(3, 7))
-#' g2(df, y ~ x) |>
+#' d = data.frame(x = c('A', 'B'), y = c(3, 7))
+#' g2(d, y ~ x) |>
 #'   mark_interval() |> tooltip_mark(channel = 'y', name = 'Count')
 #' @export
 tooltip_mark = function(chart = NULL, ...) {
@@ -401,8 +401,8 @@ slider_y = function(chart = NULL, ...) slider_(chart, 'y', ...)
 #' @param ... Scrollbar options.
 #' @return The modified `g2` object.
 #' @examples
-#' df = data.frame(x = 1:100, y = cumsum(rnorm(100)))
-#' p = g2(df, y ~ x) |> mark_line()
+#' d = data.frame(x = 1:100, y = cumsum(rnorm(100)))
+#' p = g2(d, y ~ x) |> mark_line()
 #' p |> scroll_x() |> scroll_y()
 scroll_ = function(chart = NULL, channel, ...) {
   mod = check_chart(scroll_, chart, c(if (!missing(channel)) list(channel), list(...)))

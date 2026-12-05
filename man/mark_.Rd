@@ -262,20 +262,20 @@ e.g., \code{data = list(value = list(tree))}.
 \examples{
 
 # Bar chart
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |> mark_interval()
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |> mark_interval()
 
 # Stacked bar chart
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B'), each = 2), y = c(3, 2, 5, 4),
   color = rep(c('a', 'b'), 2)
 )
-g2(df, y ~ x, color = ~ color) |>
+g2(d, y ~ x, color = ~ color) |>
   mark_interval() |> transform('stackY')
 
 # Line and area chart
-df = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
-p = g2(df, y ~ x)
+d = data.frame(x = 1:5, y = c(3, 1, 4, 1, 5))
+p = g2(d, y ~ x)
 p |> mark_line()
 
 # Scatter plot
@@ -290,13 +290,13 @@ g2(mtcars, hp ~ mpg) |>
   mark_rect() |> transform('bin', thresholdsX = 10, thresholdsY = 10)
 
 # Heatmap cells
-df = expand.grid(x = LETTERS[1:4], y = LETTERS[1:4])
-df$value = seq_len(nrow(df))
-g2(df, y ~ x, color = ~ value) |> mark_cell()
+d = expand.grid(x = LETTERS[1:4], y = LETTERS[1:4])
+d$value = seq_len(nrow(d))
+g2(d, y ~ x, color = ~ value) |> mark_cell()
 
 # Bar chart with text labels
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |>
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |>
   mark_interval() |>
   mark_text(text = ~ y)
 
@@ -313,27 +313,27 @@ d = vapply(angles, function(a) {
     cx, cy, c1[1], c1[2], tip[1], tip[2], c2[1], c2[2], cx, cy
   )
 }, character(1))
-df = data.frame(d = d, petal = LETTERS[seq_along(d)])
-g2(df) |>
+d = data.frame(d = d, petal = LETTERS[seq_along(d)])
+g2(d) |>
   mark_path(d = ~ d, color = ~ petal) |>
   scale_color(palette = 'category10') |>
   style_mark(stroke = 'white', lineWidth = 2)
 
 # Triangle polygon
-df = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
-g2(df, y ~ x) |> mark_polygon()
+d = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
+g2(d, y ~ x) |> mark_polygon()
 
 # Image mark at two data points
-df = data.frame(x = 1:2, y = 1:2)
-g2(df, y ~ x) |>
+d = data.frame(x = 1:2, y = 1:2)
+g2(d, y ~ x) |>
   mark_image() |>
   style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
 
 # Link mark with the same data structure as ggplot2::geom_segment()
-df = data.frame(
+d = data.frame(
   x = c(1, 2, 3), y = c(1, 3, 2), xend = c(2, 3, 4), yend = c(3, 2, 4)
 )
-g2(df, y ~ x) |>
+g2(d, y ~ x) |>
   mark_link(x = ~ x + xend, y = ~ y + yend)
 
 # Scatter plot with reference lines and shaded regions
@@ -348,8 +348,8 @@ p |> mark_range_y(c(100, 200)) |>
   style_mark(fill = 'orange', fillOpacity = 0.15)
 
 # Bar chart with connector annotation
-df = data.frame(x = c('A', 'B'), y = c(3, 7))
-g2(df, y ~ x) |>
+d = data.frame(x = c('A', 'B'), y = c(3, 7))
+g2(d, y ~ x) |>
   mark_interval() |> style_mark(fill = '#ddd') |>
   mark_connector(c('A', 'B'), c(3, 7)) |>
   style_mark(strokeOpacity = 1) |>
@@ -368,14 +368,14 @@ g2(iris, Sepal.Length ~ Sepal.Width, color = ~ Petal.Length) |>
   mark_heatmap()
 
 # Sankey and chord diagrams
-df = data.frame(
+d = data.frame(
   source = c('A', 'A', 'B'), target = c('B', 'C', 'C'),
   value = c(5, 3, 2)
 )
-g2(df) |>
+g2(d) |>
   mark_sankey(source = ~ source, target = ~ target, value = ~ value) |>
   layout_mark(nodeAlign = 'center')
-g2(df) |> mark_chord(source = ~ source, target = ~ target, value = ~ value)
+g2(d) |> mark_chord(source = ~ source, target = ~ target, value = ~ value)
 
 # Treemap and circle packing
 tree_data = list(
@@ -390,11 +390,11 @@ g2() |>
   mark_pack(data = list(value = tree_data), value = ~ value)
 
 # Word cloud
-df = data.frame(
+d = data.frame(
   text = c('Hello', 'Data', 'Science', 'R', 'G2', 'Chart'),
   value = c(30, 25, 20, 15, 10, 5)
 )
-g2(df) |> mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
+g2(d) |> mark_word_cloud(text = ~ text, value = ~ value, color = ~ text)
 g2() |> mark_gauge(0.6)
 g2() |> mark_gauge(list(target = 120, total = 400, name = 'score'))
 

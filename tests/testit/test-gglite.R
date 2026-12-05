@@ -6,9 +6,9 @@ assert('g2() returns an object of class g2', {
 })
 
 assert('g2() accepts data and aesthetics', {
-  df = data.frame(x = 1:3, y = 4:6)
-  chart = g2(df, x = 'x', y = 'y')
-  (identical(chart$data, df))
+  d = data.frame(x = 1:3, y = 4:6)
+  chart = g2(d, x = 'x', y = 'y')
+  (identical(chart$data, d))
   (chart$aesthetics$x %==% 'x')
   (chart$aesthetics$y %==% 'y')
 })
@@ -141,8 +141,8 @@ assert('g2() formula with faceting y ~ x | z', {
 })
 
 assert('g2() formula with two facet variables', {
-  df = data.frame(x = 1, y = 2, a = 'A', b = 'B')
-  chart = g2(df, y ~ x | a + b)
+  d = data.frame(x = 1, y = 2, a = 'A', b = 'B')
+  chart = g2(d, y ~ x | a + b)
   (chart$facet$encode$x %==% 'a')
   (chart$facet$encode$y %==% 'b')
 })
@@ -234,8 +234,8 @@ assert('legend_ without title does not set showTitle', {
 # ---- Date/POSIXt conversion ----
 
 assert('annotate_df converts Date columns to millisecond timestamps', {
-  df = data.frame(d = as.Date('2024-01-01'), v = 1)
-  config = list(data = df)
+  d = data.frame(d = as.Date('2024-01-01'), v = 1)
+  config = list(data = d)
   res = annotate_df(config)
   (res$data$type %==% 'column')
   (is.numeric(res$data$value$d))
@@ -245,8 +245,8 @@ assert('annotate_df converts Date columns to millisecond timestamps', {
 
 assert('annotate_df converts POSIXt columns to millisecond timestamps', {
   t = as.POSIXct('2024-01-01 12:00:00', tz = 'UTC')
-  df = data.frame(t = t, v = 1)
-  config = list(data = df)
+  d = data.frame(t = t, v = 1)
+  config = list(data = d)
   res = annotate_df(config)
   (is.numeric(res$data$value$t))
   (res$data$value$t %==% (as.numeric(t) * 1000))
@@ -255,8 +255,8 @@ assert('annotate_df converts POSIXt columns to millisecond timestamps', {
 # ---- Auto time scale detection ----
 
 assert('build_config auto-sets time scale for Date columns', {
-  df = data.frame(d = Sys.Date() + 0:2, v = 1:3)
-  chart = g2(df, x = 'd', y = 'v')
+  d = data.frame(d = Sys.Date() + 0:2, v = 1:3)
+  chart = g2(d, x = 'd', y = 'v')
   config = build_config(chart)
   (config$scale$x$type %==% 'time')
 })
@@ -264,22 +264,22 @@ assert('build_config auto-sets time scale for Date columns', {
 # ---- Auto mark inference for categorical vs numeric ----
 
 assert('auto_mark: unique categories produce bar chart (interval)', {
-  df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-  auto = auto_mark(df, list(x = 'x', y = 'y'))
+  d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+  auto = auto_mark(d, list(x = 'x', y = 'y'))
   (length(auto$marks) %==% 1L)
   (auto$marks[[1]]$type %==% 'interval')
 })
 
 assert('auto_mark: repeated categories produce beeswarm', {
-  df = data.frame(x = rep(c('A', 'B'), each = 5), y = rnorm(10))
-  auto = auto_mark(df, list(x = 'x', y = 'y'))
+  d = data.frame(x = rep(c('A', 'B'), each = 5), y = rnorm(10))
+  auto = auto_mark(d, list(x = 'x', y = 'y'))
   (length(auto$marks) %==% 1L)
   (auto$marks[[1]]$type %==% 'beeswarm')
 })
 
 assert('auto_mark: large groups produce beeswarm + density', {
-  df = data.frame(x = rep(c('A', 'B'), each = 30), y = rnorm(60))
-  auto = auto_mark(df, list(x = 'x', y = 'y'))
+  d = data.frame(x = rep(c('A', 'B'), each = 30), y = rnorm(60))
+  auto = auto_mark(d, list(x = 'x', y = 'y'))
   (length(auto$marks) %==% 2L)
   (auto$marks[[1]]$type %==% 'beeswarm')
   (auto$marks[[2]]$type %==% 'density')
@@ -287,31 +287,31 @@ assert('auto_mark: large groups produce beeswarm + density', {
 })
 
 assert('auto_mark: no density when smallest group has fewer than 30', {
-  df = data.frame(x = c(rep('A', 29), rep('B', 40)), y = rnorm(69))
-  auto = auto_mark(df, list(x = 'x', y = 'y'))
+  d = data.frame(x = c(rep('A', 29), rep('B', 40)), y = rnorm(69))
+  auto = auto_mark(d, list(x = 'x', y = 'y'))
   (length(auto$marks) %==% 1L)
   (auto$marks[[1]]$type %==% 'beeswarm')
 })
 
 assert('auto_mark: numeric x categorical (transposed) unique -> interval', {
-  df = data.frame(x = c(3, 7, 2), y = c('A', 'B', 'C'))
-  auto = auto_mark(df, list(x = 'x', y = 'y'))
+  d = data.frame(x = c(3, 7, 2), y = c('A', 'B', 'C'))
+  auto = auto_mark(d, list(x = 'x', y = 'y'))
   (length(auto$marks) %==% 1L)
   (auto$marks[[1]]$type %==% 'interval')
   (!is.null(auto$coord))
 })
 
 assert('auto_mark: numeric x categorical (transposed) repeated -> beeswarm', {
-  df = data.frame(x = rnorm(10), y = rep(c('A', 'B'), each = 5))
-  auto = auto_mark(df, list(x = 'x', y = 'y'))
+  d = data.frame(x = rnorm(10), y = rep(c('A', 'B'), each = 5))
+  auto = auto_mark(d, list(x = 'x', y = 'y'))
   (length(auto$marks) %==% 1L)
   (auto$marks[[1]]$type %==% 'beeswarm')
   (!is.null(auto$coord))
 })
 
 assert('build_config generates multiple children for beeswarm + density', {
-  df = data.frame(x = rep(c('A', 'B'), each = 30), y = rnorm(60))
-  chart = g2(df, x = 'x', y = 'y')
+  d = data.frame(x = rep(c('A', 'B'), each = 30), y = rnorm(60))
+  chart = g2(d, x = 'x', y = 'y')
   config = build_config(chart)
   (length(config$children) %==% 2L)
   (config$children[[1]]$type %==% 'beeswarm')
@@ -403,8 +403,8 @@ assert('facet_rect() accepts unnamed one-sided formula', {
 })
 
 assert('facet_rect() accepts unnamed two-sided formula y ~ x', {
-  df = data.frame(x = 1, y = 1, sex = 'M', species = 'A')
-  chart = g2(df, y ~ x) |> facet_rect(sex ~ species)
+  d = data.frame(x = 1, y = 1, sex = 'M', species = 'A')
+  chart = g2(d, y ~ x) |> facet_rect(sex ~ species)
   (chart$facet$encode$x %==% 'species')
   (chart$facet$encode$y %==% 'sex')
 })
@@ -417,43 +417,43 @@ assert('facet_circle() accepts formula variables', {
 })
 
 assert('labels.g2() accepts formula for text', {
-  df = data.frame(x = c('A', 'B'), y = c(1, 2))
-  chart = g2(df, y ~ x) |>
+  d = data.frame(x = c('A', 'B'), y = c(1, 2))
+  chart = g2(d, y ~ x) |>
     mark_interval() |>
     labels(text = ~ y)
   (chart$layers[[1]]$labels[[1]]$text %==% 'y')
 })
 
 assert('labels.character() creates g2_mod for + operator', {
-  df = data.frame(x = c('A', 'B'), y = c(1, 2))
-  chart = g2(df, y ~ x) |> mark_interval() + labels('y')
+  d = data.frame(x = c('A', 'B'), y = c(1, 2))
+  chart = g2(d, y ~ x) |> mark_interval() + labels('y')
   (chart$layers[[1]]$labels[[1]]$text %==% 'y')
 })
 
 assert('labels.formula() creates g2_mod for + operator', {
-  df = data.frame(x = c('A', 'B'), y = c(1, 2))
-  chart = g2(df, y ~ x) |> mark_interval() + labels(~ y)
+  d = data.frame(x = c('A', 'B'), y = c(1, 2))
+  chart = g2(d, y ~ x) |> mark_interval() + labels(~ y)
   (chart$layers[[1]]$labels[[1]]$text %==% 'y')
 })
 
 assert('transform.g2() appends transform to last mark', {
-  df = data.frame(x = rep(c('A', 'B'), 2), y = 1:4, g = rep(c('a','b'), each=2))
-  chart = g2(df, y ~ x, color = ~ g) |>
+  d = data.frame(x = rep(c('A', 'B'), 2), y = 1:4, g = rep(c('a','b'), each=2))
+  chart = g2(d, y ~ x, color = ~ g) |>
     mark_interval() |>
     transform('stackY')
   (chart$layers[[1]]$transform[[1]]$type %==% 'stackY')
 })
 
 assert('transform.character() creates g2_mod for + operator', {
-  df = data.frame(x = rep(c('A', 'B'), 2), y = 1:4, g = rep(c('a','b'), each=2))
-  chart = g2(df, y ~ x, color = ~ g) |> mark_interval() + transform('dodgeX')
+  d = data.frame(x = rep(c('A', 'B'), 2), y = 1:4, g = rep(c('a','b'), each=2))
+  chart = g2(d, y ~ x, color = ~ g) |> mark_interval() + transform('dodgeX')
   (chart$layers[[1]]$transform[[1]]$type %==% 'dodgeX')
 })
 
 assert('base transform() still works for data frames', {
-  df = transform(mtcars, kpl = mpg * 0.4251)
-  (is.data.frame(df))
-  ('kpl' %in% names(df))
+  d = transform(mtcars, kpl = mpg * 0.4251)
+  (is.data.frame(d))
+  ('kpl' %in% names(d))
 })
 
 assert('base labels() still works for non-g2 objects', {
@@ -783,27 +783,27 @@ assert('collect_vars excludes labels text vars when layer has own data', {
 })
 
 assert('trim_data removes unused columns', {
-  df = iris
-  result = trim_data(df, c('Sepal.Length', 'Species'))
+  d = iris
+  result = trim_data(d, c('Sepal.Length', 'Species'))
   (ncol(result) %==% 2L)
   (names(result) %==% c('Sepal.Length', 'Species'))
 })
 
 assert('trim_data keeps all columns when vars is empty', {
-  df = iris
-  result = trim_data(df, character(0))
-  (ncol(result) %==% ncol(df))
+  d = iris
+  result = trim_data(d, character(0))
+  (ncol(result) %==% ncol(d))
 })
 
 assert('trim_data does not trim when vars match all columns', {
-  df = iris[, 1:2]
-  result = trim_data(df, c('Sepal.Length', 'Sepal.Width'))
+  d = iris[, 1:2]
+  result = trim_data(d, c('Sepal.Length', 'Sepal.Width'))
   (ncol(result) %==% 2L)
 })
 
 assert('trim_data does not trim I()-wrapped data frames', {
-  df = I(iris)
-  result = trim_data(df, c('Sepal.Length'))
+  d = I(iris)
+  result = trim_data(d, c('Sepal.Length'))
   (ncol(result) %==% ncol(iris))
   (!inherits(result, 'AsIs'))
 })
@@ -821,26 +821,26 @@ assert('build_config keeps all columns when data is I()-wrapped', {
 })
 
 assert('build_config trims mark-level data frames', {
-  df = data.frame(a = 1:3, b = 4:6, c = 7:9)
-  chart = g2() |> mark_point(data = df, encode = list(x = 'a', y = 'b'))
+  d = data.frame(a = 1:3, b = 4:6, c = 7:9)
+  chart = g2() |> mark_point(data = d, encode = list(x = 'a', y = 'b'))
   cfg = build_config(chart)
   mark_data = cfg$children[[1]]$data$value
   (names(mark_data) %==% c('a', 'b'))
 })
 
 assert('mark formulas retain their fields in chart and mark data', {
-  df = data.frame(a = 1:3, b = 4:6, c = 7:9)
-  inherited = build_config(g2(df) |> mark_point(b ~ a))
-  separate = build_config(g2() |> mark_point(b ~ a, data = df))
+  d = data.frame(a = 1:3, b = 4:6, c = 7:9)
+  inherited = build_config(g2(d) |> mark_point(b ~ a))
+  separate = build_config(g2() |> mark_point(b ~ a, data = d))
   (sort(names(inherited$data$value)) %==% c('a', 'b'))
   (sort(names(separate$children[[1]]$data$value)) %==% c('a', 'b'))
   (inherited$children[[1]]$encode %==% list(y = 'b', x = 'a'))
 })
 
 assert('build_config preserves labels text column in mark-level data', {
-  df = data.frame(x = 1:3, y = 4:6, lbl = c('p', 'q', 'r'), z = 7:9)
+  d = data.frame(x = 1:3, y = 4:6, lbl = c('p', 'q', 'r'), z = 7:9)
   chart = g2() |>
-    mark_point(data = df, encode = list(x = 'x', y = 'y')) |>
+    mark_point(data = d, encode = list(x = 'x', y = 'y')) |>
     labels(text = ~ lbl)
   cfg = build_config(chart)
   mark_data = cfg$children[[1]]$data$value
@@ -851,8 +851,8 @@ assert('build_config preserves labels text column in mark-level data', {
 })
 
 assert('build_config does not trim I()-wrapped mark-level data', {
-  df = data.frame(a = 1:3, b = 4:6, c = 7:9)
-  chart = g2() |> mark_point(data = I(df), encode = list(x = 'a', y = 'b'))
+  d = data.frame(a = 1:3, b = 4:6, c = 7:9)
+  chart = g2() |> mark_point(data = I(d), encode = list(x = 'a', y = 'b'))
   cfg = build_config(chart)
   mark_data = cfg$children[[1]]$data$value
   (length(names(mark_data)) %==% 3L)

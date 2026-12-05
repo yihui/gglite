@@ -101,12 +101,12 @@ Trimming also applies to labels: the `text` column referenced by `labels()`
 is automatically preserved.
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = c('A', 'B', 'C'), y = c(3, 7, 2),
   label = c('low', 'high', 'mid'), extra = 1:3
 )
 # label is kept (used by label()); extra is trimmed
-g2(df, y ~ x) |>
+g2(d, y ~ x) |>
   mark_interval() |>
   labels(text = ~ label, position = 'inside')
 ```
@@ -133,8 +133,8 @@ columns available to JavaScript.
 The same applies to mark-level data:
 
 ```{r}
-df = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1), label = c('a', 'b', 'c', 'd', 'e'))
+d = data.frame(x = 1:5, y = c(2, 4, 3, 5, 1), label = c('a', 'b', 'c', 'd', 'e'))
 # label is referenced in a JS tooltip callback, not in encode
-g2() |> mark_point(y ~ x, data = I(df)) |>
+g2() |> mark_point(y ~ x, data = I(d)) |>
   tooltip_item(js('(d) => ({ name: "label", value: d.label })'))
 ```

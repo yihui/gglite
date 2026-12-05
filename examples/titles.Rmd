@@ -35,7 +35,7 @@ p |> titles('Right-aligned Title', align = 'right')
 ## Title on a Bar Chart
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-g2(df, y ~ x) |>
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+g2(d, y ~ x) |>
   titles('Simple Bar Chart', subtitle = 'Categories A-D')
 ```

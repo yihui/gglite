@@ -30,11 +30,11 @@ pc |> interact('elementHighlight')
 Highlight all elements sharing the same x value.
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B', 'C'), each = 2), y = c(3, 2, 5, 4, 1, 6),
   color = rep(c('a', 'b'), 3)
 )
-pd = g2(df, y ~ x, color = ~ color) |>
+pd = g2(d, y ~ x, color = ~ color) |>
   mark_interval() |>
   transform('dodgeX')
 pd |> interact('elementHighlightByX')

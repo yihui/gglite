@@ -41,11 +41,11 @@ argument: \code{p + labels('', innerHTML = ~col)}. See \code{?labels.g2} for the
 API.
 }
 \examples{
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |>
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |>
   labels(text = ~ y, position = 'inside')
 
 # With + operator (first argument must be unnamed)
-g2(df, y ~ x) + labels(~ y)
-g2(df, y ~ x) + labels('y', position = 'inside')
+g2(d, y ~ x) + labels(~ y)
+g2(d, y ~ x) + labels('y', position = 'inside')
 }

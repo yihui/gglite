@@ -26,7 +26,7 @@ The modified \code{g2} object.
 Add a scrollbar to a positional channel for zooming/panning.
 }
 \examples{
-df = data.frame(x = 1:100, y = cumsum(rnorm(100)))
-p = g2(df, y ~ x) |> mark_line()
+d = data.frame(x = 1:100, y = cumsum(rnorm(100)))
+p = g2(d, y ~ x) |> mark_line()
 p |> scroll_x() |> scroll_y()
 }

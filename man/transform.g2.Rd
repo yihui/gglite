@@ -42,21 +42,21 @@ unnamed. Use \code{p + transform('stackY')} (not
 }
 \examples{
 # Stacked bar chart
-df = data.frame(
+d = data.frame(
   x = rep(c('A', 'B'), each = 2), y = c(3, 2, 5, 4),
   color = rep(c('a', 'b'), 2)
 )
-g2(df, y ~ x, color = ~ color) |>
+g2(d, y ~ x, color = ~ color) |>
   mark_interval() |>
   transform('stackY')
 
 # Grouped (dodged) bar chart
-g2(df, y ~ x, color = ~ color) |>
+g2(d, y ~ x, color = ~ color) |>
   mark_interval() |>
   transform('dodgeX')
 
 # Percent stacked bar (normalizeY + stackY)
-g2(df, y ~ x, color = ~ color) |>
+g2(d, y ~ x, color = ~ color) |>
   mark_interval() |>
   transform('stackY') |>
   transform('normalizeY')
@@ -71,5 +71,5 @@ g2(mtcars, ~ mpg) |>
   transform('binX', thresholds = 15)
 
 # With + operator (first argument must be unnamed)
-g2(df, y ~ x, color = ~ color) |> mark_interval() + transform('stackY')
+g2(d, y ~ x, color = ~ color) |> mark_interval() + transform('stackY')
 }

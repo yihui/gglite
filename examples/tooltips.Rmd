@@ -147,11 +147,11 @@ p |> tooltip(enterable = TRUE)
 position. Useful for comparing multiple series.
 
 ```{r}
-df = data.frame(
+d = data.frame(
   x = rep(1:5, 2), y = c(3, 1, 4, 1, 5, 2, 7, 1, 8, 3),
   group = rep(c('A', 'B'), each = 5)
 )
-p2 = g2(df, y ~ x, color = ~ group) |> mark_line()
+p2 = g2(d, y ~ x, color = ~ group) |> mark_line()
 p2 |> tooltip(shared = TRUE)
 ```
 

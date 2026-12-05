@@ -13,8 +13,8 @@ assert('transform() with + operator works', {
 })
 
 assert('transform() dispatches to base R for data frames', {
-  df = data.frame(x = 1:3, y = 4:6)
-  result = transform(df, z = x + y)
+  d = data.frame(x = 1:3, y = 4:6)
+  result = transform(d, z = x + y)
   (inherits(result, 'data.frame'))
   (result$z %==% c(5L, 7L, 9L))
 })

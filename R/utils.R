@@ -148,7 +148,7 @@ trim_data = function(data, vars) {
 #' Annotate Data Frames for Column-Major JSON
 #'
 #' Recursively walks a nested list and wraps any data frame found in a `data`
-#' field with `list(type = 'column', value = df)` so that the G2 column-major
+#' field with `list(type = 'column', value = data)` so that the G2 column-major
 #' helper script can convert it client-side. If a `data` field is a single
 #' string starting with `https://`, it is annotated as a `fetch` type instead,
 #' which tells G2 to load the data from the URL.

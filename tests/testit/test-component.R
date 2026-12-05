@@ -22,8 +22,8 @@ assert('titles() with subtitle works', {
 })
 
 assert('labels.g2() adds labels to last mark', {
-  df = data.frame(x = c('A', 'B'), y = c(1, 2))
-  chart = g2(df, y ~ x) |> mark_interval() |> labels(text = ~ y)
+  d = data.frame(x = c('A', 'B'), y = c(1, 2))
+  chart = g2(d, y ~ x) |> mark_interval() |> labels(text = ~ y)
   (length(chart$layers[[1]]$labels) %==% 1L)
   (chart$layers[[1]]$labels[[1]]$text %==% 'y')
 })
@@ -68,11 +68,11 @@ assert('mark tooltip and layout verbs configure only the latest mark', {
 })
 
 assert('mark tooltip fields are retained in mark-level data', {
-  df = data.frame(x = 1:3, y = 4:6, label = letters[1:3], unused = 1:3)
-  chart = g2() |> mark_point(data = df) |>
+  d = data.frame(x = 1:3, y = 4:6, label = letters[1:3], unused = 1:3)
+  chart = g2() |> mark_point(data = d) |>
     encode(x = ~ x, y = ~ y) |> tooltip_mark(field = 'label')
   data = build_config(chart)$children[[1]]$data$value
-  (data$label %==% df$label)
+  (data$label %==% d$label)
   (!('unused' %in% names(data)))
 })
 

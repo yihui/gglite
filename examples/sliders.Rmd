@@ -4,8 +4,8 @@ title: Sliders
 
 ```{r}
 library(gglite)
-df = data.frame(x = 1:100, y = cumsum(rnorm(100)))
-p  = g2(df, y ~ x) |> mark_line()
+d = data.frame(x = 1:100, y = cumsum(rnorm(100)))
+p  = g2(d, y ~ x) |> mark_line()
 ```
 
 Sliders allow users to zoom and pan through data by dragging a handle.

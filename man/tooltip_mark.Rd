@@ -23,7 +23,7 @@ Configure the most recently added mark. If no mark exists, one is inferred
 from the chart data. \code{\link[=tooltip]{tooltip()}} instead configures chart-wide interaction.
 }
 \examples{
-df = data.frame(x = c('A', 'B'), y = c(3, 7))
-g2(df, y ~ x) |>
+d = data.frame(x = c('A', 'B'), y = c(3, 7))
+g2(d, y ~ x) |>
   mark_interval() |> tooltip_mark(channel = 'y', name = 'Count')
 }

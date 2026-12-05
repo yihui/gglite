@@ -64,10 +64,10 @@ for radial bar charts.
 with \code{position} encoding for parallel coordinate plots.
 }
 \examples{
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-p = g2(df, y ~ x, color = ~ x)
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+p = g2(d, y ~ x, color = ~ x)
 # Polar coordinate (rose chart)
-g2(df, y ~ x) |> coord_polar()
+g2(d, y ~ x) |> coord_polar()
 
 # Theta coordinate (pie / donut chart)
 p |> transform('stackY') |> coord_theta()

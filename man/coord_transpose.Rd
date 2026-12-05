@@ -18,7 +18,7 @@ Swap x and y axes, equivalent to ggplot2's \code{coord_flip()}. This adds a
 }
 \examples{
 # Horizontal bar chart (coord_flip equivalent)
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
-g2(df, y ~ x) |>
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2))
+g2(d, y ~ x) |>
   coord_transpose()
 }

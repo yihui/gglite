@@ -42,8 +42,8 @@ point marks. (The `'ordinal'` scale is meant for non-positional channels
 such as color or shape.)
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
-p_cat = g2(df, y ~ x)
+d = data.frame(x = c('A', 'B', 'C', 'D'), y = c(3, 7, 2, 5))
+p_cat = g2(d, y ~ x)
 p_cat |>
   mark_point() |>
   scale_x(type = 'point')
@@ -58,11 +58,11 @@ p_cat |> scale_x(type = 'band')
 ## Time Scale
 
 ```{r}
-df = data.frame(
+d = data.frame(
   date = seq(as.Date('2024-01-01'), by = 'month', length.out = 6),
   value = c(10, 20, 15, 30, 25, 35)
 )
-g2(df, value ~ date) |>
+g2(d, value ~ date) |>
   scale_x(type = 'time')
 ```
 
@@ -104,8 +104,8 @@ p_iris |> scale_color(range = c('#e41a1c', '#377eb8', '#4daf4a'))
 ## Identity Scale
 
 ```{r}
-df = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2), col = c('red', 'green', 'blue'))
-g2(df, y ~ x, color = ~ col) |>
+d = data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2), col = c('red', 'green', 'blue'))
+g2(d, y ~ x, color = ~ col) |>
   scale_color(type = 'identity')
 ```
 

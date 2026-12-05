@@ -33,11 +33,11 @@ g2(iris, Sepal.Length ~ Sepal.Width) |>
   facet_rect(~ Species)
 
 # Two-sided formula: y ~ x
-df = data.frame(
+d = data.frame(
   x = rnorm(200), y = rnorm(200),
   sex = sample(c('M', 'F'), 200, replace = TRUE),
   species = sample(c('A', 'B'), 200, replace = TRUE)
 )
-g2(df, y ~ x) |>
+g2(d, y ~ x) |>
   facet_rect(sex ~ species)
 }

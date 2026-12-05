@@ -17,8 +17,8 @@ assert('facet_rect() unnamed one-sided formula sets x', {
 })
 
 assert('facet_rect() unnamed two-sided formula y ~ x sets x and y', {
-  df = data.frame(x = 1, y = 1, sex = 'M', species = 'A')
-  chart = g2(df, y ~ x) |> facet_rect(sex ~ species)
+  d = data.frame(x = 1, y = 1, sex = 'M', species = 'A')
+  chart = g2(d, y ~ x) |> facet_rect(sex ~ species)
   (chart$facet$encode$x %==% 'species')
   (chart$facet$encode$y %==% 'sex')
 })

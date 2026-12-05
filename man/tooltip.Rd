@@ -28,8 +28,8 @@ use \code{\link[=tooltip_mark]{tooltip_mark()}}.
 }
 \examples{
 # Enable crosshairs (works best with line/area marks which use series tooltip)
-df = data.frame(x = 1:6, y = c(3, 1, 4, 1, 5, 2))
-g2(df, y ~ x) |>
+d = data.frame(x = 1:6, y = c(3, 1, 4, 1, 5, 2))
+g2(d, y ~ x) |>
   mark_line() |>
   tooltip(crosshairs = TRUE)
 
