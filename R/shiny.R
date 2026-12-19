@@ -7,7 +7,7 @@
 #' @param outputId Output variable name to read the chart from.
 #' @param width,height CSS dimensions for the chart container.
 #' @return A Shiny UI element.
-#' @examplesIf interactive()
+#' @examples
 #' library(shiny)
 #' ui = fluidPage(g2Output('chart1'))
 #' server = function(input, output, session) {
@@ -15,7 +15,7 @@
 #'     g2(mtcars, hp ~ mpg) |> mark_point()
 #'   })
 #' }
-#' shinyApp(ui, server)
+#' if (interactive()) shinyApp(ui, server)
 #' @rdname g2Output
 #' @export
 g2Output = function(outputId, width = '100%', height = '480px') {

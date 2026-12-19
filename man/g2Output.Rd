@@ -34,7 +34,6 @@ Create a reactive G2 chart for use with \code{\link[=g2Output]{g2Output()}}.
 Assign it to an output slot: \code{output$ID = renderG2({...})}.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(shiny)
 ui = fluidPage(g2Output('chart1'))
 server = function(input, output, session) {
@@ -42,6 +41,5 @@ server = function(input, output, session) {
     g2(mtcars, hp ~ mpg) |> mark_point()
   })
 }
-shinyApp(ui, server)
-\dontshow{\}) # examplesIf}
+if (interactive()) shinyApp(ui, server)
 }

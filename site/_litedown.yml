@@ -1,0 +1,35 @@
+site:
+  giscus:
+    repo: "yihui/yihui.org"
+    repo_id: "MDEwOlJlcG9zaXRvcnk4MDc3NDg0NA=="
+    category: "Comments"
+    category_id: "DIC_kwDOBNCGvM4COkjD"
+  manual:
+    Create and display charts:
+      desc: Create, combine, and display charts, including in Shiny.
+      contents: [g2, plus-.g2, print.g2, chart_html, g2Output]
+    Data and marks:
+      desc: Map data to aesthetics, add marks, and transform data.
+      contents: [encode, mark_, transform.g2, graph_data]
+    Scales, coordinates, and facets:
+      desc: Configure scales and coordinate systems, and divide charts into facets.
+      contents: [scale_, coord_, coord_transpose, facet_rect, facet_circle]
+    Chart components:
+      desc: Configure axes, legends, titles, tooltips, and labels.
+      contents: [axis_, legend_, titles, tooltip, tooltip_mark, tooltip_title, labels.g2, labels_node]
+    Appearance and animation:
+      desc: Set styles, themes, canvas options, and animations.
+      contents: [style_mark, theme_, theme_elem, canvas, animate]
+    Interactions:
+      desc: Add interactions, sliders, and scrollbars.
+      contents: [interact, slider_, scroll_]
+    JavaScript:
+      desc: Pass JavaScript expressions to chart options.
+      contents: [js]
+
+output:
+  html:
+    meta:
+      include_after: "_footer.md"
+    options:
+      number_sections: true
