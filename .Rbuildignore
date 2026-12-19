@@ -12,5 +12,5 @@
 ^tests/.*\.qmd$
 ^tests/.*\.ipynb$
 ^tests/.*\.py$
-^playground$
+^site$
 ^cran-comments\.md$
