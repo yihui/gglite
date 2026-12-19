@@ -196,9 +196,14 @@ build_config = function(chart) {
     col = chart$aesthetics[[ch]]
     if (length(col) == 1 && col %in% names(chart$data) &&
         (inherits(chart$data[[col]], 'Date') ||
-         inherits(chart$data[[col]], 'POSIXt')) &&
-        is.null(config$scale[[ch]]$type))
-      config$scale[[ch]]$type = 'time'
+         inherits(chart$data[[col]], 'POSIXt'))) {
+      if (is.null(config$scale[[ch]]$type))
+        config$scale[[ch]]$type = 'time'
+      if (inherits(chart$data[[col]], 'Date') &&
+          identical(config$scale[[ch]]$type, 'time') &&
+          is.null(config$scale[[ch]]$utc))
+        config$scale[[ch]]$utc = TRUE
+    }
   }
 
   if (!is.null(chart$coords)) config$coordinate = chart$coords

@@ -161,12 +161,9 @@ annotate_df = function(x) {
   nms = names(x)
   if ('data' %in% nms) {
     if (is.data.frame(d <- x$data)) {
-      # Convert Date/POSIXt columns to millisecond timestamps for G2
       for (col in names(d)) {
         if (inherits(d[[col]], 'Date'))
-          d[[col]] = as.numeric(d[[col]]) * 86400000
-        else if (inherits(d[[col]], 'POSIXt'))
-          d[[col]] = as.numeric(d[[col]]) * 1000
+          d[[col]] = as.POSIXct(d[[col]], tz = 'UTC')
       }
       x$data = list(type = 'column', value = d)
     } else if (is.character(d) && length(d) == 1 && grepl('^https://', d)) {
