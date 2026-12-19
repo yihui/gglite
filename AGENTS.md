@@ -6,6 +6,8 @@ An R package providing a ggplot2-style interface to AntV G2.
 
 - Tests are in `tests/testit/test-*.R` and use `testit`. Load `library(gglite)`
   before testing; testit exposes internal functions, so do not use `:::`.
+- Do not add trivial tests that merely restate constants or implementation;
+  prioritize meaningful user-visible behavior and regressions.
 - Wrap conditions in `{}` and `()` and use `%==%` for strict equality.
 - Use `has_error()` with a matching error message, and `has_match()` with `I()`
   for fixed strings or `!` for negative matches.

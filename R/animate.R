@@ -16,6 +16,9 @@
 #' - `pathIn`: reveal a path by drawing its stroke.
 #' - `morphing`: transition between shapes.
 #'
+#' The named list `ani_types` provides these names for tab completion;
+#' for example, use `ani_types$fadeIn` as the `type` value.
+#'
 #' @param chart A `g2` object.
 #' @param ... An animation phase (`'enter'`, `'update'`, or `'exit'`), followed
 #'   by its options; or named lists for the phases. Set to `FALSE` to disable
@@ -30,7 +33,7 @@
 #'   animate('exit', type = 'fadeOut')
 #'
 #' # Wave-in animation
-#' p |> animate('enter', type = 'waveIn', duration = 800)
+#' p |> animate('enter', type = ani_types$waveIn, duration = 800)
 #'
 #' # Disable animation
 #' p |> animate(FALSE)
@@ -54,3 +57,13 @@ animate = function(chart = NULL, ...) {
   }
   chart
 }
+
+#' @rdname animate
+#' @export
+ani_types = local({
+  types = c(
+    'fadeIn', 'fadeOut', 'scaleInX', 'scaleOutX', 'scaleInY', 'scaleOutY',
+    'waveIn', 'morphing', 'zoomIn', 'zoomOut', 'pathIn', 'growInX', 'growInY'
+  )
+  setNames(as.list(types), types)
+})

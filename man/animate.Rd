@@ -2,9 +2,12 @@
 % Please edit documentation in R/animate.R
 \name{animate}
 \alias{animate}
+\alias{ani_types}
 \title{Set Animation Options}
 \usage{
 animate(chart = NULL, ...)
+
+ani_types
 }
 \arguments{
 \item{chart}{A \code{g2} object.}
@@ -34,6 +37,9 @@ along the x or y direction.
 \item \code{pathIn}: reveal a path by drawing its stroke.
 \item \code{morphing}: transition between shapes.
 }
+
+The named list \code{ani_types} provides these names for tab completion;
+for example, use \code{ani_types$fadeIn} as the \code{type} value.
 }
 \examples{
 p = g2(data.frame(x = c('A', 'B', 'C'), y = c(3, 7, 2)), y ~ x)
@@ -43,7 +49,7 @@ p |>
   animate('exit', type = 'fadeOut')
 
 # Wave-in animation
-p |> animate('enter', type = 'waveIn', duration = 800)
+p |> animate('enter', type = ani_types$waveIn, duration = 800)
 
 # Disable animation
 p |> animate(FALSE)
