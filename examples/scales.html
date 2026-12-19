@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.38</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">gglite</a> <small class="version">v0.0.39</small>
 <a href="../articles.html">Articles</a>
 <a href="../examples.html">Examples</a>
 <a href="../manual.html">Manual</a>
@@ -320,7 +320,7 @@ chart.options({
   "data": {
     "type": "column",
     "value": {
-      "date": [1704067200000, 1706745600000, 1709251200000, 1711929600000, 1714521600000, 1.7172e+12],
+      "date": [new Date("2024-01-01T00:00:00Z"), new Date("2024-02-01T00:00:00Z"), new Date("2024-03-01T00:00:00Z"), new Date("2024-04-01T00:00:00Z"), new Date("2024-05-01T00:00:00Z"), new Date("2024-06-01T00:00:00Z")],
       "value": [10, 20, 15, 30, 25, 35]
     }
   },
@@ -335,7 +335,8 @@ chart.options({
   ],
   "scale": {
     "x": {
-      "type": "time"
+      "type": "time",
+      "utc": true
     }
   }
 });
