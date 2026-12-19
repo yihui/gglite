@@ -164,7 +164,8 @@ and calendar charts.
 \code{mark_path()}: Draw SVG-like paths from the \code{d} aesthetic, one per
 row. Use \code{mark_line()} to connect x/y points.
 
-\code{mark_polygon()}: Draw filled polygon shapes.
+\code{mark_polygon()}: Draw filled polygon shapes. Each row represents
+one polygon, with its x and y vertex coordinates stored in list columns.
 
 \code{mark_image()}: Place images at data coordinates. Requires an
 \code{src} encoding for image URLs.
@@ -320,7 +321,7 @@ g2(d) |>
   style_mark(stroke = 'white', lineWidth = 2)
 
 # Triangle polygon
-d = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
+d = data.frame(x = I(list(c(0, 1, 0.5))), y = I(list(c(0, 0, 1))))
 g2(d, y ~ x) |> mark_polygon()
 
 # Image mark at two data points

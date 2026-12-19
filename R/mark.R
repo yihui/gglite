@@ -184,13 +184,14 @@ mark_text = function(chart = NULL, ...) mark_(chart, 'text', ...)
 #'   style_mark(stroke = 'white', lineWidth = 2)
 mark_path = function(chart = NULL, ...) mark_(chart, 'path', ...)
 
-#' @details `mark_polygon()`: Draw filled polygon shapes.
+#' @details `mark_polygon()`: Draw filled polygon shapes. Each row represents
+#'   one polygon, with its x and y vertex coordinates stored in list columns.
 #' @rdname mark_
 #' @export
 #' @examples
 #'
 #' # Triangle polygon
-#' d = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
+#' d = data.frame(x = I(list(c(0, 1, 0.5))), y = I(list(c(0, 0, 1))))
 #' g2(d, y ~ x) |> mark_polygon()
 mark_polygon = function(chart = NULL, ...) mark_(chart, 'polygon', ...)
 
