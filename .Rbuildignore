@@ -13,3 +13,4 @@
 ^tests/.*\.ipynb$
 ^tests/.*\.py$
 ^playground$
+^cran-comments\.md$

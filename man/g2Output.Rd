@@ -2,32 +2,46 @@
 % Please edit documentation in R/shiny.R
 \name{g2Output}
 \alias{g2Output}
-\title{Shiny Output for a G2 Chart}
+\alias{renderG2}
+\title{Shiny G2 Output and Rendering}
 \usage{
 g2Output(outputId, width = "100\%", height = "480px")
+
+renderG2(expr, env = parent.frame(), quoted = FALSE)
 }
 \arguments{
 \item{outputId}{Output variable name to read the chart from.}
 
 \item{width, height}{CSS dimensions for the chart container.}
+
+\item{expr}{An expression that returns a \code{g2} object.}
+
+\item{env}{The environment in which to evaluate \code{expr}.}
+
+\item{quoted}{Whether \code{expr} is already quoted.}
 }
 \value{
 A Shiny UI element.
+
+A render function for use with \code{\link[=g2Output]{g2Output()}}.
 }
 \description{
-Create a placeholder in the UI for a G2 chart rendered by \code{\link[=renderG2]{renderG2()}}.
-The required JavaScript dependencies (G2 library, column-major data helper,
-and output binding) are automatically attached to the page.
+Create a placeholder and reactive renderer for a G2 chart in Shiny.
+\code{\link[=g2Output]{g2Output()}} creates the UI placeholder and attaches the required JavaScript
+dependencies; \code{\link[=renderG2]{renderG2()}} connects a chart expression to that placeholder.
+
+Create a reactive G2 chart for use with \code{\link[=g2Output]{g2Output()}}.
+Assign it to an output slot: \code{output$ID = renderG2({...})}.
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(shiny)
 ui = fluidPage(g2Output('chart1'))
 server = function(input, output, session) {
   output$chart1 = renderG2({
-    g2(mtcars, x = 'mpg', y = 'hp') |> mark_point()
+    g2(mtcars, hp ~ mpg) |> mark_point()
   })
 }
 shinyApp(ui, server)
-}
+\dontshow{\}) # examplesIf}
 }

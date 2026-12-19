@@ -31,3 +31,6 @@ enter animations fire when the reader first sees each chart instead of on
 page load. This is useful for demo or documentation pages. It is not
 typically needed for regular plots.
 }
+\examples{
+chart_html(g2(mtcars, hp ~ mpg) |> mark_point())
+}

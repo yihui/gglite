@@ -327,6 +327,8 @@ g2_html_page = function(body, chart = NULL) {
 #'   class-based container is used instead (more git-friendly output).
 #' @param width,height Optional CSS dimensions for the container.
 #' @return A character string of HTML.
+#' @examples
+#' chart_html(g2(mtcars, hp ~ mpg) |> mark_point())
 #' @export
 chart_html = function(chart, id = NULL, width = NULL, height = NULL) {
   ctor = chart_ctor(chart)
@@ -397,6 +399,8 @@ chart_html = function(chart, id = NULL, width = NULL, height = NULL) {
 #' @param x A `g2` object.
 #' @param ... Additional arguments passed to [chart_html()].
 #' @return The chart object (invisibly).
+#' @examples
+#' g2(mtcars, hp ~ mpg) |> mark_point()
 #' @export
 print.g2 = function(x, ...) {
   xfun::html_view(g2_html_page(chart_html(x, ...), chart = x), name = 'gglite')
@@ -414,6 +418,7 @@ print.g2 = function(x, ...) {
 #' @param x A `g2` object.
 #' @param ... Ignored.
 #' @return A `knit_asis` character vector.
+#' @noRd
 knit_print.g2 = function(x, ...) {
   html = chart_html(x)
   if (!isTRUE(knitr::opts_knit$get(.knitr.flag))) {

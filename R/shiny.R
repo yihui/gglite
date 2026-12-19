@@ -1,23 +1,22 @@
-#' Shiny Output for a G2 Chart
+#' Shiny G2 Output and Rendering
 #'
-#' Create a placeholder in the UI for a G2 chart rendered by [renderG2()].
-#' The required JavaScript dependencies (G2 library, column-major data helper,
-#' and output binding) are automatically attached to the page.
+#' Create a placeholder and reactive renderer for a G2 chart in Shiny.
+#' [g2Output()] creates the UI placeholder and attaches the required JavaScript
+#' dependencies; [renderG2()] connects a chart expression to that placeholder.
 #'
 #' @param outputId Output variable name to read the chart from.
 #' @param width,height CSS dimensions for the chart container.
 #' @return A Shiny UI element.
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' library(shiny)
 #' ui = fluidPage(g2Output('chart1'))
 #' server = function(input, output, session) {
 #'   output$chart1 = renderG2({
-#'     g2(mtcars, x = 'mpg', y = 'hp') |> mark_point()
+#'     g2(mtcars, hp ~ mpg) |> mark_point()
 #'   })
 #' }
 #' shinyApp(ui, server)
-#' }
+#' @rdname g2Output
 #' @export
 g2Output = function(outputId, width = '100%', height = '480px') {
   dep = htmltools::htmlDependency(
@@ -44,6 +43,7 @@ g2Output = function(outputId, width = '100%', height = '480px') {
 #' @param env The environment in which to evaluate `expr`.
 #' @param quoted Whether `expr` is already quoted.
 #' @return A render function for use with [g2Output()].
+#' @rdname g2Output
 #' @export
 renderG2 = function(expr, env = parent.frame(), quoted = FALSE) {
   if (!quoted) expr = substitute(expr)

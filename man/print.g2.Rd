@@ -17,3 +17,6 @@ The chart object (invisibly).
 \description{
 Preview a Chart in the Viewer or Browser
 }
+\examples{
+g2(mtcars, hp ~ mpg) |> mark_point()
+}

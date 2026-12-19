@@ -5,15 +5,16 @@
 [![R-CMD-check](https://github.com/yihui/gglite/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/yihui/gglite/actions/workflows/R-CMD-check.yaml)
 [![gglite on
 r-universe](https://yihui.r-universe.dev/badges/gglite)](https://yihui.r-universe.dev/gglite)
-[![Build site](https://github.com/yihui/gglite/actions/workflows/litedown-site.yml/badge.svg)](https://github.com/yihui/gglite/actions/workflows/litedown-site.yml)
+[![Build
+site](https://github.com/yihui/gglite/actions/workflows/litedown-site.yml/badge.svg)](https://github.com/yihui/gglite/actions/workflows/litedown-site.yml)
 
 <!-- badges: end -->
 
 **gglite** is a lightweight R interface to the [AntV
-G2](https://g2.antv.antgroup.com/) JavaScript visualization library. It brings
-a [Grammar of Graphics](https://www.springer.com/gp/book/9780387245447)-style
-API, inspired by **ggplot2**, to interactive browser-based charts, with only
-one required R package dependency.
+G2](https://g2.antv.antgroup.com/) JavaScript visualization library. It brings a
+[Grammar of Graphics](https://link.springer.com/book/9780387245447)-style API,
+inspired by **ggplot2**, to interactive browser-based charts, with only one
+required R package dependency.
 
 ## Install
 
@@ -47,7 +48,24 @@ Charts render in R Markdown, [**litedown**](https://github.com/yihui/litedown),
 Quarto, Jupyter with the R kernel, and Shiny, or as standalone HTML for a
 browser preview.
 
-Explore examples and documentation on the
-[package site](https://pkg.yihui.org/gglite/), or try **gglite** in the
-[webR playground](https://pkg.yihui.org/gglite/playground/) without installing
-it.
+Explore examples and documentation on the [package
+site](https://pkg.yihui.org/gglite/), or try **gglite** in the [webR
+playground](https://pkg.yihui.org/gglite/playground/) without installing it.
+
+## Related work
+
+Other R packages also provide interfaces to AntV's visualization libraries:
+
+- [**g2r**](https://github.com/devOpifex/g2r), by (the always amazing) John
+  Coene, wraps G2 with its own grammar-of-graphics API (`g2()`, `asp()`,
+  `fig_*()`, and `gauge_*()`).
+- [**rg2**](https://github.com/glfeng318/rg2) is another direct G2 binding,
+  using a more spec-oriented API such as `encode()` and `g2_point()`.
+- [**g2plot**](https://github.com/GOUYONGCHAO/g2plot) wraps AntV G2Plot, a
+  higher-level chart library built on G2, and exposes chart-type-oriented
+  functions.
+- [**golly**](https://github.com/nteetor/golly) is an earlier, explicitly
+  work-in-progress R toolset for the G2 visualization grammar.
+
+**gglite** differs in providing a ggplot2-style API with formulas, while keeping
+its required R-package dependencies minimal.

@@ -1,6 +1,6 @@
 #' Add an Interaction
 #'
-#' Enable an interaction behaviour on the chart. G2 interaction types include:
+#' Enable an interaction behavior on the chart. G2 interaction types include:
 #' `'tooltip'`, `'elementHighlight'`, `'elementHighlightByX'`,
 #' `'elementHighlightByColor'`, `'elementSelect'`, `'elementSelectByX'`,
 #' `'elementSelectByColor'`, `'elementHoverScale'`, `'fisheye'`,

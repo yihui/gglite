@@ -17,7 +17,7 @@ interact(chart = NULL, type, ...)
 The modified \code{g2} object.
 }
 \description{
-Enable an interaction behaviour on the chart. G2 interaction types include:
+Enable an interaction behavior on the chart. G2 interaction types include:
 \code{'tooltip'}, \code{'elementHighlight'}, \code{'elementHighlightByX'},
 \code{'elementHighlightByColor'}, \code{'elementSelect'}, \code{'elementSelectByX'},
 \code{'elementSelectByColor'}, \code{'elementHoverScale'}, \code{'fisheye'},
