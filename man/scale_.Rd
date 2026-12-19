@@ -8,6 +8,7 @@
 \alias{scale_size}
 \alias{scale_shape}
 \alias{scale_opacity}
+\alias{scale_levels}
 \title{Configure a Scale}
 \usage{
 scale_(chart = NULL, field, ...)
@@ -23,6 +24,8 @@ scale_size(chart = NULL, ...)
 scale_shape(chart = NULL, ...)
 
 scale_opacity(chart = NULL, ...)
+
+scale_levels(chart = NULL)
 }
 \arguments{
 \item{chart}{A \code{g2} object.}
@@ -48,6 +51,10 @@ after each mark to give it its own independent y scale.
 G2 scale types: \code{'linear'}, \code{'ordinal'}, \code{'band'}, \code{'point'}, \code{'time'},
 \code{'log'}, \code{'pow'}, \code{'sqrt'}, \code{'threshold'}, \code{'quantize'}, \code{'quantile'},
 \code{'sequential'}, \code{'identity'}, \code{'constant'}.
+
+Set \code{domain = levels} to use the levels of the factor mapped to the channel.
+This uses the source data, before any G2 transforms, including unused levels.
+Use \code{scale_levels()} to apply factor levels to all mapped channels at once.
 }
 \examples{
 p = g2(mtcars, hp ~ mpg)
@@ -61,4 +68,11 @@ p |> scale_y(type = 'sqrt')
 # Ordinal color palette
 g2(iris, Sepal.Length ~ Sepal.Width, color = ~ Species) |>
   scale_color(palette = 'category10')
+
+# Compare the default order with the factor level order on both scales
+d = iris
+d$Species = factor(d$Species, levels = rev(levels(d$Species)))
+p = g2(d, ~ Sepal.Length, color = ~ Species) |> mark_density()
+p
+p |> scale_levels()
 }

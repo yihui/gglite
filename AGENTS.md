@@ -25,7 +25,10 @@ R CMD INSTALL *_*.tar.gz
 -   Tests are in `tests/testit/test-*.R`
 -   Use `testit` package for assertions
 -   Wrap test conditions in `{}` and `()`, and use `%==%` for strict equality
--   Use `has_error()` instead of `tryCatch()` for error testing
+-   Use `has_error()` instead of `tryCatch()` for error testing, and specify a
+    matching error message to verify the intended error
+-   Use `has_match()` instead of `grepl()` for string matching in tests; use
+    `I()` for fixed strings and `!` for negative matches
 -   Load the package with `library(gglite)` before testing
 -   Never use `:::` to access internal functions in tests; testit exposes
     internal functions automatically, so call them directly
@@ -162,6 +165,8 @@ g2(mtcars, hp ~ mpg) |> mark_line()
 ### Before Committing or Pushing
 
 Obtain the user's explicit approval unless they have authorized it in advance.
+Write clear, descriptive commit messages that explain what changed and why
+when the reason is not obvious; avoid vague summaries.
 For each PR:
 
 1.  **Always re-roxygenize**: Run `roxygen2::roxygenize()` after changing any
