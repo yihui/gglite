@@ -201,10 +201,9 @@ mark_polygon = function(chart = NULL, ...) mark_(chart, 'polygon', ...)
 #' @examples
 #'
 #' # Image mark at two data points
-#' d = data.frame(x = 1:2, y = 1:2)
+#' d = data.frame(x = 1:2, y = 1:2, url = 'https://www.r-project.org/Rlogo.png')
 #' g2(d, y ~ x) |>
-#'   mark_image() |>
-#'   style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
+#'   mark_image(src = ~ url)
 mark_image = function(chart = NULL, ...) mark_(chart, 'image', ...)
 
 #' @details `mark_link()`: Draw links (lines) between pairs of points, using the

@@ -324,10 +324,9 @@ d = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
 g2(d, y ~ x) |> mark_polygon()
 
 # Image mark at two data points
-d = data.frame(x = 1:2, y = 1:2)
+d = data.frame(x = 1:2, y = 1:2, url = 'https://www.r-project.org/Rlogo.png')
 g2(d, y ~ x) |>
-  mark_image() |>
-  style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
+  mark_image(src = ~ url)
 
 # Link mark with the same data structure as ggplot2::geom_segment()
 d = data.frame(
