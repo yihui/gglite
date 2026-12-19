@@ -35,6 +35,7 @@
 <li><a href="#sec:install"><span class="section-number main-number">1</span> Install</a></li>
 <li><a href="#sec:quick-start"><span class="section-number main-number">2</span> Quick start</a></li>
 <li><a href="#sec:what-you-can-build"><span class="section-number main-number">3</span> What you can build</a></li>
+<li><a href="#sec:related-work"><span class="section-number main-number">4</span> Related work</a></li>
 <li><a href="#sec:citation">Citation</a></li>
 </ul>
 </nav>
@@ -66,10 +67,10 @@
 <!-- badges: end -->
 </div>
 <p><strong>gglite</strong> is a lightweight R interface to the <a href="https://g2.antv.antgroup.com/">AntV
-G2</a> JavaScript visualization library. It brings
-a <a href="https://www.springer.com/gp/book/9780387245447">Grammar of Graphics</a>-style
-API, inspired by <strong>ggplot2</strong>, to interactive browser-based charts, with only
-one required R package dependency.</p>
+G2</a> JavaScript visualization library. It brings a
+<a href="https://link.springer.com/book/9780387245447">Grammar of Graphics</a>-style API,
+inspired by <strong>ggplot2</strong>, to interactive browser-based charts, with only one
+required R package dependency.</p>
 <h2 id="sec:install"><span class="section-number main-number">1</span> Install</h2>
 <p>Install the latest development version from r-universe:</p>
 <pre><code class="language-r">install.packages('gglite', repos = 'https://yihui.r-universe.dev')
@@ -91,10 +92,25 @@ filtering.</p>
 <p>Charts render in R Markdown, <a href="https://github.com/yihui/litedown"><strong>litedown</strong></a>,
 Quarto, Jupyter with the R kernel, and Shiny, or as standalone HTML for a
 browser preview.</p>
-<p>Explore examples and documentation on the
-<a href="https://pkg.yihui.org/gglite/">package site</a>, or try <strong>gglite</strong> in the
-<a href="https://pkg.yihui.org/gglite/playground/">webR playground</a> without installing
-it.</p>
+<p>Explore examples and documentation on the <a href="https://pkg.yihui.org/gglite/">package
+site</a>, or try <strong>gglite</strong> in the <a href="https://pkg.yihui.org/gglite/playground/">webR
+playground</a> without installing it.</p>
+<h2 id="sec:related-work"><span class="section-number main-number">4</span> Related work</h2>
+<p>Other R packages also provide interfaces to AntV’s visualization libraries:</p>
+<ul>
+<li><a href="https://github.com/devOpifex/g2r"><strong>g2r</strong></a>, by (the always amazing) John
+Coene, wraps G2 with its own grammar-of-graphics API (<code>g2()</code>, <code>asp()</code>,
+<code>fig_*()</code>, and <code>gauge_*()</code>).</li>
+<li><a href="https://github.com/glfeng318/rg2"><strong>rg2</strong></a> is another direct G2 binding,
+using a more spec-oriented API such as <code>encode()</code> and <code>g2_point()</code>.</li>
+<li><a href="https://github.com/GOUYONGCHAO/g2plot"><strong>g2plot</strong></a> wraps AntV G2Plot, a
+higher-level chart library built on G2, and exposes chart-type-oriented
+functions.</li>
+<li><a href="https://github.com/nteetor/golly"><strong>golly</strong></a> is an earlier, explicitly
+work-in-progress R toolset for the G2 visualization grammar.</li>
+</ul>
+<p><strong>gglite</strong> differs in providing a ggplot2-style API with formulas, while keeping
+its required R-package dependencies minimal.</p>
 <h2 id="sec:citation" class="unnumbered">Citation</h2>
 <p>To cite the package <strong>gglite</strong> in publications, please use:</p>
 <p>Xie Y (2026). <em>gglite: Lightweight Data Visualization via the Grammar
@@ -111,6 +127,9 @@ of Graphics</em>. R package version 0.0.39,
 
 </article>
 </main>
+<section class="comments">
+<script src="https://giscus.app/client.js" data-strict="1" data-theme="preferred_color_scheme" data-loading="lazy" data-repo="yihui/yihui.org" data-repo-id="MDEwOlJlcG9zaXRvcnk4MDc3NDg0NA==" data-category="Comments" data-category-id="DIC_kwDOBNCGvM4COkjD" crossorigin="anonymous" async></script>
+</section>
 <footer><div class="flex-col">
 <p>Developed by Yihui Xie</p>
 <p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.1</p>

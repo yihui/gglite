@@ -31,51 +31,94 @@
 </header>
 <main>
 <article class="">
+<nav id="TOC" class="side side-left">
+<ul class="numbered">
+<li><a href="#sec:overview"><span class="section-number main-number">1</span> Overview</a></li>
+<li><a href="#sec:create-and-display-charts"><span class="section-number main-number">2</span> Create and display charts</a></li>
+<li><a href="#sec:data-and-marks"><span class="section-number main-number">3</span> Data and marks</a></li>
+<li><a href="#sec:scales-coordinates-and-facets"><span class="section-number main-number">4</span> Scales, coordinates, and facets</a></li>
+<li><a href="#sec:chart-components"><span class="section-number main-number">5</span> Chart components</a></li>
+<li><a href="#sec:appearance-and-animation"><span class="section-number main-number">6</span> Appearance and animation</a></li>
+<li><a href="#sec:interactions"><span class="section-number main-number">7</span> Interactions</a></li>
+<li><a href="#sec:javascript"><span class="section-number main-number">8</span> JavaScript</a></li>
+</ul>
+</nav>
 <style type="text/css">
 h2 {
   text-align: center;
   margin-top: 2em;
 }
 </style>
+<h2 id="sec:overview"><span class="section-number main-number">1</span> Overview</h2>
 <ul>
 <li><a href="manual/gglite-package.html"><code>gglite</code>, <code>gglite-package</code></a>: gglite: Lightweight Data Visualization via the Grammar of Graphics</li>
-<li><a href="manual/animate.html"><code>animate()</code>, <code>ani_types</code></a>: Set Animation Options</li>
-<li><a href="manual/axis.html"><code>axis_()</code>, <code>axis_x()</code>, <code>axis_y()</code></a>: Configure an Axis</li>
-<li><a href="manual/canvas.html"><code>canvas()</code></a>: Configure Canvas Options</li>
+</ul>
+<h2 id="sec:create-and-display-charts"><span class="section-number main-number">2</span> Create and display charts</h2>
+<p>Create, combine, and display charts, including in Shiny.</p>
+<ul>
 <li><a href="manual/chart-html.html"><code>chart_html()</code></a>: Generate Chart HTML</li>
+<li><a href="manual/g2.html"><code>g2()</code></a>: Create a G2 Chart Object</li>
+<li><a href="manual/g2output.html"><code>g2Output()</code>, <code>renderG2()</code></a>: Shiny G2 Output and Rendering</li>
+<li><a href="manual/plus-g2.html"><code>+.g2()</code></a>: Add a Modifier to a G2 Chart</li>
+<li><a href="manual/print-g2.html"><code>print.g2()</code></a>: Preview a Chart in the Viewer or Browser</li>
+</ul>
+<h2 id="sec:data-and-marks"><span class="section-number main-number">3</span> Data and marks</h2>
+<p>Map data to aesthetics, add marks, and transform data.</p>
+<ul>
+<li><a href="manual/encode.html"><code>encode()</code></a>: Set Aesthetic Mappings</li>
+<li><a href="manual/graph-data.html"><code>graph_data()</code></a>: Inline Graph Data</li>
+<li><a href="manual/mark.html"><code>mark_()</code>, <code>mark_interval()</code>, <code>mark_line()</code>, <code>mark_point()</code>, <code>mark_area()</code>, <code>mark_rect()</code>, <code>mark_cell()</code>, <code>mark_text()</code>, <code>mark_path()</code>, <code>mark_polygon()</code>, <code>mark_image()</code>, <code>mark_link()</code>, <code>mark_line_x()</code>, <code>mark_line_y()</code>, <code>mark_range()</code>, <code>mark_range_x()</code>, <code>mark_range_y()</code>, <code>mark_connector()</code>, <code>mark_box()</code>, <code>mark_boxplot()</code>, <code>mark_beeswarm()</code>, <code>mark_density()</code>, <code>mark_heatmap()</code>, <code>mark_vector()</code>, <code>mark_node()</code>, <code>mark_edge()</code>, <code>mark_sankey()</code>, <code>mark_chord()</code>, <code>mark_treemap()</code>, <code>mark_pack()</code>, <code>mark_force_graph()</code>, <code>mark_tree()</code>, <code>mark_word_cloud()</code>, <code>mark_gauge()</code>, <code>mark_liquid()</code>, <code>mark_shape()</code>, <code>mark_sunburst()</code>, <code>mark_partition()</code></a>: Add a Geometry Layer (Mark)</li>
+<li><a href="manual/transform-g2.html"><code>transform.g2()</code>, <code>transform.character()</code></a>: Add a Data Transform to the Last Mark</li>
+</ul>
+<h2 id="sec:scales-coordinates-and-facets"><span class="section-number main-number">4</span> Scales, coordinates, and facets</h2>
+<p>Configure scales and coordinate systems, and divide charts into facets.</p>
+<ul>
 <li><a href="manual/coord.html"><code>coord_()</code>, <code>coord_polar()</code>, <code>coord_theta()</code>, <code>coord_radial()</code>, <code>coord_radar()</code>, <code>coord_helix()</code>, <code>coord_parallel()</code></a>: Set the Coordinate System</li>
 <li><a href="manual/coord-transpose.html"><code>coord_transpose()</code></a>: Transpose (Flip) the Coordinate System</li>
-<li><a href="manual/encode.html"><code>encode()</code></a>: Set Aesthetic Mappings</li>
 <li><a href="manual/facet-circle.html"><code>facet_circle()</code></a>: Facet in a Circular Layout</li>
 <li><a href="manual/facet-rect.html"><code>facet_rect()</code></a>: Facet by a Rectangular Grid</li>
-<li><a href="manual/g2.html"><code>g2()</code></a>: Create a G2 Chart Object</li>
-<li><a href="manual/g2output.html"><code>g2Output()</code></a>: Shiny Output for a G2 Chart</li>
-<li><a href="manual/graph-data.html"><code>graph_data()</code></a>: Inline Graph Data</li>
-<li><a href="manual/interact.html"><code>interact()</code></a>: Add an Interaction</li>
-<li><a href="manual/knit-print-g2.html"><code>knit_print.g2()</code></a>: Custom Printing in Knitr</li>
+<li><a href="manual/scale.html"><code>scale_()</code>, <code>scale_x()</code>, <code>scale_y()</code>, <code>scale_color()</code>, <code>scale_size()</code>, <code>scale_shape()</code>, <code>scale_opacity()</code>, <code>scale_levels()</code></a>: Configure a Scale</li>
+</ul>
+<h2 id="sec:chart-components"><span class="section-number main-number">5</span> Chart components</h2>
+<p>Configure axes, legends, titles, tooltips, and labels.</p>
+<ul>
+<li><a href="manual/axis.html"><code>axis_()</code>, <code>axis_x()</code>, <code>axis_y()</code></a>: Configure an Axis</li>
 <li><a href="manual/labels-g2.html"><code>labels.g2()</code>, <code>labels.character()</code>, <code>labels.formula()</code></a>: Add Labels to the Last Mark</li>
 <li><a href="manual/labels-node.html"><code>labels_node()</code></a>: Add a Label to Graph Nodes</li>
 <li><a href="manual/legend.html"><code>legend_()</code>, <code>legend_color()</code>, <code>legend_size()</code>, <code>legend_shape()</code>, <code>legend_opacity()</code></a>: Configure a Legend</li>
-<li><a href="manual/mark.html"><code>mark_()</code>, <code>mark_interval()</code>, <code>mark_line()</code>, <code>mark_point()</code>, <code>mark_area()</code>, <code>mark_rect()</code>, <code>mark_cell()</code>, <code>mark_text()</code>, <code>mark_path()</code>, <code>mark_polygon()</code>, <code>mark_image()</code>, <code>mark_link()</code>, <code>mark_line_x()</code>, <code>mark_line_y()</code>, <code>mark_range()</code>, <code>mark_range_x()</code>, <code>mark_range_y()</code>, <code>mark_connector()</code>, <code>mark_box()</code>, <code>mark_boxplot()</code>, <code>mark_beeswarm()</code>, <code>mark_density()</code>, <code>mark_heatmap()</code>, <code>mark_vector()</code>, <code>mark_node()</code>, <code>mark_edge()</code>, <code>mark_sankey()</code>, <code>mark_chord()</code>, <code>mark_treemap()</code>, <code>mark_pack()</code>, <code>mark_force_graph()</code>, <code>mark_tree()</code>, <code>mark_word_cloud()</code>, <code>mark_gauge()</code>, <code>mark_liquid()</code>, <code>mark_shape()</code>, <code>mark_sunburst()</code>, <code>mark_partition()</code></a>: Add a Geometry Layer (Mark)</li>
-<li><a href="manual/plus-g2.html"><code>+.g2()</code></a>: Add a Modifier to a G2 Chart</li>
-<li><a href="manual/print-g2.html"><code>print.g2()</code></a>: Preview a Chart in the Viewer or Browser</li>
-<li><a href="manual/renderg2.html"><code>renderG2()</code></a>: Render a G2 Chart in Shiny</li>
-<li><a href="manual/scale.html"><code>scale_()</code>, <code>scale_x()</code>, <code>scale_y()</code>, <code>scale_color()</code>, <code>scale_size()</code>, <code>scale_shape()</code>, <code>scale_opacity()</code>, <code>scale_levels()</code></a>: Configure a Scale</li>
-<li><a href="manual/scroll.html"><code>scroll_()</code>, <code>scroll_x()</code>, <code>scroll_y()</code></a>: Add a Scrollbar</li>
-<li><a href="manual/slider.html"><code>slider_()</code>, <code>slider_x()</code>, <code>slider_y()</code></a>: Add a Slider</li>
-<li><a href="manual/style-mark.html"><code>style_mark()</code></a>: Set Style on the Last Mark</li>
-<li><a href="manual/theme.html"><code>theme_()</code>, <code>theme_classic()</code>, <code>theme_classic_dark()</code>, <code>theme_light()</code>, <code>theme_dark()</code>, <code>theme_academy()</code></a>: Set the Chart Theme</li>
-<li><a href="manual/theme-elem.html"><code>theme_elem()</code></a>: Configure a Theme Component</li>
 <li><a href="manual/titles.html"><code>titles()</code></a>: Set the Chart Title</li>
 <li><a href="manual/tooltip.html"><code>tooltip()</code></a>: Configure the Tooltip</li>
 <li><a href="manual/tooltip-mark.html"><code>tooltip_mark()</code>, <code>layout_mark()</code></a>: Configure Mark Layout or Tooltip</li>
 <li><a href="manual/tooltip-title.html"><code>tooltip_title()</code>, <code>tooltip_item()</code></a>: Add a Mark Tooltip Title or Item</li>
-<li><a href="manual/transform-g2.html"><code>transform.g2()</code>, <code>transform.character()</code></a>: Add a Data Transform to the Last Mark</li>
+</ul>
+<h2 id="sec:appearance-and-animation"><span class="section-number main-number">6</span> Appearance and animation</h2>
+<p>Set styles, themes, canvas options, and animations.</p>
+<ul>
+<li><a href="manual/animate.html"><code>animate()</code>, <code>ani_types</code></a>: Set Animation Options</li>
+<li><a href="manual/canvas.html"><code>canvas()</code></a>: Configure Canvas Options</li>
+<li><a href="manual/style-mark.html"><code>style_mark()</code></a>: Set Style on the Last Mark</li>
+<li><a href="manual/theme.html"><code>theme_()</code>, <code>theme_classic()</code>, <code>theme_classic_dark()</code>, <code>theme_light()</code>, <code>theme_dark()</code>, <code>theme_academy()</code></a>: Set the Chart Theme</li>
+<li><a href="manual/theme-elem.html"><code>theme_elem()</code></a>: Configure a Theme Component</li>
+</ul>
+<h2 id="sec:interactions"><span class="section-number main-number">7</span> Interactions</h2>
+<p>Add interactions, sliders, and scrollbars.</p>
+<ul>
+<li><a href="manual/interact.html"><code>interact()</code></a>: Add an Interaction</li>
+<li><a href="manual/scroll.html"><code>scroll_()</code>, <code>scroll_x()</code>, <code>scroll_y()</code></a>: Add a Scrollbar</li>
+<li><a href="manual/slider.html"><code>slider_()</code>, <code>slider_x()</code>, <code>slider_y()</code></a>: Add a Slider</li>
+</ul>
+<h2 id="sec:javascript"><span class="section-number main-number">8</span> JavaScript</h2>
+<p>Pass JavaScript expressions to chart options.</p>
+<ul>
+<li><a href="manual/reexports.html"><code>reexports</code>, <code>js</code></a>: Objects exported from other packages</li>
 </ul>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/manual.min.css">
 
 </article>
 </main>
+<section class="comments">
+<script src="https://giscus.app/client.js" data-strict="1" data-theme="preferred_color_scheme" data-loading="lazy" data-repo="yihui/yihui.org" data-repo-id="MDEwOlJlcG9zaXRvcnk4MDc3NDg0NA==" data-category="Comments" data-category-id="DIC_kwDOBNCGvM4COkjD" crossorigin="anonymous" async></script>
+</section>
 <footer><div class="flex-col">
 <p>Developed by Yihui Xie</p>
 <p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.1</p>

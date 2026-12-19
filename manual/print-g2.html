@@ -38,6 +38,7 @@
 <li><a href="#sec:usage">Usage</a></li>
 <li><a href="#sec:arguments">Arguments</a></li>
 <li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:examples">Examples</a></li>
 </ul>
 </nav>
 <h2 id="sec:description" class="unnumbered">Description</h2>
@@ -60,10 +61,49 @@ print(x, ...)</code></pre>
 <h2 id="sec:value" class="unnumbered">Value</h2>
 <p>The chart object (invisibly).
 </p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r">g2(mtcars, hp ~ mpg) |&gt; mark_point()
+</code></pre>
+<script src="https://unpkg.com/@antv/g2@5/dist/g2.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@v1.14.35/js/g2-patches.min.js" defer></script>
+<div data-gglite-container></div>
+<script type="module">
+const el = document.querySelector("[data-gglite-container]");
+el.removeAttribute("data-gglite-container");
+const chart = new G2.Chart({
+  "autoFit": true,
+  "container": el
+});
+chart.options({
+  "data": {
+    "type": "column",
+    "value": {
+      "hp": [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],
+      "mpg": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "y": "hp",
+        "x": "mpg"
+      },
+      "style": {
+        "shape": "point"
+      }
+    }
+  ]
+});
+chart.render();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/manual.min.css">
 
 </article>
 </main>
+<section class="comments">
+<script src="https://giscus.app/client.js" data-strict="1" data-theme="preferred_color_scheme" data-loading="lazy" data-repo="yihui/yihui.org" data-repo-id="MDEwOlJlcG9zaXRvcnk4MDc3NDg0NA==" data-category="Comments" data-category-id="DIC_kwDOBNCGvM4COkjD" crossorigin="anonymous" async></script>
+</section>
 <footer><div class="flex-col">
 <p>Developed by Yihui Xie</p>
 <p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.1</p>

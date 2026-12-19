@@ -39,6 +39,7 @@
 <li><a href="#sec:arguments">Arguments</a></li>
 <li><a href="#sec:details">Details</a></li>
 <li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:examples">Examples</a></li>
 </ul>
 </nav>
 <h2 id="sec:description" class="unnumbered">Description</h2>
@@ -76,10 +77,18 @@ typically needed for regular plots.
 <h2 id="sec:value" class="unnumbered">Value</h2>
 <p>A character string of HTML.
 </p>
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r">chart_html(g2(mtcars, hp ~ mpg) |&gt; mark_point())
+</code></pre>
+<pre><code>#&gt; [1] &quot;&lt;div data-gglite-container&gt;&lt;/div&gt;\n&lt;script type=\&quot;module\&quot;&gt;\nconst el = document.querySelector(\&quot;[data-gglite-container]\&quot;);\nel.removeAttribute(\&quot;data-gglite-container\&quot;);\nconst chart = new G2.Chart({\n  \&quot;autoFit\&quot;: true,\n  \&quot;container\&quot;: el\n});\nchart.options({\n  \&quot;data\&quot;: {\n    \&quot;type\&quot;: \&quot;column\&quot;,\n    \&quot;value\&quot;: {\n      \&quot;hp\&quot;: [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109],\n      \&quot;mpg\&quot;: [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]\n    }\n  },\n  \&quot;children\&quot;: [\n    {\n      \&quot;type\&quot;: \&quot;point\&quot;,\n      \&quot;encode\&quot;: {\n        \&quot;y\&quot;: \&quot;hp\&quot;,\n        \&quot;x\&quot;: \&quot;mpg\&quot;\n      },\n      \&quot;style\&quot;: {\n        \&quot;shape\&quot;: \&quot;point\&quot;\n      }\n    }\n  ]\n});\nchart.render();\n&lt;/script&gt;&quot;
+</code></pre>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/manual.min.css">
 
 </article>
 </main>
+<section class="comments">
+<script src="https://giscus.app/client.js" data-strict="1" data-theme="preferred_color_scheme" data-loading="lazy" data-repo="yihui/yihui.org" data-repo-id="MDEwOlJlcG9zaXRvcnk4MDc3NDg0NA==" data-category="Comments" data-category-id="DIC_kwDOBNCGvM4COkjD" crossorigin="anonymous" async></script>
+</section>
 <footer><div class="flex-col">
 <p>Developed by Yihui Xie</p>
 <p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.1</p>

@@ -170,7 +170,8 @@ and calendar charts.
 <p><code>mark_path()</code>: Draw SVG-like paths from the <code>d</code> aesthetic, one per
 row. Use <code>mark_line()</code> to connect x/y points.
 </p>
-<p><code>mark_polygon()</code>: Draw filled polygon shapes.
+<p><code>mark_polygon()</code>: Draw filled polygon shapes. Each row represents
+one polygon, with its x and y vertex coordinates stored in list columns.
 </p>
 <p><code>mark_image()</code>: Place images at data coordinates. Requires an
 <code>src</code> encoding for image URLs.
@@ -654,7 +655,7 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Triangle polygon
-d = data.frame(x = c(0, 1, 0.5), y = c(0, 0, 1))
+d = data.frame(x = I(list(c(0, 1, 0.5))), y = I(list(c(0, 0, 1))))
 g2(d, y ~ x) |&gt; mark_polygon()
 </code></pre>
 <div data-gglite-container></div>
@@ -669,8 +670,12 @@ chart.options({
   "data": {
     "type": "column",
     "value": {
-      "x": [0, 1, 0.5],
-      "y": [0, 0, 1]
+      "x": [
+        [0, 1, 0.5]
+      ],
+      "y": [
+        [0, 0, 1]
+      ]
     }
   },
   "children": [
@@ -1581,6 +1586,9 @@ chart.render();
 
 </article>
 </main>
+<section class="comments">
+<script src="https://giscus.app/client.js" data-strict="1" data-theme="preferred_color_scheme" data-loading="lazy" data-repo="yihui/yihui.org" data-repo-id="MDEwOlJlcG9zaXRvcnk4MDc3NDg0NA==" data-category="Comments" data-category-id="DIC_kwDOBNCGvM4COkjD" crossorigin="anonymous" async></script>
+</section>
 <footer><div class="flex-col">
 <p>Developed by Yihui Xie</p>
 <p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.1</p>
