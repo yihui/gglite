@@ -48,6 +48,9 @@ Write clear, descriptive commit messages that explain what changed and why
 when the reason is not obvious; avoid vague summaries.
 
 - Run `roxygen2::roxygenize()` after changing roxygen documentation.
+- Before creating a branch, fetch the remote and branch from the latest
+  intended upstream base (for example, `origin/v5` for a G2 PR).
+- Never force-push unless the user explicitly authorizes it.
 - Before pushing to a branch or PR, merge the latest `main` and resolve any
   conflicts.
 - Bump the patch version in DESCRIPTION once per PR.

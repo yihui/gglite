@@ -231,34 +231,42 @@ assert('legend_ without title does not set showTitle', {
   (is.null(chart$legends$color$showTitle))
 })
 
-# ---- Date/POSIXt conversion ----
+# ---- Date/POSIXt serialization ----
 
-assert('annotate_df converts Date columns to millisecond timestamps', {
-  d = data.frame(d = as.Date('2024-01-01'), v = 1)
+assert('annotate_df serializes Date and POSIXt columns as JavaScript dates', {
+  d = data.frame(
+    d = as.Date('2024-01-01'),
+    t = as.POSIXct('2024-01-01 12:00:00', tz = 'UTC'),
+    v = 1
+  )
   config = list(data = d)
   res = annotate_df(config)
   (res$data$type %==% 'column')
-  (is.numeric(res$data$value$d))
-  # 2024-01-01 UTC = 1704067200000 ms
-  (res$data$value$d %==% (as.numeric(as.Date('2024-01-01')) * 86400000))
-})
-
-assert('annotate_df converts POSIXt columns to millisecond timestamps', {
-  t = as.POSIXct('2024-01-01 12:00:00', tz = 'UTC')
-  d = data.frame(t = t, v = 1)
-  config = list(data = d)
-  res = annotate_df(config)
-  (is.numeric(res$data$value$t))
-  (res$data$value$t %==% (as.numeric(t) * 1000))
+  (inherits(res$data$value$d, 'POSIXt'))
+  (inherits(res$data$value$t, 'POSIXt'))
+  json = as.character(xfun::tojson(res))
+  (has_match(json, I('new Date("2024-01-01T00:00:00Z")')))
+  (has_match(json, I('new Date("2024-01-01T12:00:00Z")')))
 })
 
 # ---- Auto time scale detection ----
 
-assert('build_config auto-sets time scale for Date columns', {
+assert('build_config uses UTC time scale for Date columns', {
   d = data.frame(d = Sys.Date() + 0:2, v = 1:3)
   chart = g2(d, x = 'd', y = 'v')
   config = build_config(chart)
   (config$scale$x$type %==% 'time')
+  (config$scale$x$utc %==% TRUE)
+})
+
+assert('build_config does not force UTC for POSIXt columns', {
+  d = data.frame(
+    t = as.POSIXct('2024-01-01 12:00:00', tz = 'UTC') + 0:2,
+    v = 1:3
+  )
+  config = build_config(g2(d, v ~ t))
+  (config$scale$x$type %==% 'time')
+  (is.null(config$scale$x$utc))
 })
 
 # ---- Auto mark inference for categorical vs numeric ----
