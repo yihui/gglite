@@ -686,10 +686,9 @@ chart.options({
 chart.render();
 </script>
 <pre><code class="language-r"># Image mark at two data points
-d = data.frame(x = 1:2, y = 1:2)
+d = data.frame(x = 1:2, y = 1:2, url = 'https://www.r-project.org/Rlogo.png')
 g2(d, y ~ x) |&gt;
-  mark_image() |&gt;
-  style_mark(src = 'https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ')
+  mark_image(src = ~ url)
 </code></pre>
 <div data-gglite-container></div>
 <script type="module">
@@ -704,7 +703,8 @@ chart.options({
     "type": "column",
     "value": {
       "x": [1, 2],
-      "y": [1, 2]
+      "y": [1, 2],
+      "url": ["https://www.r-project.org/Rlogo.png", "https://www.r-project.org/Rlogo.png"]
     }
   },
   "children": [
@@ -712,10 +712,8 @@ chart.options({
       "type": "image",
       "encode": {
         "y": "y",
-        "x": "x"
-      },
-      "style": {
-        "src": "https://gw.alipayobjects.com/mdn/rms_dfc253/afts/img/A*SZGfRaFPkIoAAAAAAAAAAAAAARQnAQ"
+        "x": "x",
+        "src": "url"
       }
     }
   ]
